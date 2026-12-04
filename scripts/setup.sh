@@ -57,12 +57,13 @@ say "Building the app image $APP_IMAGE"
 docker build -q -t "$APP_IMAGE" app/ >/dev/null
 say "Building the Git server image"
 docker build -q -t workshop/git-mirror:2.52.1 scripts/git-mirror >/dev/null
-say "Pulling the load generator image $LOADGEN_IMAGE"
-docker pull -q "$LOADGEN_IMAGE" >/dev/null
-for img in "$APP_IMAGE" workshop/git-mirror:2.52.1 "$LOADGEN_IMAGE"; do
+for img in "$APP_IMAGE" workshop/git-mirror:2.52.1; do
   say "Loading $img into the cluster"
   kind load docker-image "$img" --name devops-workshop
 done
+# Ready-made images are pulled by the cluster node itself ("kind load" trips over multi-arch images).
+say "Pre-pulling the load generator image $LOADGEN_IMAGE into the cluster"
+docker exec devops-workshop-control-plane crictl pull "$LOADGEN_IMAGE" >/dev/null
 
 # ---- 3. Controllers first, so their CRDs exist before we use them ----
 say "Installing Argo Rollouts"
