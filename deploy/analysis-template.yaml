@@ -1,0 +1,28 @@
+# The robot reviewer: asks Prometheus "how many of the canary's requests failed?"
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: error-rate
+  namespace: workshop
+spec:
+  args:
+    - name: canary-hash
+  metrics:
+    - name: canary-error-rate
+      initialDelay: 30s          # let the canary start, get traffic and be scraped
+      interval: 15s
+      count: 5                   # 5 checks; a good canary is promoted after ~1.5 minutes
+      failureLimit: 1            # the 2nd bad check aborts the rollout
+      # Passes only when exactly one number came back and it is 2% or lower.
+      # No data or NaN is a failure, so a broken scrape never promotes a bad canary.
+      successCondition: len(result) == 1 && result[0] <= 0.02
+      provider:
+        prometheus:
+          address: http://kps-prometheus.monitoring.svc:9090
+          # error rate = 1 - (successful requests / all requests), for the canary pods only
+          query: |
+            1 - (
+              sum(rate(http_requests_total{namespace="workshop", path="/price", status=~"2..", rollouts_pod_template_hash="{{args.canary-hash}}"}[1m]))
+              /
+              sum(rate(http_requests_total{namespace="workshop", path="/price", rollouts_pod_template_hash="{{args.canary-hash}}"}[1m]))
+            )

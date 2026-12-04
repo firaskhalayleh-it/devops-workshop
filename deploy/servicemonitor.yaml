@@ -1,0 +1,16 @@
+# Tells Prometheus to scrape /metrics on every price-api pod.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: price-api
+  namespace: workshop
+spec:
+  selector:
+    matchLabels:
+      app: price-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 10s
+  # Copy these pod labels onto the metrics, so we can tell stable from canary.
+  podTargetLabels: [role, rollouts-pod-template-hash]

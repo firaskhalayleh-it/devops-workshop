@@ -1,0 +1,43 @@
+# Monitoring, trimmed hard so a laptop can carry it: only Prometheus, Grafana and the operator.
+fullnameOverride: kps          # Prometheus Service = kps-prometheus.monitoring.svc:9090
+
+defaultRules: { create: false }
+alertmanager: { enabled: false }
+nodeExporter: { enabled: false }
+kubeStateMetrics: { enabled: false }
+kubernetesServiceMonitors: { enabled: false }
+kubeApiServer: { enabled: false }
+kubelet: { enabled: false }
+kubeControllerManager: { enabled: false }
+coreDns: { enabled: false }
+kubeDns: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeProxy: { enabled: false }
+
+prometheusOperator:
+  admissionWebhooks: { enabled: false }   # one less pod and no certificate jobs
+  tls: { enabled: false }
+  serviceMonitor: { selfMonitor: false }
+  resources:
+    requests: { cpu: 10m, memory: 48Mi }
+
+prometheus:
+  service: { type: NodePort, nodePort: 30909 }
+  serviceMonitor: { selfMonitor: false }
+  prometheusSpec:
+    scrapeInterval: 10s
+    retention: 2h                              # short on purpose, no PVC
+    # Pick up ServiceMonitors from every namespace, without a "release" label.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 50m, memory: 256Mi }
+
+grafana:
+  service: { type: NodePort, nodePort: 30300 }
+  admin: { existingSecret: grafana-admin }     # created by setup.sh, never stored in Git
+  defaultDashboardsEnabled: false
+  serviceMonitor: { enabled: false }
+  resources:
+    requests: { cpu: 25m, memory: 96Mi }

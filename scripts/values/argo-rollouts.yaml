@@ -1,0 +1,9 @@
+# Argo Rollouts controller plus its dashboard.
+controller:
+  resources:
+    requests: { cpu: 25m, memory: 48Mi }
+dashboard:
+  enabled: true
+  service: { type: NodePort, nodePort: 30310 }
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }

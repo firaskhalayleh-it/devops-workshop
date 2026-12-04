@@ -1,0 +1,22 @@
+# Argo CD, trimmed for a laptop.
+dex: { enabled: false }
+notifications: { enabled: false }
+applicationSet: { replicas: 0 }   # not needed here
+configs:
+  cm:
+    timeout.reconciliation: 15s   # look at Git every 15s
+  params:
+    server.insecure: true         # plain HTTP on 127.0.0.1 only
+server:
+  service: { type: NodePort, nodePortHttp: 30080 }
+  resources:
+    requests: { cpu: 25m, memory: 64Mi }
+controller:
+  resources:
+    requests: { cpu: 50m, memory: 192Mi }
+repoServer:
+  resources:
+    requests: { cpu: 25m, memory: 96Mi }
+redis:
+  resources:
+    requests: { cpu: 10m, memory: 16Mi }

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+.env*
+.cache/
+.workshop/
+.DS_Store
+.idea/
+.vscode/
+*.swp
