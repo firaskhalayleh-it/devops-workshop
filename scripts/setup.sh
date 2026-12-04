@@ -25,8 +25,10 @@ docker info >/dev/null 2>&1 || { echo "Docker is not running. Start Docker Deskt
 
 # ---- 1. The cluster, without disturbing your other kubectl contexts ----
 mkdir -p "$HOME/.kube"
+# Backups live OUTSIDE ~/.kube: Lens imports every file in that folder as more clusters.
 if [ -f "$HOME/.kube/config" ]; then
-  BACKUP="$HOME/.kube/config.backup-$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$HOME/.kube-backups/devops-workshop"
+  BACKUP="$HOME/.kube-backups/devops-workshop/config-$(date +%Y%m%d-%H%M%S)"
   cp "$HOME/.kube/config" "$BACKUP"
   ok "Backed up your kubeconfig to $BACKUP"
 fi

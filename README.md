@@ -49,6 +49,8 @@ Do not delete the cluster before the talk: the images live inside it.
 | Git server (push) | git://127.0.0.1:13200/workshop.git |
 
 **Lens:** the cluster appears automatically as `devops-workshop`, because Lens reads `~/.kube/config`.
+Its API address is fixed at `https://127.0.0.1:16443`, so Lens keeps working after `teardown.sh` + `setup.sh`.
+setup.sh backs up your kubeconfig to `~/.kube-backups/devops-workshop/` (not inside `~/.kube`, which Lens would import).
 Your active kubectl context is never changed; every script uses `--context devops-workshop`.
 
 Open these tabs before you start: Argo CD, Grafana (dashboard "price-api: stable vs canary"), Rollouts dashboard.
