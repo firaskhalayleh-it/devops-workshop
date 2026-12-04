@@ -11,7 +11,7 @@ image_of() { sed -n 's/^ *image: *//p' "$1" | head -n 1; }
 kc() { kubectl --context "$KCTX" "$@"; }
 helm_install() {  # helm_install <release> <chart> <version> <namespace> <values file>
   helm --kube-context "$KCTX" upgrade --install "$1" "$2" --version "$3" \
-    --namespace "$4" --create-namespace -f "$5" --wait --timeout 5m
+    --namespace "$4" --create-namespace -f "$5" --wait --timeout 5m >/dev/null
 }
 
 say "Checking tools"
