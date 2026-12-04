@@ -7,8 +7,13 @@ cd "$ROOT"
 START=$SECONDS
 kc() { kubectl --context "$KCTX" "$@"; }
 rollout() { kc -n workshop get rollout price-api -o "jsonpath=$1"; }
-# Healthy and not aborted (an aborted rollout reports Degraded).
-is_healthy() { [ "$(rollout '{.status.phase}')" = Healthy ] && [ "$(rollout '{.status.abort}')" != true ]; }
+app() { kc -n argocd get application price-api -o "jsonpath=$1"; }
+BASELINE=$(git ls-remote "$MIRROR_URL" refs/heads/baseline | cut -f1)
+# Done when Argo CD has synced the baseline commit and the rollout is Healthy and not aborted.
+is_healthy() {
+  [ "$(app '{.status.sync.revision}')" = "$BASELINE" ] && [ "$(app '{.status.sync.status}')" = Synced ] &&
+    [ "$(rollout '{.status.phase}')" = Healthy ] && [ "$(rollout '{.status.abort}')" != true ]
+}
 
 say "Putting Git back to the 'baseline' commit"
 CLONE="$ROOT/.workshop/reset"
