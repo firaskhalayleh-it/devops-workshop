@@ -1,10 +1,13 @@
 name: ci
 
+# Changes to the website or the docs do not build a new image.
 on:
   push:
     branches: [main]
+    paths-ignore: ["site/**", "docs/**", "**.md", ".github/workflows/pages.yml", ".github/workflows/scripts.yml"]
   pull_request:
     branches: [main]
+    paths-ignore: ["site/**", "docs/**", "**.md", ".github/workflows/pages.yml", ".github/workflows/scripts.yml"]
 
 # No permissions by default; each job asks only for what it needs.
 permissions: {}
