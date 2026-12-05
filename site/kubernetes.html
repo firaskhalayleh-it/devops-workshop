@@ -6,7 +6,7 @@
 <title>Kubernetes basics: cluster, pods and owners</title>
 <meta name="title-en" content="Kubernetes basics: cluster, pods and owners">
 <meta name="title-ar" content="أساسيات Kubernetes: الكلاستر والبودات والمالكون">
-<meta name="description" content="Cluster, node, namespace, pod, container, owners and labels, explained step by step with the real workshop names.">
+<meta name="description" content="Cluster, node, namespace, pod, container, owners and labels, explained step by step with names from the workshop cluster.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,8 +41,8 @@
   <div class="section page-title">
     <h1><span data-lang="en">Kubernetes, one piece at a time</span><span data-lang="ar">Kubernetes، قطعة قطعة</span></h1>
     <p class="lead">
-      <span data-lang="en">Press Next under each picture. Every name you see is real: open Lens or type the commands in the yellow boxes, and you will find the same things in your cluster.</span>
-      <span data-lang="ar">اضغط "التالي" تحت كل صورة. كل اسم تراه حقيقي: افتح Lens أو اكتب الأوامر في المربعات الصفراء، وستجد نفس الأشياء في الكلاستر عندك.</span>
+      <span data-lang="en">Press Next under each picture. The names come from the workshop cluster. Open Lens or type the commands in the yellow boxes, and you will find the same kinds of things in your cluster. Only the codes at the end of the names are different on every laptop (you will see why below).</span>
+      <span data-lang="ar">اضغط "التالي" تحت كل صورة. الأسماء مأخوذة من كلاستر الورشة. افتح Lens أو اكتب الأوامر في المربعات الصفراء، وستجد نفس أنواع الأشياء في الكلاستر عندك. فقط الرموز في آخر الأسماء تختلف في كل جهاز (ستعرف السبب في الأسفل).</span>
     </p>
   </div>
 
@@ -300,8 +300,8 @@
       <div class="prose">
         <h3><span data-lang="en">Where the owner is written</span><span data-lang="ar">أين يُكتب المالك</span></h3>
         <p>
-          <span data-lang="en">Every pod has a list called <code>ownerReferences</code>. This is the real one from the workshop cluster:</span>
-          <span data-lang="ar">لكل بود قائمة اسمها <code>ownerReferences</code>. هذه هي القائمة الحقيقية من كلاستر الورشة:</span>
+          <span data-lang="en">Every pod has a list called <code>ownerReferences</code>. This one comes from the workshop cluster. Yours has the same shape, with different codes in the names:</span>
+          <span data-lang="ar">لكل بود قائمة اسمها <code>ownerReferences</code>. هذه القائمة من كلاستر الورشة. قائمتك لها نفس الشكل، مع رموز مختلفة في الأسماء:</span>
         </p>
 <pre><code>metadata:
   name: price-api-75df45fdb-bd5t9
