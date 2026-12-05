@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: price-api
-          image: ghcr.io/firaskhalayleh-it/devops-workshop:bd48a35b92f979b8428fc0990729ca4bfd765759
+          image: ghcr.io/firaskhalayleh-it/devops-workshop:11b039839df50828a9126b0ecaf0d1da725e8ee1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
