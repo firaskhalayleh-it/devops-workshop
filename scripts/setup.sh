@@ -57,7 +57,7 @@ if [ -n "$PREVIOUS" ] && [ "$PREVIOUS" != kind-devops-workshop ]; then
 fi
 
 # ---- 2. Images go into the cluster node, so nothing is pulled later ----
-APP_IMAGE=$(image_of deploy/rollout.yaml)
+APP_IMAGE=$(image_of deploy/deployment.yaml)
 LOADGEN_IMAGE=$(image_of scripts/loadgen.yaml)
 say "Building the app image $APP_IMAGE"
 docker build -q -t "$APP_IMAGE" app/ >/dev/null

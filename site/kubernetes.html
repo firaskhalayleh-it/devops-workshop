@@ -5,18 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kubernetes basics: cluster, pods and owners</title>
 <meta name="title-en" content="Kubernetes basics: cluster, pods and owners">
-<meta name="title-ar" content="أساسيات Kubernetes: الكلاستر والبودات والمالكون">
-<meta name="description" content="Cluster, node, namespace, pod, container, owners and labels, explained step by step with names from the workshop cluster.">
+<meta name="title-ar" content="أساسيات Kubernetes: الـ cluster والـ pods ومين صاحب مين">
+<meta name="description" content="Cluster, node, namespace, pod, container, owners, workload kinds and labels, explained step by step with names from the workshop cluster.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script>(function(){var d=document.documentElement;d.classList.remove("no-js");var l=null;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")}catch(e){}if(l==="ar"){d.lang="ar";d.dir="rtl"}})();</script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">انتقل إلى المحتوى</span></a>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#14161c"/></marker>
+  <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2554a6"/></marker>
+  <marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#b5432c"/></marker>
+  <marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#1d8468"/></marker>
+  <marker id="ah-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#9aa3ad"/></marker>
+</defs></svg>
+<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">روح للمحتوى</span></a>
 
 <header class="site-head">
   <div class="bar">
@@ -26,12 +33,12 @@
     </a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html"><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></a>
-      <a href="start.html"><span data-lang="en">Start</span><span data-lang="ar">ابدأ</span></a>
-      <a href="kubernetes.html" aria-current="page"><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></a>
-      <a href="workshop.html"><span data-lang="en">The workshop</span><span data-lang="ar">الورشة</span></a>
-      <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
-      <a href="cheatsheet.html"><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخص سريع</span></a>
-      <a href="learn.html"><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم المزيد</span></a>
+      <a href="start.html"><span class="n">1</span><span data-lang="en">Set up</span><span data-lang="ar">التجهيز</span></a>
+      <a href="kubernetes.html" aria-current="page"><span class="n">2</span><span>Kubernetes</span></a>
+      <a href="workshop.html"><span class="n">3</span><span data-lang="en">How it's built</span><span data-lang="ar">كيف انبنى</span></a>
+      <a href="demos.html"><span class="n">4</span><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
+      <a href="cheatsheet.html"><span class="n">5</span><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخّص</span></a>
+      <a href="learn.html"><span class="n">6</span><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم أكثر</span></a>
     </nav>
     <button class="lang-switch" type="button"><span data-lang="en" lang="ar">العربية</span><span data-lang="ar" lang="en">English</span></button>
   </div>
@@ -39,413 +46,588 @@
 
 <main id="main">
   <div class="section page-title">
+    <p class="path-step"><b>2</b><span data-lang="en">Step 2 of 6</span><span data-lang="ar">الخطوة 2 من 6</span></p>
     <h1><span data-lang="en">Kubernetes, one piece at a time</span><span data-lang="ar">Kubernetes، قطعة قطعة</span></h1>
     <p class="lead">
-      <span data-lang="en">Press Next under each picture. The names come from the workshop cluster. Open Lens or type the commands in the yellow boxes, and you will find the same kinds of things in your cluster. Only the codes at the end of the names are different on every laptop (you will see why below).</span>
-      <span data-lang="ar">اضغط "التالي" تحت كل صورة. الأسماء مأخوذة من كلاستر الورشة. افتح Lens أو اكتب الأوامر في المربعات الصفراء، وستجد نفس أنواع الأشياء في الكلاستر عندك. فقط الرموز في آخر الأسماء تختلف في كل جهاز (ستعرف السبب في الأسفل).</span>
+      <span data-lang="en">Press Play or Next under each picture. The names come from the workshop cluster. On your laptop they look the same, but the codes at the end are different.</span>
+      <span data-lang="ar">اضغط «تشغيل» أو «التالي» تحت كل رسمة. الأسماء مأخوذة من الـ cluster تبع الورشة. عندك رح تكون زيها، بس الرموز اللي بآخر الاسم بتختلف.</span>
     </p>
+    <div class="you-learn">
+      <strong><span data-lang="en">On this page</span><span data-lang="ar">بهاي الصفحة</span></strong>
+      <ol>
+        <li><a href="#cluster"><span class="n">1</span><span data-lang="en">What is inside a cluster</span><span data-lang="ar">شو في جوّا الـ cluster</span></a></li>
+        <li><a href="#owners"><span class="n">2</span><span data-lang="en">Who owns what</span><span data-lang="ar">مين صاحب مين</span></a></li>
+        <li><a href="#kinds"><span class="n">3</span><span data-lang="en">Kinds of owners</span><span data-lang="ar">أنواع الـ owners</span></a></li>
+        <li><a href="#labels"><span class="n">4</span><span data-lang="en">Labels and Services</span><span data-lang="ar">الـ labels والـ Service</span></a></li>
+      </ol>
+    </div>
   </div>
 
-  <!-- ===================== 1. What is inside a cluster ===================== -->
   <section class="section" id="cluster">
     <div class="prose">
-      <h2><span data-lang="en">What is inside your cluster</span><span data-lang="ar">ماذا يوجد داخل الكلاستر</span></h2>
+      <h2 class="h-num"><span class="n">1</span><span><span data-lang="en">What is inside your cluster</span><span data-lang="ar">شو في جوّا الـ cluster</span></span></h2>
       <p>
-        <span data-lang="en">A cluster sounds big. On your laptop it is a few boxes inside each other. Let us open them one by one.</span>
-        <span data-lang="ar">كلمة "كلاستر" تبدو كبيرة. على جهازك هي بضعة صناديق داخل بعضها. لنفتحها واحداً تلو الآخر.</span>
+        <span data-lang="en">A cluster sounds big. On your laptop it is only a few boxes, one inside the other. Open them one by one.</span>
+        <span data-lang="ar">كلمة cluster بتخوّف شوي. بس على اللابتوب تبعك هو كم صندوق جوّا بعض. خلّينا نفتحهم واحد واحد.</span>
       </p>
     </div>
+    <p class="goal"><span data-lang="en">After this picture you can say what a cluster, a node, a namespace, a pod and a container are.</span><span data-lang="ar">بعد هالرسمة بتقدر تقول شو هو الـ cluster والـ node والـ namespace والـ pod والـ container.</span></p>
 
     <figure class="stepper" aria-label="Inside the cluster">
       <div class="stage" tabindex="0">
-        <svg viewBox="0 0 900 400" role="img" aria-label="Laptop, Docker, node, namespaces, pods and containers">
-          <rect class="d-box" x="10" y="10" width="880" height="380" rx="10" data-now="1"/>
-          <text class="d-title" x="30" y="38" data-lang="en">Your laptop</text>
-          <text class="d-title" x="870" y="38" text-anchor="start" direction="rtl" data-lang="ar">جهازك</text>
+        <svg viewBox="0 0 900 420" role="img" aria-label="Laptop, Docker, node, namespaces, pods and containers">
+          <rect class="d-box" x="10" y="10" width="880" height="400" rx="14" data-now="1"/>
+          <use class="ic" href="assets/sprite.svg#i-laptop" x="28" y="22" width="24" height="24"/>
+          <text class="d-title" x="60" y="40" data-lang="en">Your laptop</text><text class="d-title" x="872" y="40" text-anchor="start" direction="rtl" data-lang="ar">اللابتوب تبعك</text>
 
           <g data-steps="2-">
-            <rect class="d-box" x="35" y="55" width="830" height="315" rx="8" fill="#f4f6f8" data-now="2"/>
-            <text class="d-text" x="55" y="80" font-weight="600">Docker Desktop</text>
+            <rect x="34" y="56" width="832" height="338" rx="10" fill="#f4f6f8" stroke="#14161c" stroke-width="1.5" data-now="2"/>
+            <use class="ic" href="assets/sprite.svg#i-docker" x="50" y="66" width="22" height="22"/>
+            <text class="d-text" x="80" y="83" font-weight="600">Docker Desktop</text>
           </g>
 
           <g data-steps="3-">
-            <rect class="d-k8s" x="60" y="95" width="780" height="255" rx="8" data-now="3"/>
-            <text class="d-text" x="80" y="120" font-weight="600" data-lang="en">Node (one container that acts like a whole computer)</text>
-            <text class="d-text" x="820" y="120" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">النود (حاوية واحدة تعمل مثل كمبيوتر كامل)</text>
-            <text class="d-code" x="80" y="140">devops-workshop-control-plane</text>
+            <rect class="d-node" x="58" y="98" width="784" height="280" rx="10" data-now="3"/>
+            <use class="ic-blue" href="assets/sprite.svg#node" x="74" y="108" width="24" height="24"/>
+            <text class="d-title" x="106" y="127">node</text>
+            <text class="d-small" x="152" y="127" data-lang="en">one container that acts like a whole computer</text><text class="d-small" x="826" y="127" text-anchor="start" direction="rtl" data-lang="ar">container واحد شغّال كأنه جهاز كامل</text>
+            <text class="d-code" x="450" y="366" text-anchor="middle" fill="#4a5261">devops-workshop-control-plane</text>
           </g>
 
           <g data-steps="4-">
-            <rect class="d-zone" x="85" y="160" width="360" height="170" rx="6" data-now="4"/>
-            <text class="d-text" x="100" y="183" font-weight="600">namespace: workshop</text>
+            <rect class="d-zone" x="82" y="150" width="390" height="192" rx="8" data-now="4"/>
+            <use class="ic" href="assets/sprite.svg#i-folder" x="96" y="160" width="20" height="20"/>
+            <text class="d-text" x="124" y="176" font-weight="600">namespace: workshop</text>
             <g>
-              <rect class="d-zone" x="470" y="160" width="160" height="34" rx="5"/><text class="d-code" x="485" y="182">argocd</text>
-              <rect class="d-zone" x="645" y="160" width="175" height="34" rx="5"/><text class="d-code" x="660" y="182">argo-rollouts</text>
-              <rect class="d-zone" x="470" y="202" width="160" height="34" rx="5"/><text class="d-code" x="485" y="224">monitoring</text>
-              <rect class="d-zone" x="645" y="202" width="175" height="34" rx="5"/><text class="d-code" x="660" y="224">git</text>
+              <rect class="d-zone" x="500" y="150" width="155" height="34" rx="6"/><use class="ic" href="assets/sprite.svg#i-folder" x="510" y="158" width="18" height="18"/><text class="d-code" x="536" y="172">argocd</text>
+              <rect class="d-zone" x="667" y="150" width="155" height="34" rx="6"/><use class="ic" href="assets/sprite.svg#i-folder" x="677" y="158" width="18" height="18"/><text class="d-code" x="703" y="172">argo-rollouts</text>
+              <rect class="d-zone" x="500" y="194" width="155" height="34" rx="6"/><use class="ic" href="assets/sprite.svg#i-folder" x="510" y="202" width="18" height="18"/><text class="d-code" x="536" y="216">monitoring</text>
+              <rect class="d-zone" x="667" y="194" width="155" height="34" rx="6"/><use class="ic" href="assets/sprite.svg#i-folder" x="677" y="202" width="18" height="18"/><text class="d-code" x="703" y="216">git</text>
             </g>
           </g>
 
           <g data-steps="5-">
-            <g class="pod-stable" transform="translate(110,205)" data-now="5"><rect class="pod-body" width="90" height="48" rx="3"/><path class="pod-ribs" d="M12 5v38M24 5v38M36 5v38M48 5v38M60 5v38M72 5v38"/></g>
-            <g class="pod-stable" transform="translate(220,205)"><rect class="pod-body" width="90" height="48" rx="3"/><path class="pod-ribs" d="M12 5v38M24 5v38M36 5v38M48 5v38M60 5v38M72 5v38"/></g>
-            <g class="pod-stable" transform="translate(330,205)"><rect class="pod-body" width="90" height="48" rx="3"/><path class="pod-ribs" d="M12 5v38M24 5v38M36 5v38M48 5v38M60 5v38M72 5v38"/></g>
-            <text class="d-small" x="110" y="275">3 pods: price-api-75df45fdb-…</text>
-            <text class="d-small" x="110" y="295" data-lang="en">each pod has its own IP address</text>
-            <text class="d-small" x="420" y="295" text-anchor="start" direction="rtl" data-lang="ar">لكل بود عنوان IP خاص به</text>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="100" y="200" width="104" height="58" data-steps="5-" data-anim="drop"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="224" y="200" width="104" height="58" data-steps="5-" data-anim="drop" style="transition-delay:.12s"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="348" y="200" width="104" height="58" data-steps="5-" data-anim="drop" style="transition-delay:.24s"/>
+            <text class="d-code" x="152" y="278" text-anchor="middle">pod</text>
+            <text class="d-code" x="276" y="278" text-anchor="middle">pod</text>
+            <text class="d-code" x="400" y="278" text-anchor="middle">pod</text>
+            <text class="d-small" x="276" y="316" text-anchor="middle" data-lang="en">3 pods, each with its own IP address</text><text class="d-small" x="276" y="316" text-anchor="middle" direction="rtl" data-lang="ar">⁦3 pods⁩، وكل واحد إله IP خاص فيه</text>
           </g>
 
           <g data-steps="6">
-            <path class="d-arrow" d="M155 205 C 170 150, 430 300, 468 290" marker-end="url(#k1)"/>
-            <rect class="d-now" x="470" y="250" width="350" height="85" rx="6"/>
-            <text class="d-text" x="485" y="275" font-weight="600" data-lang="en">Inside one pod: a container</text>
-            <text class="d-text" x="805" y="275" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">داخل البود: حاوية (container)</text>
-            <text class="d-code" x="485" y="298">container: price-api</text>
-            <text class="d-code" x="485" y="318">image: built from app/Dockerfile</text>
+            <path class="d-wire" d="M452 204 L500 246 M452 254 L500 356"/>
+            <rect class="d-now" x="500" y="246" width="322" height="110" rx="10"/>
+            <text class="d-text" x="516" y="270" font-weight="600" data-lang="en">Inside one pod: a container</text><text class="d-text" x="806" y="270" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">جوّا الـ pod: في container</text>
+            <use class="box-app" href="assets/sprite.svg#container" x="516" y="286" width="110" height="46"/>
+            <text class="d-code" x="640" y="304">name: price-api</text>
+            <text class="d-code" x="640" y="324" fill="#4a5261">from app/Dockerfile</text>
           </g>
-          <defs><marker id="k1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker></defs>
         </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 6</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
             <span data-lang="en"><strong>Your laptop.</strong> Everything in the workshop runs here. Nothing runs in the cloud.</span>
-            <span data-lang="ar"><strong>جهازك.</strong> كل شيء في الورشة يعمل هنا. لا شيء يعمل في السحابة.</span>
+            <span data-lang="ar"><strong>اللابتوب تبعك.</strong> كل إشي بالورشة بيشتغل هون. ما في إشي شغّال على الـ cloud.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Docker Desktop.</strong> It runs containers: small, closed boxes with a program and everything it needs.</span>
-            <span data-lang="ar"><strong>Docker Desktop.</strong> يشغّل الحاويات (containers): صناديق صغيرة ومغلقة فيها برنامج وكل ما يحتاجه.</span>
+            <span data-lang="en"><strong>Docker Desktop.</strong> It runs containers. A container is a closed box with one program and everything it needs.</span>
+            <span data-lang="ar"><strong>Docker Desktop.</strong> هو اللي بيشغّل الـ containers. الـ container صندوق مسكّر، فيه برنامج واحد وكل اللي بيحتاجه.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The node.</strong> kind starts one special container that acts like a whole computer. Kubernetes runs inside it. A real company has many nodes; we have one. The node plus the "brain" that decides (the control plane) is the cluster.</span>
-            <span data-lang="ar"><strong>النود (node).</strong> أداة kind تشغّل حاوية خاصة تعمل مثل كمبيوتر كامل، وKubernetes يعمل بداخلها. الشركات الحقيقية لديها نودات كثيرة؛ نحن لدينا واحدة. النود مع "العقل" الذي يقرر (control plane) هو الكلاستر.</span>
+            <span data-lang="en"><strong>The node.</strong> A node is one machine in the cluster. Real companies have many. We have one, and it is itself a container that acts like a whole computer. Kubernetes runs inside it.</span>
+            <span data-lang="ar"><strong>الـ node.</strong> الـ node هو جهاز واحد من أجهزة الـ cluster. الشركات عندها كتير منهم. إحنا عنّا واحد بس، وهو نفسه container شغّال كأنه جهاز كامل. وKubernetes شغّال جوّاته.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Namespaces.</strong> Folders that keep things apart. Our app lives in <code>workshop</code>. Argo CD, Argo Rollouts, Prometheus and the Git server each have their own.</span>
-            <span data-lang="ar"><strong>الـ Namespaces.</strong> مثل المجلدات، تفصل الأشياء عن بعضها. تطبيقنا في <code>workshop</code>. ولكل من Argo CD وArgo Rollouts وPrometheus وخادم Git مجلده الخاص.</span>
+            <span data-lang="en"><strong>Namespaces.</strong> A namespace is like a folder: it keeps things apart. Our app lives in <code>workshop</code>. Each tool has its own.</span>
+            <span data-lang="ar"><strong>الـ namespaces.</strong> الـ namespace زي المجلد: بيفصل الأشياء عن بعض. تطبيقنا موجود في <code>workshop</code>، وكل أداة إلها namespace لحالها.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Pods.</strong> The smallest thing Kubernetes runs. Our app runs as 3 pods, so if one stops, two still answer.</span>
-            <span data-lang="ar"><strong>البودات (pods).</strong> أصغر شيء يشغّله Kubernetes. تطبيقنا يعمل في 3 بودات، فإذا توقف واحد يبقى اثنان يجيبان.</span>
+            <span data-lang="en"><strong>Pods.</strong> A pod is the smallest thing Kubernetes runs. Our app runs as 3 pods, so if one stops, two still answer.</span>
+            <span data-lang="ar"><strong>الـ pods.</strong> الـ pod هو أصغر إشي بيشغّله Kubernetes. تطبيقنا شغّال على ⁦3 pods⁩، فإذا واحد وقف، بيضل في اثنين بيردّوا.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Containers.</strong> A pod holds one or more containers. Ours holds one: the price app, built from <code>app/Dockerfile</code>.</span>
-            <span data-lang="ar"><strong>الحاويات.</strong> البود يحمل حاوية أو أكثر. بودنا يحمل واحدة: تطبيق الأسعار، المبني من <code>app/Dockerfile</code>.</span>
+            <span data-lang="en"><strong>Containers.</strong> A pod is a wrapper around one or more containers. Ours holds one: the price app, built from <code>app/Dockerfile</code>.</span>
+            <span data-lang="ar"><strong>الـ containers.</strong> الـ pod هو غلاف حوالين container واحد أو أكثر. الـ pod تبعنا فيه واحد: تطبيق الأسعار، المبني من <code>app/Dockerfile</code>.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
-
     <div class="note try" style="margin-top: 1.25rem">
       <strong><span data-lang="en">Try it</span><span data-lang="ar">جرّب</span></strong>
       <span data-lang="en">See the node, the namespaces and the pods:</span>
-      <span data-lang="ar">شاهد النود، والـ namespaces، والبودات:</span>
+      <span data-lang="ar">شوف الـ node والـ namespaces والـ pods:</span>
 <pre><code><span class="p">$ </span>kubectl --context devops-workshop get nodes
 <span class="p">$ </span>kubectl --context devops-workshop get namespaces
 <span class="p">$ </span>kubectl --context devops-workshop -n workshop get pods</code></pre>
     </div>
   </section>
 
-  <!-- ===================== 2. Owners ===================== -->
   <section class="section" id="owners">
     <div class="prose">
-      <h2><span data-lang="en">Who owns what</span><span data-lang="ar">من يملك ماذا</span></h2>
+      <h2 class="h-num"><span class="n">2</span><span><span data-lang="en">Who owns what</span><span data-lang="ar">مين صاحب مين</span></span></h2>
       <p>
-        <span data-lang="en">You almost never create a pod yourself. You create one object, and it creates the next one, and that one creates the next. Each new object remembers who made it. This is called its owner.</span>
-        <span data-lang="ar">أنت تقريباً لا تصنع بوداً بنفسك أبداً. أنت تصنع شيئاً واحداً، وهو يصنع الذي بعده، وذلك يصنع الذي بعده. كل شيء جديد يتذكر من صنعه. هذا يسمى المالك (owner).</span>
+        <span data-lang="en">You almost never create a pod yourself. You create one object, and it creates the next one. Each new object remembers who made it. That is its <strong>owner</strong>.</span>
+        <span data-lang="ar">عمليًا إنت ما بتعمل pod بإيدك. إنت بتعمل object واحد، وهو بيعمل اللي بعده. وكل object جديد بيتذكّر مين عمله، وهاد هو الـ <strong>owner</strong> تبعه.</span>
       </p>
       <p>
-        <span data-lang="en">The owner has three jobs: it creates its children, it watches them, and it replaces them when they die.</span>
-        <span data-lang="ar">للمالك ثلاث مهام: يصنع أبناءه، ويراقبهم، ويستبدلهم عندما يتوقفون.</span>
+        <span data-lang="en">The owner has three jobs: it creates its children, it watches them, and it replaces them when they stop.</span>
+        <span data-lang="ar">الـ owner إله 3 شغلات: بيعمل اللي تحته، بيراقبهم، وبيبدّلهم إذا وقفوا.</span>
+      </p>
+      <p>
+        <span data-lang="en">In most projects the top owner is a <strong>Deployment</strong>, and the chain is short: Deployment → ReplicaSet → pods. Our app is a Deployment too.</span>
+        <span data-lang="ar">بأغلب المشاريع الـ owner اللي فوق هو <strong>Deployment</strong>، والسلسلة قصيرة: ⁦Deployment → ReplicaSet → pods⁩. وتطبيقنا كمان Deployment.</span>
       </p>
     </div>
+    <p class="goal"><span data-lang="en">After this picture you know why a deleted pod is replaced, and who does it.</span><span data-lang="ar">بعد هالرسمة بتعرف ليش الـ pod المحذوف بييجي غيره، ومين اللي بيعمل هيك.</span></p>
 
     <figure class="stepper" aria-label="The owner chain">
       <div class="stage" tabindex="0">
-        <svg viewBox="0 0 900 430" role="img" aria-label="Git file, Argo CD, Rollout, ReplicaSet and pods">
-          <!-- Git file -->
-          <rect class="d-box" x="20" y="40" width="185" height="110" rx="6" data-now="1"/>
-          <text class="d-small" x="35" y="62" data-lang="en">a file in Git</text>
-          <text class="d-small" x="190" y="62" text-anchor="start" direction="rtl" data-lang="ar">ملف في Git</text>
-          <text class="d-code" x="35" y="88">deploy/rollout.yaml</text>
-          <text class="d-code" x="35" y="110">kind: Rollout</text>
-          <text class="d-code" x="35" y="130">replicas: 3</text>
+        <svg viewBox="0 0 900 410" role="img" aria-label="A file in Git, the Deployment, the ReplicaSet and the pods">
+          <rect class="d-box" x="14" y="130" width="190" height="126" rx="10" data-now="1"/>
+          <use class="ic" href="assets/sprite.svg#i-file" x="28" y="142" width="22" height="22"/>
+          <text class="d-small" x="58" y="158" data-lang="en">a file in Git</text><text class="d-small" x="190" y="158" text-anchor="start" direction="rtl" data-lang="ar">ملف في Git</text>
+          <text class="d-code" x="28" y="188">deployment.yaml</text>
+          <text class="d-code" x="28" y="212">kind: Deployment</text>
+          <text class="d-code" x="28" y="234">name: price-api</text>
 
-          <!-- Argo CD -->
           <g data-steps="2-">
-            <path class="d-arrow" d="M112 150 V200" marker-end="url(#k2)"/>
-            <rect class="d-box" x="20" y="205" width="185" height="60" rx="6" data-now="2"/>
-            <text class="d-text" x="112" y="232" text-anchor="middle" font-weight="600">Argo CD</text>
-            <text class="d-small" x="112" y="252" text-anchor="middle" data-lang="en">copies Git into the cluster</text>
-            <text class="d-small" x="112" y="252" text-anchor="middle" direction="rtl" data-lang="ar">ينسخ Git إلى الكلاستر</text>
-            <path class="d-arrow" d="M205 235 H258" marker-end="url(#k2)"/>
+            <use class="ic" href="assets/sprite.svg#i-sync" x="225" y="146" width="20" height="20"/>
+            <text class="d-small" x="235" y="182" text-anchor="middle">Argo CD</text>
+            <path class="d-arrow" d="M206 193 H266" marker-end="url(#ah)" data-draw data-flow="2" data-flow-kind="k8s" data-flow-every="900" data-flow-speed="70"/>
+            <rect class="d-k8s" x="270" y="140" width="190" height="106" rx="10" data-now="2"/>
+            <text class="d-title" x="365" y="168" text-anchor="middle">Deployment</text>
+            <text class="d-code" x="365" y="190" text-anchor="middle">price-api</text>
+            <text class="d-small" x="365" y="212" text-anchor="middle" data-lang="en">describes the pod</text><text class="d-small" x="365" y="212" text-anchor="middle" direction="rtl" data-lang="ar">بيوصف الـ pod</text>
+            <text class="d-small d-blue" x="365" y="234" text-anchor="middle" data-lang="en">run by a Rollout here</text><text class="d-small d-blue" x="365" y="234" text-anchor="middle" direction="rtl" data-lang="ar">هون بيشغّله Rollout</text>
           </g>
 
-          <!-- Rollout -->
-          <g data-steps="2-">
-            <rect class="d-k8s" x="262" y="190" width="180" height="90" rx="6" data-now="2"/>
-            <text class="d-title" x="352" y="220" text-anchor="middle">Rollout</text>
-            <text class="d-code" x="352" y="242" text-anchor="middle">price-api</text>
-            <text class="d-small" x="352" y="266" text-anchor="middle">tracking-id: price-api</text>
-          </g>
-
-          <!-- ReplicaSet (current) -->
           <g data-steps="3-">
-            <rect class="d-k8s" x="500" y="60" width="200" height="90" rx="6" data-now="3"/>
-            <text class="d-title" x="600" y="88" text-anchor="middle">ReplicaSet</text>
-            <text class="d-code" x="600" y="110" text-anchor="middle">price-api-75df45fdb</text>
-            <text class="d-small" x="600" y="132" text-anchor="middle" data-steps="3-5" data-lang="en">wants 3 pods</text>
-            <text class="d-small" x="600" y="132" text-anchor="middle" direction="rtl" data-steps="3-5" data-lang="ar">يريد 3 بودات</text>
-            <text class="d-small" x="600" y="132" text-anchor="middle" data-steps="6-" data-lang="en">old version: wants 0 pods</text>
-            <text class="d-small" x="600" y="132" text-anchor="middle" direction="rtl" data-steps="6-" data-lang="ar">نسخة قديمة: يريد 0 بودات</text>
-            <path class="d-arrow-own" d="M500 115 C 470 120, 450 170, 442 205" marker-end="url(#k3)"/>
-            <text class="d-small" x="462" y="150" fill="#2554a6" data-lang="en">owner</text>
-            <text class="d-small" x="462" y="150" fill="#2554a6" direction="rtl" data-lang="ar">المالك</text>
+            <rect class="d-k8s" x="516" y="150" width="196" height="88" rx="10" data-now="3,5"/>
+            <text class="d-title" x="614" y="178" text-anchor="middle">ReplicaSet</text>
+            <text class="d-code" x="614" y="200" text-anchor="middle">price-api-7bfb7f5bb8</text>
+            <text class="d-small" x="614" y="224" text-anchor="middle" data-lang="en">keeps 3 pods running</text><text class="d-small" x="614" y="224" text-anchor="middle" direction="rtl" data-lang="ar">بيخلّي ⁦3 pods⁩ شغّالين</text>
+            <path class="d-arrow-own" d="M514 194 H466" marker-end="url(#ah-blue)"/>
+            <text class="d-small d-blue" x="490" y="184" text-anchor="middle">owner</text>
           </g>
 
-          <!-- Pods of the current ReplicaSet -->
-          <g data-steps="4-5">
-            <g class="pod-stable" transform="translate(760,30)" data-steps="4"><rect class="pod-body" width="110" height="34" rx="2"/><path class="pod-ribs" d="M12 4v26M24 4v26M36 4v26M48 4v26M60 4v26M72 4v26M84 4v26M96 4v26"/></g>
-            <g class="pod-new" transform="translate(760,30)" data-steps="5"><rect class="pod-body" width="110" height="34" rx="2"/><path class="pod-ribs" d="M12 4v26M24 4v26M36 4v26M48 4v26M60 4v26M72 4v26M84 4v26M96 4v26"/></g>
-            <g class="pod-stable" transform="translate(760,88)"><rect class="pod-body" width="110" height="34" rx="2"/><path class="pod-ribs" d="M12 4v26M24 4v26M36 4v26M48 4v26M60 4v26M72 4v26M84 4v26M96 4v26"/></g>
-            <g class="pod-stable" transform="translate(760,146)"><rect class="pod-body" width="110" height="34" rx="2"/><path class="pod-ribs" d="M12 4v26M24 4v26M36 4v26M48 4v26M60 4v26M72 4v26M84 4v26M96 4v26"/></g>
-            <text class="d-code" x="815" y="78" text-anchor="middle" data-steps="4">-bd5t9</text>
-            <text class="d-code" x="815" y="78" text-anchor="middle" fill="#2554a6" data-steps="5">-x7k2p (new)</text>
-            <text class="d-code" x="815" y="136" text-anchor="middle">-c62ll</text>
-            <text class="d-code" x="815" y="194" text-anchor="middle">-vnpxr</text>
-            <path class="d-arrow-own" d="M760 105 H704" marker-end="url(#k3)"/>
-            <text class="d-small" x="732" y="98" text-anchor="middle" fill="#2554a6" data-lang="en">owner</text>
-            <text class="d-small" x="732" y="98" text-anchor="middle" fill="#2554a6" direction="rtl" data-lang="ar">المالك</text>
+          <g data-steps="4-">
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="788" y="34" width="100" height="56" data-steps="4" data-anim="fade"/>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="788" y="34" width="100" height="56" data-steps="5-" data-anim="drop" style="transition-delay:.25s"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="788" y="166" width="100" height="56" data-anim="drop" data-steps="4-" style="transition-delay:.1s"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="788" y="298" width="100" height="56" data-anim="drop" data-steps="4-" style="transition-delay:.2s"/>
+            <text class="d-code" x="838" y="108" text-anchor="middle" data-steps="4">-cm666</text>
+            <text class="d-code d-blue" x="838" y="108" text-anchor="middle" data-steps="5-">-x7k2p</text>
+            <text class="d-code" x="838" y="240" text-anchor="middle">-fnr2f</text>
+            <text class="d-code" x="838" y="372" text-anchor="middle">-zbk4j</text>
+            <path class="d-arrow-own" d="M784 62 C 748 62, 752 178, 716 184" marker-end="url(#ah-blue)"/>
+            <path class="d-arrow-own" d="M784 194 H716"/>
+            <path class="d-arrow-own" d="M784 326 C 748 326, 752 210, 716 204"/>
+            <text class="d-small d-blue" x="750" y="186" text-anchor="middle">owner</text>
           </g>
           <g data-steps="5">
-            <path d="M752 22 L878 72 M878 22 L752 72" stroke="#b5432c" stroke-width="2.5" opacity="0.0"/>
-            <text class="d-small" x="815" y="20" text-anchor="middle" fill="#b5432c" data-lang="en">-bd5t9 died, replaced</text>
-            <text class="d-small" x="815" y="20" text-anchor="middle" fill="#b5432c" direction="rtl" data-lang="ar">-bd5t9 توقف، واستُبدل</text>
+            <use class="ic-red" href="assets/sprite.svg#i-x" x="648" y="26" width="22" height="22" data-anim="pop"/>
+            <text class="d-small d-red" x="676" y="42" data-lang="en">-cm666 deleted</text><text class="d-small d-red" x="778" y="42" text-anchor="start" direction="rtl" data-lang="ar">انحذف ⁦-cm666⁩</text>
           </g>
 
-          <!-- New ReplicaSet after an image change -->
-          <g data-steps="6-">
-            <rect class="d-k8s" x="500" y="300" width="200" height="90" rx="6" data-now="6"/>
-            <text class="d-title" x="600" y="328" text-anchor="middle">ReplicaSet</text>
-            <text class="d-code" x="600" y="350" text-anchor="middle">price-api-8b45ff4b5</text>
-            <text class="d-small" x="600" y="372" text-anchor="middle" data-lang="en">new image: wants 3 pods</text>
-            <text class="d-small" x="600" y="372" text-anchor="middle" direction="rtl" data-lang="ar">صورة جديدة: يريد 3 بودات</text>
-            <path class="d-arrow-own" d="M500 345 C 470 340, 450 300, 442 282" marker-end="url(#k3)"/>
-            <g class="pod-new" transform="translate(760,270)"><rect class="pod-body" width="110" height="34" rx="2"/><path class="pod-ribs" d="M12 4v26M24 4v26M36 4v26M48 4v26M60 4v26M72 4v26M84 4v26M96 4v26"/></g>
-            <g class="pod-new" transform="translate(760,328)"><rect class="pod-body" width="110" height="34" rx="2"/><path class="pod-ribs" d="M12 4v26M24 4v26M36 4v26M48 4v26M60 4v26M72 4v26M84 4v26M96 4v26"/></g>
-            <g class="pod-new" transform="translate(760,386)"><rect class="pod-body" width="110" height="34" rx="2"/><path class="pod-ribs" d="M12 4v26M24 4v26M36 4v26M48 4v26M60 4v26M72 4v26M84 4v26M96 4v26"/></g>
-            <path class="d-arrow-own" d="M760 345 H704" marker-end="url(#k3)"/>
+          <g data-steps="6">
+            <rect x="258" y="14" width="636" height="368" rx="12" fill="#b5432c" fill-opacity="0.07" stroke="#b5432c" stroke-width="2" stroke-dasharray="7 5"/>
+            <use class="ic-red" href="assets/sprite.svg#i-trash" x="20" y="372" width="22" height="22"/>
+            <text class="d-text d-red" x="50" y="389" font-weight="600" data-lang="en">delete the top owner</text><text class="d-text d-red" x="250" y="389" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">احذف الـ owner اللي فوق</text>
           </g>
-
-          <!-- Delete the Rollout -->
-          <g data-steps="7">
-            <rect x="250" y="20" width="635" height="405" rx="10" fill="#b5432c" fill-opacity="0.08" stroke="#b5432c" stroke-width="2" stroke-dasharray="7 5"/>
-            <text class="d-text" x="265" y="45" fill="#b5432c" font-weight="600" data-lang="en">delete the Rollout: all of this is deleted too</text>
-            <text class="d-text" x="870" y="45" fill="#b5432c" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">احذف الـ Rollout: كل هذا يُحذف معه</text>
-          </g>
-
-          <defs>
-            <marker id="k2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker>
-            <marker id="k3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2554a6"/></marker>
-          </defs>
         </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 7</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
-            <span data-lang="en"><strong>It starts with a file.</strong> <code>deploy/rollout.yaml</code> in Git says: I want a Rollout called price-api, with 3 pods.</span>
-            <span data-lang="ar"><strong>يبدأ كل شيء بملف.</strong> الملف <code>deploy/rollout.yaml</code> في Git يقول: أريد Rollout اسمه price-api، فيه 3 بودات.</span>
+            <span data-lang="en"><strong>It starts with a file.</strong> <code>deploy/deployment.yaml</code> in Git says: I want a Deployment called price-api.</span>
+            <span data-lang="ar"><strong>كل إشي بيبدأ بملف.</strong> الملف <code>deploy/deployment.yaml</code> في Git بيقول: بدّي Deployment اسمه price-api.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Argo CD creates the Rollout.</strong> It copies what Git says into the cluster. Argo CD is not an owner: it only writes a note on the Rollout, <code>tracking-id: price-api</code>, so it knows "this one comes from my Git folder".</span>
-            <span data-lang="ar"><strong>Argo CD يصنع الـ Rollout.</strong> ينسخ ما يقوله Git إلى الكلاستر. Argo CD ليس مالكاً: هو فقط يكتب ملاحظة على الـ Rollout، <code>tracking-id: price-api</code>، حتى يعرف "هذا جاء من مجلد Git الخاص بي".</span>
+            <span data-lang="en"><strong>Argo CD creates the Deployment.</strong> It copies the file into the cluster. The Deployment describes our pod: which image, which port.</span>
+            <span data-lang="ar"><strong>Argo CD بيعمل الـ Deployment.</strong> بينسخ الملف على الـ cluster. والـ Deployment بيوصف الـ pod تبعنا: أي image، وأي port.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The Rollout creates a ReplicaSet.</strong> Its job is simple: keep exactly 3 copies of one pod running. Its name ends with a code (<code>75df45fdb</code>) made from the pod settings. The ReplicaSet writes down its owner: the Rollout.</span>
-            <span data-lang="ar"><strong>الـ Rollout يصنع ReplicaSet.</strong> مهمته بسيطة: أن يبقي 3 نسخ بالضبط من البود تعمل. اسمه ينتهي برمز (<code>75df45fdb</code>) مصنوع من إعدادات البود. الـ ReplicaSet يكتب اسم مالكه: الـ Rollout.</span>
+            <span data-lang="en"><strong>A ReplicaSet appears.</strong> It has one job: keep exactly 3 copies of the pod running. It writes down who is above it. That is its <code>owner</code>.</span>
+            <span data-lang="ar"><strong>بيطلع ReplicaSet.</strong> إله شغلة وحدة: يخلّي 3 نسخ بالزبط من الـ pod شغّالين. وبيسجّل عنده مين اللي فوقه، وهاد هو الـ <code>owner</code> تبعه.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The ReplicaSet creates 3 pods.</strong> Each pod name is the ReplicaSet name plus 5 random letters. Each pod writes down its owner: the ReplicaSet. Now you can read the chain from the bottom: pod → ReplicaSet → Rollout.</span>
-            <span data-lang="ar"><strong>الـ ReplicaSet يصنع 3 بودات.</strong> اسم كل بود هو اسم الـ ReplicaSet مع 5 أحرف عشوائية. كل بود يكتب اسم مالكه: الـ ReplicaSet. الآن يمكنك قراءة السلسلة من الأسفل: بود ← ReplicaSet ← Rollout.</span>
+            <span data-lang="en"><strong>The ReplicaSet creates 3 pods.</strong> Each pod name is the ReplicaSet name plus 5 random letters. Each pod writes down its owner: the ReplicaSet.</span>
+            <span data-lang="ar"><strong>الـ ReplicaSet بيعمل ⁦3 pods⁩.</strong> اسم كل pod هو اسم الـ ReplicaSet وبعده 5 حروف عشوائية. وكل pod بيسجّل الـ owner تبعه: الـ ReplicaSet.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>A pod dies.</strong> The ReplicaSet sees 2, wants 3, and makes a new pod with a new name. The new pod has the same owner. This is why a deleted pod "comes back": it is not the same pod, it is a new one.</span>
-            <span data-lang="ar"><strong>بود يتوقف.</strong> الـ ReplicaSet يرى 2 ويريد 3، فيصنع بوداً جديداً باسم جديد. البود الجديد له نفس المالك. لهذا البود المحذوف "يعود": ليس هو نفس البود، بل بود جديد.</span>
+            <span data-lang="en"><strong>A pod is deleted.</strong> The ReplicaSet sees 2, wants 3, and makes a new pod with a new name. A deleted pod does not "come back": a new one takes its place.</span>
+            <span data-lang="ar"><strong>انحذف pod.</strong> الـ ReplicaSet شايف 2 وبدّه 3، فبيعمل pod جديد باسم جديد. الـ pod المحذوف ما «برجع»، بييجي واحد جديد مكانه.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>You change the image.</strong> The pod settings changed, so the code changes too. The Rollout makes a new ReplicaSet and moves the pods over. The old ReplicaSet stays with 0 pods, so going back is fast. Your cluster keeps 2 old ones (<code>revisionHistoryLimit: 2</code>).</span>
-            <span data-lang="ar"><strong>تغيّر الصورة (image).</strong> إعدادات البود تغيرت، فتغيّر الرمز أيضاً. الـ Rollout يصنع ReplicaSet جديداً وينقل البودات إليه. الـ ReplicaSet القديم يبقى بـ 0 بودات، حتى يكون الرجوع سريعاً. الكلاستر عندك يحتفظ باثنين قديمين (<code>revisionHistoryLimit: 2</code>).</span>
-          </li>
-          <li>
-            <span data-lang="en"><strong>You delete the Rollout.</strong> Kubernetes' garbage collector follows the owners: the ReplicaSets have lost their owner, so they are deleted, and then their pods. You delete one thing, and its whole family goes.</span>
-            <span data-lang="ar"><strong>تحذف الـ Rollout.</strong> جامع القمامة (garbage collector) في Kubernetes يتبع المالكين: الـ ReplicaSets فقدت مالكها فتُحذف، ثم تُحذف بوداتها. تحذف شيئاً واحداً، فتذهب عائلته كلها.</span>
+            <span data-lang="en"><strong>Delete the top owner.</strong> Everything below it goes too: the ReplicaSet, then its pods. Then Argo CD sees that Git still wants the app, and creates it all again. That is demo 3.</span>
+            <span data-lang="ar"><strong>احذف الـ owner اللي فوق.</strong> كل اللي تحته بينحذف معه: الـ ReplicaSet، وبعده الـ pods. وبعدها Argo CD بيشوف إنه Git لسّا بدّه التطبيق، فبيرجع يعمله كله. وهاد هو العرض 3.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
+    <div class="note" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">One detail about our cluster</span><span data-lang="ar">ملاحظة عن الـ cluster تبعنا</span></strong>
+      <span data-lang="en">In a normal project the Deployment itself is the owner of the ReplicaSet. In this workshop a helper called a <strong>Rollout</strong> runs the pods of our Deployment, so if you ask the ReplicaSet for its owner, it answers <code>Rollout price-api</code>. The idea is the same. You meet the Rollout in demo 2.</span>
+      <span data-lang="ar">بأي مشروع عادي، الـ Deployment نفسه هو الـ owner تبع الـ ReplicaSet. بهاي الورشة في مساعد اسمه <strong>Rollout</strong>، هو اللي بيشغّل الـ pods تبعت الـ Deployment. فإذا سألت الـ ReplicaSet مين الـ owner تبعه، بيجاوب <code>Rollout price-api</code>. والفكرة نفسها. رح تتعرّف على الـ Rollout بالعرض 2.</span>
+    </div>
 
-    <div class="split" style="margin-top: 1.5rem">
-      <div class="prose">
-        <h3><span data-lang="en">Where the owner is written</span><span data-lang="ar">أين يُكتب المالك</span></h3>
+    <div style="max-width: 640px; margin-top: 1.75rem">
+      <div class="yard" data-yard data-rs="price-api-7bfb7f5bb8">
+        <div class="yard-head">
+          <h3><span data-lang="en">Try it: delete a pod</span><span data-lang="ar">جرّب: احذف pod</span></h3>
+          <p>
+            <span data-lang="en">The crane is the ReplicaSet. It owns these 3 pods, and it has one job: keep 3 running.</span>
+            <span data-lang="ar">الرافعة هي الـ ReplicaSet. هو الـ owner تبع هدول الـ ⁦3 pods⁩، وشغلته وحدة: يضل في 3 شغّالين.</span>
+          </p>
+        </div>
+        <svg viewBox="0 0 560 300" role="img" aria-label="A crane called ReplicaSet keeps 3 pods on the dock">
+          <!-- ground and rails -->
+          <rect class="d-ground" x="0" y="234" width="560" height="66"/>
+          <path d="M0 268H560" stroke="#c9d0d7" stroke-width="2" stroke-dasharray="18 12"/>
+          <rect class="rail" x="8" y="230" width="544" height="5" rx="1"/>
+          <!-- crane legs (A-frames) -->
+          <path class="leg" d="M14 231 L36 66 L58 231"/>
+          <path class="leg" d="M502 231 L524 66 L546 231"/>
+          <!-- counter -->
+          <g class="counter" transform="translate(20 2)">
+            <rect width="196" height="34" rx="8"/>
+            <text class="counter-num" x="38" y="25" text-anchor="middle">3 / 3</text>
+            <text class="counter-cap" x="70" y="22" data-lang="en">running / wanted</text>
+            <text class="counter-cap" x="186" y="22" text-anchor="start" direction="rtl" data-lang="ar">شغّال / مطلوب</text>
+          </g>
+          <!-- slots with pods -->
+          <g class="slot" data-x="110">
+            <rect class="slot-ghost" x="62" y="176" width="96" height="54" rx="15"/>
+            <use class="slot-pod pod-stable" href="assets/sprite.svg#pod" x="62" y="176" width="96" height="54"/>
+            <text class="slot-name" x="110" y="256" text-anchor="middle">-cm666</text>
+          </g>
+          <g class="slot" data-x="250">
+            <rect class="slot-ghost" x="202" y="176" width="96" height="54" rx="15"/>
+            <use class="slot-pod pod-stable" href="assets/sprite.svg#pod" x="202" y="176" width="96" height="54"/>
+            <text class="slot-name" x="250" y="256" text-anchor="middle">-fnr2f</text>
+          </g>
+          <g class="slot" data-x="390">
+            <rect class="slot-ghost" x="342" y="176" width="96" height="54" rx="15"/>
+            <use class="slot-pod pod-stable" href="assets/sprite.svg#pod" x="342" y="176" width="96" height="54"/>
+            <text class="slot-name" x="390" y="256" text-anchor="middle">-zbk4j</text>
+          </g>
+          <!-- beam -->
+          <rect class="beam" x="20" y="40" width="520" height="26" rx="3"/>
+          <path d="M44 44v18M64 44v18M84 44v18M104 44v18" stroke="rgba(20,22,28,.25)" stroke-width="2"/>
+          <text class="beam-text" x="124" y="58">ReplicaSet price-api-7bfb7f5bb8</text>
+          <!-- trolley, cable, hook and the pod it carries -->
+          <g class="trolley" data-park="466">
+            <rect x="-24" y="62" width="48" height="14" rx="3" fill="#3a414d"/>
+            <circle cx="-13" cy="64" r="4" fill="#14161c"/><circle cx="13" cy="64" r="4" fill="#14161c"/>
+            <line class="cable" x1="0" y1="76" x2="0" y2="96" data-top="96" data-ground="170"/>
+            <g class="hook">
+              <rect class="spreader" x="-40" y="0" width="80" height="6" rx="2"/>
+              <use class="load pod-new" href="assets/sprite.svg#pod" x="-48" y="6" width="96" height="54"/>
+            </g>
+          </g>
+        </svg>
+        <ol class="chain-row" aria-label="Owner chain">
+          <li><b>Deployment</b> <code>price-api</code></li>
+          <li><b>Rollout</b> <code>price-api</code></li>
+          <li><b>ReplicaSet</b> <code>price-api-7bfb7f5bb8</code></li>
+          <li><b>3 pods</b></li>
+        </ol>
+        <div class="actions">
+          <button class="btn primary" type="button" data-delete><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/sprite.svg#i-trash"/></svg><span data-lang="en">Delete a pod</span><span data-lang="ar">احذف pod</span></button>
+          <p class="log" aria-live="polite"></p>
+        </div>
+      </div>
+
+    </div>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Try it</span><span data-lang="ar">جرّب</span></strong>
+      <span data-lang="en">Ask every pod who its owner is, then list the Deployment, the Rollout and the ReplicaSets:</span>
+      <span data-lang="ar">اسأل كل pod مين الـ owner تبعه، وبعدها اعرض الـ Deployment والـ Rollout والـ ReplicaSets:</span>
+<pre><code><span class="p">$ </span>kubectl --context devops-workshop -n workshop get pods \
+    -o custom-columns='POD:.metadata.name,OWNER:.metadata.ownerReferences[0].name'
+<span class="p">$ </span>kubectl --context devops-workshop -n workshop get deployments,rollouts,replicasets</code></pre>
+    </div>
+
+    <details class="more" id="owner-yaml">
+      <summary><span data-lang="en">More: where the owner is written</span><span data-lang="ar">للي بدّه أكثر: وين مكتوب الـ owner</span></summary>
+      <div class="more-body">
         <p>
-          <span data-lang="en">Every pod has a list called <code>ownerReferences</code>. This one comes from the workshop cluster. Yours has the same shape, with different codes in the names:</span>
-          <span data-lang="ar">لكل بود قائمة اسمها <code>ownerReferences</code>. هذه القائمة من كلاستر الورشة. قائمتك لها نفس الشكل، مع رموز مختلفة في الأسماء:</span>
+          <span data-lang="en">Every pod has a list called <code>ownerReferences</code>. This one comes from the workshop cluster:</span>
+          <span data-lang="ar">كل pod عنده قائمة اسمها <code>ownerReferences</code>. هاي من الـ cluster تبع الورشة:</span>
         </p>
 <pre><code>metadata:
-  name: price-api-75df45fdb-bd5t9
+  name: price-api-7bfb7f5bb8-cm666
   ownerReferences:
   - apiVersion: apps/v1
     kind: ReplicaSet
-    name: price-api-75df45fdb
+    name: price-api-7bfb7f5bb8
     controller: true          <span class="c"># this owner manages me</span>
     blockOwnerDeletion: true  <span class="c"># delete me before my owner is fully gone</span></code></pre>
         <p>
           <span data-lang="en">In Lens, open a pod and look for "Controlled By". It shows the same owner.</span>
-          <span data-lang="ar">في Lens، افتح أي بود وابحث عن "Controlled By". ستجد نفس المالك.</span>
+          <span data-lang="ar">في Lens، افتح أي pod ودوّر على "Controlled By". رح تلاقي نفس الـ owner.</span>
         </p>
       </div>
-      <div class="prose">
-        <h3><span data-lang="en">Rollout or Deployment?</span><span data-lang="ar">Rollout أم Deployment؟</span></h3>
-        <p>
-          <span data-lang="en">Most projects use a <strong>Deployment</strong>. It works the same way: Deployment → ReplicaSet → Pod.</span>
-          <span data-lang="ar">أغلب المشاريع تستخدم <strong>Deployment</strong>. وهو يعمل بنفس الطريقة: Deployment ← ReplicaSet ← Pod.</span>
-        </p>
-        <p>
-          <span data-lang="en">A <strong>Rollout</strong> comes from Argo Rollouts. It is a Deployment with extra powers: it can send a new version to a few users first, check the numbers, and go back by itself. That is demo 2.</span>
-          <span data-lang="ar">الـ <strong>Rollout</strong> يأتي من Argo Rollouts. هو Deployment بقدرات إضافية: يمكنه إرسال النسخة الجديدة لعدد قليل من المستخدمين أولاً، ثم يفحص الأرقام، ويرجع وحده إذا لزم. هذا هو العرض الثاني.</span>
-        </p>
-        <div class="note try">
-          <strong><span data-lang="en">Try it</span><span data-lang="ar">جرّب</span></strong>
-          <span data-lang="en">Ask any pod who its owner is, then see all ReplicaSets:</span>
-          <span data-lang="ar">اسأل أي بود من هو مالكه، ثم شاهد كل الـ ReplicaSets:</span>
-<pre><code><span class="p">$ </span>kubectl --context devops-workshop -n workshop get pods \
-    -o custom-columns='POD:.metadata.name,OWNER:.metadata.ownerReferences[0].name'
-<span class="p">$ </span>kubectl --context devops-workshop -n workshop get replicasets</code></pre>
+    </details>
+    <details class="more" id="rollout">
+      <summary><span data-lang="en">More: Deployment and Rollout, the difference</span><span data-lang="ar">للي بدّه أكثر: الفرق بين Deployment وRollout</span></summary>
+      <div class="more-body">
+        <div class="compare" style="margin-top:0">
+          <div>
+            <h3>Deployment</h3>
+            <p><span data-lang="en">Built into Kubernetes. It describes your pod and keeps the wanted number running. A new version replaces the old pods one after another.</span><span data-lang="ar">جزء من Kubernetes نفسه. بيوصف الـ pod تبعك، وبيخلّي العدد المطلوب شغّال. ولمّا تنزل نسخة جديدة، بيبدّل الـ pods القديمة وحدة ورا التانية.</span></p>
+          </div>
+          <div>
+            <h3>Rollout</h3>
+            <p><span data-lang="en">An add-on from Argo Rollouts. It runs the pods of our Deployment (the link is called <code>workloadRef</code>), and adds two powers: it gives a new version to a few users first, and it goes back by itself if the numbers are bad.</span><span data-lang="ar">إضافة من Argo Rollouts. بيشغّل الـ pods تبعت الـ Deployment تبعنا (الربط اسمه <code>workloadRef</code>)، وبيزيد شغلتين: بيعطي النسخة الجديدة لعدد قليل من المستخدمين بالأول، وإذا الأرقام سيئة بيرجع للنسخة القديمة لحاله.</span></p>
+          </div>
         </div>
       </div>
-    </div>
+    </details>
   </section>
 
-  <!-- ===================== 3. Labels and Services ===================== -->
-  <section class="section" id="labels">
+  <section class="section" id="kinds">
     <div class="prose">
-      <h2><span data-lang="en">How traffic finds the pods: labels</span><span data-lang="ar">كيف تصل الطلبات إلى البودات: الـ labels</span></h2>
+      <h2 class="h-num"><span class="n">3</span><span><span data-lang="en">Kinds of owners</span><span data-lang="ar">أنواع الـ owners</span></span></h2>
       <p>
-        <span data-lang="en">Pod names change all the time, so nothing should depend on a name. Instead, pods carry labels: short tags like <code>app: price-api</code>. A Service sends traffic to every pod with the right label.</span>
-        <span data-lang="ar">أسماء البودات تتغير دائماً، لذلك لا يجب أن يعتمد شيء على الاسم. بدلاً من ذلك، تحمل البودات labels: علامات قصيرة مثل <code>app: price-api</code>. الـ Service يرسل الطلبات إلى كل بود يحمل العلامة الصحيحة.</span>
+        <span data-lang="en">A Deployment is the most common owner, but not the only one. Kubernetes has a few kinds, one for each kind of work. The idea is always the same: you say what you want, and the owner keeps it true.</span>
+        <span data-lang="ar">الـ Deployment هو أشهر owner، بس مش الوحيد. Kubernetes فيه كم نوع، وكل نوع إله شغل بيناسبه. والفكرة دايمًا نفسها: إنت بتقول شو بدّك، والـ owner بيخلّيه يضل هيك.</span>
+      </p>
+      <p>
+        <span data-lang="en">This picture shows a bigger cluster with 3 nodes, so you can see where the pods go. The names in it are examples.</span>
+        <span data-lang="ar">هاي الرسمة فيها cluster أكبر بـ ⁦3 nodes⁩، عشان تشوف وين بتروح الـ pods. والأسماء اللي فيها أمثلة.</span>
       </p>
     </div>
+    <p class="goal"><span data-lang="en">After this picture you can pick the right owner for an app.</span><span data-lang="ar">بعد هالرسمة بتعرف تختار الـ owner المناسب لأي تطبيق.</span></p>
 
-    <figure class="stepper" aria-label="Labels and the Service">
+    <figure class="stepper" aria-label="Kinds of owners">
       <div class="stage" tabindex="0">
-        <svg viewBox="0 0 900 340" role="img" aria-label="A Service picks pods by label">
-          <g class="pod-stable" transform="translate(400,40)" data-now="1"><rect class="pod-body" width="90" height="40" rx="2"/><path class="pod-ribs" d="M12 5v30M24 5v30M36 5v30M48 5v30M60 5v30M72 5v30"/></g>
-          <g class="pod-stable" transform="translate(530,40)"><rect class="pod-body" width="90" height="40" rx="2"/><path class="pod-ribs" d="M12 5v30M24 5v30M36 5v30M48 5v30M60 5v30M72 5v30"/></g>
-          <g class="pod-stable" transform="translate(660,40)"><rect class="pod-body" width="90" height="40" rx="2"/><path class="pod-ribs" d="M12 5v30M24 5v30M36 5v30M48 5v30M60 5v30M72 5v30"/></g>
-          <text class="d-code" x="445" y="100" text-anchor="middle">app: price-api</text><text class="d-code" x="445" y="118" text-anchor="middle">role: stable</text>
-          <text class="d-code" x="575" y="100" text-anchor="middle">app: price-api</text><text class="d-code" x="575" y="118" text-anchor="middle">role: stable</text>
-          <text class="d-code" x="705" y="100" text-anchor="middle">app: price-api</text><text class="d-code" x="705" y="118" text-anchor="middle">role: stable</text>
+        <svg viewBox="0 0 900 360" role="img" aria-label="Deployment, StatefulSet, DaemonSet, Job and CronJob, and where their pods run">
+          <rect class="d-node" x="300" y="30" width="180" height="300" rx="10"/><use class="ic-blue" href="assets/sprite.svg#node" x="312" y="40" width="20" height="20"/><text class="d-label" x="338" y="55">node 1</text><rect class="d-node" x="500" y="30" width="180" height="300" rx="10"/><use class="ic-blue" href="assets/sprite.svg#node" x="512" y="40" width="20" height="20"/><text class="d-label" x="538" y="55">node 2</text><rect class="d-node" x="700" y="30" width="180" height="300" rx="10"/><use class="ic-blue" href="assets/sprite.svg#node" x="712" y="40" width="20" height="20"/><text class="d-label" x="738" y="55">node 3</text>
+          <rect class="d-k8s" x="20" y="130" width="240" height="100" rx="10"/>
+          <g data-steps="1" data-anim="fade"><use class="ic-blue" href="assets/sprite.svg#i-layers" x="36" y="150" width="26" height="26"/><text class="d-title" x="72" y="170" font-size="20">Deployment</text><text class="d-small" x="140" y="202" text-anchor="middle" data-lang="en">any node, any name</text><text class="d-small" x="140" y="202" text-anchor="middle" direction="rtl" data-lang="ar">أي node، وأي اسم</text></g>
+          <g data-steps="2" data-anim="fade"><use class="ic-blue" href="assets/sprite.svg#i-disk" x="36" y="150" width="26" height="26"/><text class="d-title" x="72" y="170" font-size="20">StatefulSet</text><text class="d-small" x="140" y="202" text-anchor="middle" data-lang="en">fixed names, own disk</text><text class="d-small" x="140" y="202" text-anchor="middle" direction="rtl" data-lang="ar">أسماء ثابتة، وdisk لكل واحد</text></g>
+          <g data-steps="3" data-anim="fade"><use class="ic-blue" href="assets/sprite.svg#i-node" x="36" y="150" width="26" height="26"/><text class="d-title" x="72" y="170" font-size="20">DaemonSet</text><text class="d-small" x="140" y="202" text-anchor="middle" data-lang="en">one pod on every node</text><text class="d-small" x="140" y="202" text-anchor="middle" direction="rtl" data-lang="ar">pod واحد على كل node</text></g>
+          <g data-steps="4" data-anim="fade"><use class="ic-blue" href="assets/sprite.svg#i-check" x="36" y="150" width="26" height="26"/><text class="d-title" x="72" y="170" font-size="20">Job</text><text class="d-small" x="140" y="202" text-anchor="middle" data-lang="en">runs once, then stops</text><text class="d-small" x="140" y="202" text-anchor="middle" direction="rtl" data-lang="ar">بيشتغل مرة، وبيخلص</text></g>
+          <g data-steps="5" data-anim="fade"><use class="ic-blue" href="assets/sprite.svg#i-clock" x="36" y="150" width="26" height="26"/><text class="d-title" x="72" y="170" font-size="20">CronJob</text><text class="d-small" x="140" y="202" text-anchor="middle" data-lang="en">a Job on a timetable</text><text class="d-small" x="140" y="202" text-anchor="middle" direction="rtl" data-lang="ar">Job بمواعيد ثابتة</text></g>
 
-          <g data-steps="2-">
-            <rect class="d-k8s" x="30" y="120" width="220" height="90" rx="6" data-now="2"/>
-            <text class="d-title" x="140" y="150" text-anchor="middle">Service: price-api</text>
-            <text class="d-code" x="140" y="174" text-anchor="middle">selector:</text>
-            <text class="d-code" x="140" y="194" text-anchor="middle">app: price-api</text>
-            <path class="d-arrow" d="M250 150 C 320 120, 360 70, 398 62" marker-end="url(#k4)"/>
-            <path class="d-arrow" d="M250 158 C 360 140, 480 110, 530 82" marker-end="url(#k4)"/>
-            <path class="d-arrow" d="M250 166 C 400 160, 600 120, 660 82" marker-end="url(#k4)"/>
+          <g data-steps="1" data-anim="fade">
+            <path class="d-wire" style="stroke-dasharray:none;stroke:#7d8794" d="M262 160 H280 V14 M280 14 H812 M412 14 V76 M280 160 V194 H338 M812 14 V76"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="340" y="78" width="100" height="56" data-steps="1" data-anim="drop"/><text class="d-code" x="390" y="150" text-anchor="middle">web-7c9d-x2kq</text>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="340" y="166" width="100" height="56" data-steps="1" data-anim="drop" style="transition-delay:.1s"/><text class="d-code" x="390" y="238" text-anchor="middle">web-7c9d-p8mz</text>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="740" y="78" width="100" height="56" data-steps="1" data-anim="drop" style="transition-delay:.2s"/><text class="d-code" x="790" y="150" text-anchor="middle">web-7c9d-k4tv</text>
           </g>
-
-          <g data-steps="3-">
-            <g class="pod-stable" transform="translate(790,40)" opacity="0.55"><rect class="pod-body" width="90" height="40" rx="2" fill="#c9d0d7"/><path class="pod-ribs" d="M12 5v30M24 5v30M36 5v30M48 5v30M60 5v30M72 5v30"/></g>
-            <text class="d-code" x="835" y="100" text-anchor="middle">app: other</text>
-            <text class="d-small" x="835" y="120" text-anchor="middle" fill="#b5432c" data-lang="en">no match, no traffic</text>
-            <text class="d-small" x="835" y="120" text-anchor="middle" fill="#b5432c" direction="rtl" data-lang="ar">لا تطابق، لا طلبات</text>
+          <g data-steps="2" data-anim="fade">
+            <path class="d-wire" style="stroke-dasharray:none;stroke:#7d8794" d="M262 160 H280 V14 M280 14 H812 M412 14 V76 M612 14 V76 M812 14 V76"/>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="340" y="78" width="100" height="56" data-steps="2" data-anim="drop"/><text class="d-code" x="390" y="150" text-anchor="middle">db-0</text>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="540" y="78" width="100" height="56" data-steps="2" data-anim="drop" style="transition-delay:.15s"/><text class="d-code" x="590" y="150" text-anchor="middle">db-1</text>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="740" y="78" width="100" height="56" data-steps="2" data-anim="drop" style="transition-delay:.3s"/><text class="d-code" x="790" y="150" text-anchor="middle">db-2</text>
+            <path class="d-wire" d="M390 158 v18 M590 158 v18 M790 158 v18"/>
+            <use class="ic-blue" href="assets/sprite.svg#i-disk" x="376" y="178" width="28" height="28"/><use class="ic-blue" href="assets/sprite.svg#i-disk" x="576" y="178" width="28" height="28"/><use class="ic-blue" href="assets/sprite.svg#i-disk" x="776" y="178" width="28" height="28"/>
+            <text class="d-code" x="390" y="226" text-anchor="middle" fill="#4a5261">disk-0</text>
+            <text class="d-code" x="590" y="226" text-anchor="middle" fill="#4a5261">disk-1</text>
+            <text class="d-code" x="790" y="226" text-anchor="middle" fill="#4a5261">disk-2</text>
           </g>
-
-          <g data-steps="4-">
-            <g class="pod-canary" transform="translate(530,180)" data-now="4"><rect class="pod-body" width="90" height="40" rx="2"/><path class="pod-ribs" d="M12 5v30M24 5v30M36 5v30M48 5v30M60 5v30M72 5v30"/></g>
-            <text class="d-code" x="575" y="240" text-anchor="middle">app: price-api</text>
-            <text class="d-code" x="575" y="258" text-anchor="middle" font-weight="600">role: canary</text>
-            <path class="d-arrow" d="M250 185 C 350 200, 450 200, 528 200" marker-end="url(#k4)"/>
-            <text class="d-small" x="380" y="222" text-anchor="middle" data-lang="en">matches too: gets about 1 in 4</text>
-            <text class="d-small" x="380" y="222" text-anchor="middle" direction="rtl" data-lang="ar">يطابق أيضاً: يأخذ تقريباً 1 من 4</text>
+          <g data-steps="3" data-anim="fade">
+            <path class="d-wire" style="stroke-dasharray:none;stroke:#7d8794" d="M262 160 H280 V14 M280 14 H812 M412 14 V76 M612 14 V76 M812 14 V76"/>
+            <use class="pod-canary" href="assets/sprite.svg#pod" x="340" y="78" width="100" height="56" data-steps="3" data-anim="drop"/><text class="d-code" x="390" y="150" text-anchor="middle">logs-4hx9p</text>
+            <use class="pod-canary" href="assets/sprite.svg#pod" x="540" y="78" width="100" height="56" data-steps="3" data-anim="drop" style="transition-delay:.15s"/><text class="d-code" x="590" y="150" text-anchor="middle">logs-r7c2m</text>
+            <use class="pod-canary" href="assets/sprite.svg#pod" x="740" y="78" width="100" height="56" data-steps="3" data-anim="drop" style="transition-delay:.3s"/><text class="d-code" x="790" y="150" text-anchor="middle">logs-w5kd8</text>
           </g>
-
-          <g data-steps="5">
-            <rect class="d-now" x="30" y="275" width="840" height="50" rx="6"/>
-            <text class="d-text" x="50" y="306" data-lang="en">Prometheus reads the role label, so Grafana can draw stable and canary as two lines.</text>
-            <text class="d-text" x="850" y="306" text-anchor="start" direction="rtl" data-lang="ar">Prometheus يقرأ علامة role، لذلك يرسم Grafana الـ stable والـ canary كخطّين منفصلين.</text>
+          <g data-steps="4" data-anim="fade">
+            <path class="d-wire" style="stroke-dasharray:none;stroke:#7d8794" d="M262 160 H280 V14 M280 14 H612 M612 14 V76"/>
+            <use class="pod-ghost" href="assets/sprite.svg#pod" x="540" y="78" width="100" height="56"/>
+            <use class="ic-green" href="assets/sprite.svg#i-check" x="576" y="92" width="28" height="28"/>
+            <text class="d-code" x="590" y="150" text-anchor="middle">report-9xk2f</text>
+            <text class="d-small d-green" x="590" y="174" text-anchor="middle" data-lang="en">Completed</text><text class="d-small d-green" x="590" y="174" text-anchor="middle" direction="rtl" data-lang="ar">خلص شغله</text>
           </g>
-          <defs><marker id="k4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker></defs>
+          <g data-steps="5" data-anim="fade">
+            <path class="d-wire" style="stroke-dasharray:none;stroke:#7d8794" d="M262 160 H280 V14 M280 14 H812 M412 14 V76 M612 14 V76 M812 14 V76"/>
+            <use class="pod-ghost" href="assets/sprite.svg#pod" x="340" y="78" width="100" height="56"/><use class="ic-green" href="assets/sprite.svg#i-check" x="376" y="92" width="28" height="28"/>
+            <use class="pod-ghost" href="assets/sprite.svg#pod" x="540" y="78" width="100" height="56"/><use class="ic-green" href="assets/sprite.svg#i-check" x="576" y="92" width="28" height="28"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="740" y="78" width="100" height="56" data-steps="5" data-anim="drop" style="transition-delay:.2s"/>
+            <text class="d-small" x="390" y="152" text-anchor="middle" data-lang="en">Monday 02:00</text><text class="d-small" x="390" y="152" text-anchor="middle" direction="rtl" data-lang="ar">الاثنين 02:00</text>
+            <text class="d-small" x="590" y="152" text-anchor="middle" data-lang="en">Tuesday 02:00</text><text class="d-small" x="590" y="152" text-anchor="middle" direction="rtl" data-lang="ar">الثلاثاء 02:00</text>
+            <text class="d-small" x="790" y="152" text-anchor="middle" data-lang="en">tonight 02:00</text><text class="d-small" x="790" y="152" text-anchor="middle" direction="rtl" data-lang="ar">الليلة 02:00</text>
+          </g>
         </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 5</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
-            <span data-lang="en"><strong>Pods carry labels.</strong> Every price-api pod has <code>app: price-api</code>. Argo Rollouts adds <code>role: stable</code>.</span>
-            <span data-lang="ar"><strong>البودات تحمل labels.</strong> كل بود من price-api يحمل <code>app: price-api</code>. وArgo Rollouts يضيف <code>role: stable</code>.</span>
+            <span data-lang="en"><strong>Deployment: for normal apps.</strong> The pods are all the same, they keep no data, and they can run on any node. If one dies, any new one will do. Most apps you write are this kind: a website, an API. In our cluster: <code>price-api</code>, <code>argocd-server</code>, <code>kps-grafana</code>.</span>
+            <span data-lang="ar"><strong>Deployment: للتطبيقات العادية.</strong> الـ pods كلهم زي بعض، ما بيخزّنوا data، وبيشتغلوا على أي node. وإذا واحد وقع، أي واحد جديد بيسدّ مكانه. أغلب التطبيقات اللي بتكتبها من هالنوع: موقع، أو API. عنّا في الـ cluster: <code>price-api</code> و<code>argocd-server</code> و<code>kps-grafana</code>.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The Service picks by label.</strong> Its selector says <code>app: price-api</code>. Every pod with that label gets requests. The Service has one fixed name, so other apps just call <code>http://price-api</code>.</span>
-            <span data-lang="ar"><strong>الـ Service يختار حسب العلامة.</strong> الـ selector الخاص به يقول <code>app: price-api</code>. كل بود يحمل هذه العلامة يستقبل طلبات. للـ Service اسم ثابت، فالتطبيقات الأخرى تنادي <code>http://price-api</code> فقط.</span>
+            <span data-lang="en"><strong>StatefulSet: for apps that keep data.</strong> Each pod has a fixed name (<code>db-0</code>, <code>db-1</code>) and can have its own disk. When <code>db-1</code> restarts, it comes back as <code>db-1</code>, with the same disk. Databases use this. In our cluster: <code>prometheus-kps-prometheus-0</code>.</span>
+            <span data-lang="ar"><strong>StatefulSet: للتطبيقات اللي بتخزّن data.</strong> كل pod إله اسم ثابت (<code>db-0</code>، <code>db-1</code>)، وممكن يكون إله disk خاص فيه. ولمّا <code>db-1</code> يعمل restart، بيرجع باسم <code>db-1</code> ومعه نفس الـ disk. قواعد البيانات بتستخدم هالنوع. عنّا في الـ cluster: <code>prometheus-kps-prometheus-0</code>.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>A different label gets nothing.</strong> A pod with <code>app: other</code> is ignored by this Service, even in the same namespace.</span>
-            <span data-lang="ar"><strong>علامة مختلفة لا تحصل على شيء.</strong> البود الذي يحمل <code>app: other</code> يتجاهله هذا الـ Service، حتى لو كان في نفس الـ namespace.</span>
+            <span data-lang="en"><strong>DaemonSet: one pod on every node.</strong> You do not choose a number. Add a node, and it gets its pod by itself. Good for helpers every machine needs, like log collectors. In our cluster: <code>kube-proxy</code>, <code>kindnet</code>.</span>
+            <span data-lang="ar"><strong>DaemonSet: pod واحد على كل node.</strong> إنت ما بتحدّد عدد. إذا زاد node جديد، بينزل عليه pod لحاله. مناسب للأشياء اللي لازم تكون على كل جهاز، زي اللي بيجمع الـ logs. عنّا في الـ cluster: <code>kube-proxy</code> و<code>kindnet</code>.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The canary also matches.</strong> In demo 2 a new pod starts with <code>role: canary</code>. It still has <code>app: price-api</code>, so the Service sends it about 1 in 4 requests.</span>
-            <span data-lang="ar"><strong>الـ canary يطابق أيضاً.</strong> في العرض الثاني يبدأ بود جديد يحمل <code>role: canary</code>. لكنه ما زال يحمل <code>app: price-api</code>، لذلك يرسل له الـ Service تقريباً 1 من كل 4 طلبات.</span>
+            <span data-lang="en"><strong>Job: do one task, then stop.</strong> The pod runs until the work is done, and it is not started again. Good for a database migration or a report.</span>
+            <span data-lang="ar"><strong>Job: شغلة وحدة، وبعدها بيوقف.</strong> الـ pod بيضل شغّال لحد ما يخلص الشغل، وما حدا بيرجع يشغّله. مناسب لـ database migration أو لتقرير.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Labels also feed the graphs.</strong> Prometheus keeps the <code>role</code> label on every number it collects, so it can compare the canary with the stable pods.</span>
-            <span data-lang="ar"><strong>العلامات تغذي الرسوم أيضاً.</strong> Prometheus يحتفظ بعلامة <code>role</code> مع كل رقم يجمعه، لذلك يستطيع مقارنة الـ canary بالبودات الـ stable.</span>
+            <span data-lang="en"><strong>CronJob: a Job on a timetable.</strong> It creates a new Job at set times, for example every night at 02:00 for a backup. So the chain is CronJob → Job → pod.</span>
+            <span data-lang="ar"><strong>CronJob: Job بمواعيد ثابتة.</strong> بيعمل Job جديد بأوقات محدّدة، مثلًا كل ليلة الساعة 02:00 عشان backup. فالسلسلة هي: ⁦CronJob → Job → pod⁩.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
+    <details class="more" id="kinds-table">
+      <summary><span data-lang="en">More: the five kinds in one table</span><span data-lang="ar">للي بدّه أكثر: الأنواع الخمسة بجدول واحد</span></summary>
+      <div class="more-body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th><span data-lang="en">Owner</span><span data-lang="ar">الـ owner</span></th>
+          <th><span data-lang="en">Use it for</span><span data-lang="ar">لشو بنستخدمه</span></th>
+          <th><span data-lang="en">Its pods</span><span data-lang="ar">الـ pods تبعته</span></th>
+          <th><span data-lang="en">In our cluster</span><span data-lang="ar">عنّا في الـ cluster</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><strong>Deployment</strong></td><td><span data-lang="en">Websites, APIs</span><span data-lang="ar">المواقع والـ APIs</span></td><td><span data-lang="en">All the same, random names</span><span data-lang="ar">كلهم زي بعض، وأسماء عشوائية</span></td><td><code>price-api</code>, <code>argocd-server</code>, <code>kps-grafana</code></td></tr>
+          <tr><td><strong>StatefulSet</strong></td><td><span data-lang="en">Databases</span><span data-lang="ar">قواعد البيانات</span></td><td><span data-lang="en">Fixed names: <code>-0</code>, <code>-1</code>, <code>-2</code></span><span data-lang="ar">أسماء ثابتة: <code>-0</code>، <code>-1</code>، <code>-2</code></span></td><td><code>prometheus-kps-prometheus</code></td></tr>
+          <tr><td><strong>DaemonSet</strong></td><td><span data-lang="en">Helpers for every machine</span><span data-lang="ar">أشياء لازم تكون على كل جهاز</span></td><td><span data-lang="en">One on every node</span><span data-lang="ar">واحد على كل node</span></td><td><code>kube-proxy</code>, <code>kindnet</code></td></tr>
+          <tr><td><strong>Job</strong></td><td><span data-lang="en">One task</span><span data-lang="ar">شغلة وحدة</span></td><td><span data-lang="en">Run until done</span><span data-lang="ar">بيشتغلوا لحد ما يخلصوا</span></td><td><span data-lang="en">Only during demo 2: <code>loadgen</code></span><span data-lang="ar">بس وقت العرض 2: <code>loadgen</code></span></td></tr>
+          <tr><td><strong>CronJob</strong></td><td><span data-lang="en">A task on a timetable</span><span data-lang="ar">شغلة بمواعيد</span></td><td><span data-lang="en">A new Job each time</span><span data-lang="ar">Job جديد كل مرة</span></td><td><span data-lang="en">None</span><span data-lang="ar">ما في</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+    </details>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Try it</span><span data-lang="ar">جرّب</span></strong>
+      <span data-lang="en">Find all three kinds in your own cluster:</span>
+      <span data-lang="ar">دوّر على الأنواع الثلاثة في الـ cluster عندك:</span>
+<pre><code><span class="p">$ </span>kubectl --context devops-workshop get deployments,statefulsets,daemonsets -A</code></pre>
+    </div>
+  </section>
 
+  <section class="section" id="labels">
+    <div class="prose">
+      <h2 class="h-num"><span class="n">4</span><span><span data-lang="en">How requests find the pods: labels</span><span data-lang="ar">كيف الـ requests بتوصل للـ pods: الـ labels</span></span></h2>
+      <p>
+        <span data-lang="en">Pod names change all the time, so nothing should depend on a name. Instead, pods carry labels, and a Service sends requests to every pod with the right label.</span>
+        <span data-lang="ar">أسماء الـ pods بتتغيّر كل شوي، فما بصير إشي يعتمد على الاسم. بدل هيك، الـ pods عليها labels، والـ Service بيبعت الـ requests لكل pod عليه الـ label الصح.</span>
+      </p>
+    </div>
+    <p class="goal"><span data-lang="en">After this picture you know how a request reaches a pod, even when pod names change.</span><span data-lang="ar">بعد هالرسمة بتعرف كيف الـ request بيوصل للـ pod، حتى لو أسماء الـ pods تغيّرت.</span></p>
+
+    <figure class="stepper" aria-label="Labels and the Service">
+      <div class="stage" tabindex="0">
+        <svg viewBox="0 0 900 390" role="img" aria-label="A Service sends requests to pods by label">
+          <rect x="668" y="26" width="140" height="24" rx="5" fill="#fdf1c9" stroke="#14161c" stroke-width="1.5" data-steps="1-2" data-anim="fade"/>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="560" y="20" width="100" height="56"/><text class="d-code" x="676" y="44">app: price-api</text><text class="d-code " x="676" y="64">role: stable</text>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="560" y="104" width="100" height="56"/><text class="d-code" x="676" y="128">app: price-api</text><text class="d-code " x="676" y="148">role: stable</text>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="560" y="188" width="100" height="56"/><text class="d-code" x="676" y="212">app: price-api</text><text class="d-code " x="676" y="232">role: stable</text>
+
+          <g data-steps="2-">
+            <rect class="d-k8s" x="30" y="96" width="230" height="108" rx="10" data-now="2"/>
+            <use class="ic-blue" href="assets/sprite.svg#i-tag" x="46" y="110" width="22" height="22"/>
+            <text class="d-title" x="76" y="128">Service: price-api</text>
+            <text class="d-code" x="46" y="158">selector:</text>
+            <text class="d-code" x="62" y="180" font-weight="600">app: price-api</text>
+            <path class="d-arrow" d="M262 136 C 400 120, 440 52, 556 48" marker-end="url(#ah)" data-flow="2-" data-flow-kind="ok" data-flow-every="1300"/>
+            <path class="d-arrow" d="M262 150 C 400 150, 440 132, 556 132" marker-end="url(#ah)" data-flow="2-" data-flow-kind="ok" data-flow-every="1300"/>
+            <path class="d-arrow" d="M262 164 C 400 180, 440 216, 556 216" marker-end="url(#ah)" data-flow="2-" data-flow-kind="ok" data-flow-every="1300"/>
+          </g>
+
+          <g data-steps="3-">
+            <use class="pod-ghost" href="assets/sprite.svg#pod" x="290" y="306" width="100" height="56" style="--box-show:1;--box-fill:#8b96a3"/>
+            <text class="d-code" x="402" y="328">app: other</text>
+            <text class="d-small d-red" x="402" y="350" data-lang="en">no match, no requests</text><text class="d-small d-red" x="548" y="350" text-anchor="start" direction="rtl" data-lang="ar">ما في تطابق، ما في requests</text>
+          </g>
+
+          <g data-steps="4-">
+            <g data-now="4"><use class="pod-canary" href="assets/sprite.svg#pod" x="560" y="288" width="100" height="56" data-steps="4-" data-anim="drop"/></g>
+            <text class="d-code" x="676" y="312">app: price-api</text><text class="d-code d-red" x="676" y="332">role: canary</text>
+            <path class="d-arrow" d="M262 178 C 380 200, 430 270, 556 310" marker-end="url(#ah)" data-draw data-flow="4-" data-flow-kind="now" data-flow-every="1300"/>
+            <text class="d-small" x="740" y="372" text-anchor="middle" data-lang="en">gets about 1 request in 4</text><text class="d-small" x="740" y="372" text-anchor="middle" direction="rtl" data-lang="ar">بيوصله تقريبًا 1 من كل 4</text>
+          </g>
+
+          <g data-steps="5">
+            <rect class="d-now" x="30" y="258" width="230" height="74" rx="10"/>
+            <use class="ic" href="assets/sprite.svg#i-gauge" x="46" y="270" width="22" height="22"/>
+            <text class="d-text" x="76" y="288" font-weight="600">Prometheus</text>
+            <text class="d-small" x="145" y="316" text-anchor="middle" data-lang="en">keeps the role label too</text><text class="d-small" x="145" y="316" text-anchor="middle" direction="rtl" data-lang="ar">بيحفظ الـ label تبع role كمان</text>
+          </g>
+        </svg>
+      </div>
+      <div class="controls">
+        <span class="count"></span>
+        <ol class="captions">
+          <li>
+            <span data-lang="en"><strong>Pods carry labels.</strong> A label is a small tag. Every price-api pod has <code>app: price-api</code>. Argo Rollouts adds <code>role: stable</code>.</span>
+            <span data-lang="ar"><strong>الـ pods عليها labels.</strong> الـ label زي ملصق صغير. كل pod من price-api عليه <code>app: price-api</code>، وArgo Rollouts بيزيد عليه <code>role: stable</code>.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>The Service picks by label.</strong> Its selector says <code>app: price-api</code>, so every pod with that label gets requests. The Service has one fixed name, so other apps just call <code>http://price-api</code>.</span>
+            <span data-lang="ar"><strong>الـ Service بيختار حسب الـ label.</strong> الـ selector تبعه بيقول <code>app: price-api</code>، فكل pod عليه هالـ label بتوصله requests. والـ Service إله اسم واحد ثابت، فباقي التطبيقات بتنادي <code>http://price-api</code> وخلص.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>A different label gets nothing.</strong> A pod with <code>app: other</code> is ignored by this Service, even in the same namespace.</span>
+            <span data-lang="ar"><strong>label مختلف ما بيوصله إشي.</strong> الـ pod اللي عليه <code>app: other</code> هالـ Service ما بيشوفه، حتى لو كان بنفس الـ namespace.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>The canary matches too.</strong> In demo 2 a new pod starts with <code>role: canary</code>. It still has <code>app: price-api</code>, so it gets about 1 request in 4.</span>
+            <span data-lang="ar"><strong>الـ canary كمان بيطابق.</strong> بالعرض 2 بيشتغل pod جديد عليه <code>role: canary</code>. بس لسّا عليه <code>app: price-api</code>، فبيوصله تقريبًا request واحد من كل 4.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>Labels also feed the graphs.</strong> Prometheus keeps the <code>role</code> label on every number it collects. That is how Grafana can draw stable and canary as two lines.</span>
+            <span data-lang="ar"><strong>الـ labels بتفيد الرسومات كمان.</strong> Prometheus بيحفظ الـ label تبع <code>role</code> مع كل رقم بيجمعه. وهيك Grafana بيقدر يرسم الـ stable والـ canary كخطّين.</span>
+          </li>
+        </ol>
+        <div class="buttons">
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
+          <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
+        </div>
+      </div>
+      <div class="dots"></div>
+    </figure>
     <div class="note try" style="margin-top: 1.25rem">
       <strong><span data-lang="en">Try it</span><span data-lang="ar">جرّب</span></strong>
       <span data-lang="en">Show the labels, and the pods the Service picked:</span>
-      <span data-lang="ar">اعرض العلامات، والبودات التي اختارها الـ Service:</span>
+      <span data-lang="ar">اعرض الـ labels، والـ pods اللي اختارها الـ Service:</span>
 <pre><code><span class="p">$ </span>kubectl --context devops-workshop -n workshop get pods --show-labels
 <span class="p">$ </span>kubectl --context devops-workshop -n workshop get endpointslices -l kubernetes.io/service-name=price-api</code></pre>
     </div>
   </section>
-
-  <section class="section">
-    <div class="note">
-      <strong><span data-lang="en">Next</span><span data-lang="ar">التالي</span></strong>
-      <span data-lang="en">Now see how the workshop puts all of this on your laptop: <a href="workshop.html">The workshop</a>.</span>
-      <span data-lang="ar">الآن شاهد كيف تضع الورشة كل هذا على جهازك: <a href="workshop.html">الورشة</a>.</span>
-    </div>
-  </section>
 </main>
+
+<nav class="pager" aria-label="Previous and next page">
+  <a class="prev" href="start.html"><small><span data-lang="en">Back to step 1</span><span data-lang="ar">ارجع للخطوة 1</span></small><strong><span data-lang="en">Set up your laptop</span><span data-lang="ar">جهّز جهازك</span></strong></a>
+  <a class="next" href="workshop.html"><small><span data-lang="en">Next: step 3</span><span data-lang="ar">التالي: الخطوة 3</span></small><strong><span data-lang="en">How it's built</span><span data-lang="ar">كيف انبنى</span></strong></a>
+</nav>
 
 <footer class="site-foot">
   <div class="bar">
     <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="70" height="20">
-    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">صُنع لورشة DevOps.</span></span>
+    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">معمول لورشة DevOps.</span></span>
     <a href="https://github.com/firaskhalayleh-it/devops-workshop"><span data-lang="en">The code on GitHub</span><span data-lang="ar">الكود على GitHub</span></a>
   </div>
 </footer>

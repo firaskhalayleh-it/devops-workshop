@@ -88,9 +88,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main # the newest main, in case another run pushed meanwhile
-      - name: Point the Rollout at the new image
+      - name: Point the Deployment at the new image
         run: |
-          sed -i "s|^\( *image: \).*|\1$IMAGE:$GITHUB_SHA|" deploy/rollout.yaml
+          sed -i "s|^\( *image: \).*|\1$IMAGE:$GITHUB_SHA|" deploy/deployment.yaml
       - name: Commit and push (skipped if nothing changed)
         run: |
           git diff --quiet && exit 0

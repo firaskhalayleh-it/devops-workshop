@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demos: three ideas, step by step</title>
-<meta name="title-en" content="Demos: three ideas, step by step">
-<meta name="title-ar" content="العروض: ثلاث أفكار، خطوة بخطوة">
-<meta name="description" content="The three workshop demos as click-through diagrams: CI blocks a broken test, a bad canary is rolled back, Git is the boss.">
+<title>The three demos, step by step</title>
+<meta name="title-en" content="The three demos, step by step">
+<meta name="title-ar" content="العروض الثلاثة، خطوة خطوة">
+<meta name="description" content="The three workshop demos as step by step pictures: a failing test stops bad code, a bad update stops itself, and Git is the boss.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script>(function(){var d=document.documentElement;d.classList.remove("no-js");var l=null;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")}catch(e){}if(l==="ar"){d.lang="ar";d.dir="rtl"}})();</script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">انتقل إلى المحتوى</span></a>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#14161c"/></marker>
+  <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2554a6"/></marker>
+  <marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#b5432c"/></marker>
+  <marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#1d8468"/></marker>
+  <marker id="ah-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#9aa3ad"/></marker>
+</defs></svg>
+<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">روح للمحتوى</span></a>
 
 <header class="site-head">
   <div class="bar">
@@ -26,394 +33,584 @@
     </a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html"><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></a>
-      <a href="start.html"><span data-lang="en">Start</span><span data-lang="ar">ابدأ</span></a>
-      <a href="kubernetes.html"><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></a>
-      <a href="workshop.html"><span data-lang="en">The workshop</span><span data-lang="ar">الورشة</span></a>
-      <a href="demos.html" aria-current="page"><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
-      <a href="cheatsheet.html"><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخص سريع</span></a>
-      <a href="learn.html"><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم المزيد</span></a>
+      <a href="start.html"><span class="n">1</span><span data-lang="en">Set up</span><span data-lang="ar">التجهيز</span></a>
+      <a href="kubernetes.html"><span class="n">2</span><span>Kubernetes</span></a>
+      <a href="workshop.html"><span class="n">3</span><span data-lang="en">How it's built</span><span data-lang="ar">كيف انبنى</span></a>
+      <a href="demos.html" aria-current="page"><span class="n">4</span><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
+      <a href="cheatsheet.html"><span class="n">5</span><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخّص</span></a>
+      <a href="learn.html"><span class="n">6</span><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم أكثر</span></a>
     </nav>
     <button class="lang-switch" type="button"><span data-lang="en" lang="ar">العربية</span><span data-lang="ar" lang="en">English</span></button>
   </div>
 </header>
 
-
-
 <main id="main">
   <div class="section page-title">
-    <h1><span data-lang="en">The three demos</span>
-<span data-lang="ar">العروض الثلاثة</span></h1>
+    <p class="path-step"><b>4</b><span data-lang="en">Step 4 of 6</span><span data-lang="ar">الخطوة 4 من 6</span></p>
+    <h1><span data-lang="en">The three demos</span><span data-lang="ar">العروض الثلاثة</span></h1>
     <p class="lead">
-      <span data-lang="en">Each demo shows one idea. You type one command. Then press Next under the picture to see what happens inside, step by step.</span>
-<span data-lang="ar">كل عرض يوضّح فكرة واحدة. تكتب أمراً واحداً. ثم اضغط "التالي" تحت الصورة لترى ما يحدث في الداخل، خطوة بخطوة.</span>
+      <span data-lang="en">Each demo teaches one idea. You run one command, then you watch what happens. Press Play or Next under each picture to see it step by step.</span>
+      <span data-lang="ar">كل عرض بيعلّمك فكرة وحدة. بتشغّل أمر واحد، وبتتفرّج شو بيصير. اضغط «تشغيل» أو «التالي» تحت كل رسمة عشان تشوفها خطوة خطوة.</span>
     </p>
+    <div class="table-wrap" style="margin-top: 1.25rem">
+      <table>
+        <thead><tr>
+          <th><span data-lang="en">Demo</span><span data-lang="ar">العرض</span></th>
+          <th><span data-lang="en">The one command</span><span data-lang="ar">الأمر</span></th>
+          <th><span data-lang="en">Internet</span><span data-lang="ar">الإنترنت</span></th>
+          <th><span data-lang="en">How long</span><span data-lang="ar">قدّيش بياخد</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><a href="#demo1"><span data-lang="en">1. A failing test stops bad code</span><span data-lang="ar">1. test فاشل بيوقّف الكود الغلط</span></a></td><td><code>scripts/demo1.sh</code></td><td><span data-lang="en">Needs internet</span><span data-lang="ar">بدّه إنترنت</span></td><td><span data-lang="en">The <code>test</code> job turns red after about 20 seconds</span><span data-lang="ar">الـ <code>test</code> بيصير أحمر بعد حوالي 20 ثانية</span></td></tr>
+          <tr><td><a href="#demo2"><span data-lang="en">2. A bad update stops itself</span><span data-lang="ar">2. تحديث غلط بيوقّف حاله</span></a></td><td><code>scripts/demo2.sh</code></td><td><span data-lang="en">No internet needed</span><span data-lang="ar">ما بدّه إنترنت</span></td><td><span data-lang="en">About a minute</span><span data-lang="ar">حوالي دقيقة</span></td></tr>
+          <tr><td><a href="#demo3"><span data-lang="en">3. Git is the boss</span><span data-lang="ar">3. Git هو المدير</span></a></td><td><code>scripts/demo3.sh</code></td><td><span data-lang="en">No internet needed</span><span data-lang="ar">ما بدّه إنترنت</span></td><td><span data-lang="en">About 30 seconds</span><span data-lang="ar">حوالي 30 ثانية</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="you-learn">
+      <strong><span data-lang="en">On this page</span><span data-lang="ar">بهاي الصفحة</span></strong>
+      <ol>
+        <li><a href="#demo1"><span class="n">1</span><span data-lang="en">A failing test stops bad code</span><span data-lang="ar">test فاشل بيوقّف الكود الغلط</span></a></li>
+        <li><a href="#demo2"><span class="n">2</span><span data-lang="en">A bad update stops itself</span><span data-lang="ar">تحديث غلط بيوقّف حاله</span></a></li>
+        <li><a href="#demo3"><span class="n">3</span><span data-lang="en">Git is the boss</span><span data-lang="ar">Git هو المدير</span></a></li>
+        <li><a href="#reset"><span class="n">4</span><span data-lang="en">Put it back</span><span data-lang="ar">رجّع كل إشي</span></a></li>
+      </ol>
+    </div>
   </div>
 
   <section class="section" id="demo1">
     <div class="prose">
-      <h2><span data-lang="en">Demo 1: CI blocks a broken test</span>
-<span data-lang="ar">العرض 1: الـ CI يمنع اختباراً مكسوراً</span></h2>
-      <p><strong><span data-lang="en">The lesson.</span>
-<span data-lang="ar">الدرس.</span></strong> <span data-lang="en">A broken change cannot get far: the tests stop it on the way to production.</span>
-<span data-lang="ar">التغيير المكسور لا يذهب بعيداً: الاختبارات توقفه في طريقه إلى الإنتاج.</span></p>
-      <p><span data-lang="en">This demo needs the internet, because the CI runs on GitHub.</span>
-<span data-lang="ar">هذا العرض يحتاج إلى الإنترنت، لأن الـ CI يعمل على GitHub.</span></p>
+      <h2 class="h-num"><span class="n">1</span><span><span data-lang="en">Demo 1: a failing test stops bad code</span><span data-lang="ar">العرض 1: test فاشل بيوقّف الكود الغلط</span></span></h2>
+      <p>
+        <strong><span data-lang="en">The lesson.</span><span data-lang="ar">الدرس.</span></strong>
+        <span data-lang="en">A mistake cannot go far. The tests catch it before anything is built or deployed.</span>
+        <span data-lang="ar">الغلط ما بيوصل بعيد. الـ tests بيمسكوه قبل ما ينبنى أو ينزل أي إشي.</span>
+      </p>
+    </div>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Run it</span><span data-lang="ar">شغّله</span></strong>
+      <span data-lang="en">This demo needs internet, because the CI runs on GitHub.</span>
+      <span data-lang="ar">هاد العرض بدّه إنترنت، لأنه الـ CI بيشتغل على GitHub.</span>
 <pre><code><span class="p">$ </span>scripts/demo1.sh</code></pre>
     </div>
 
-    <figure class="stepper" aria-label="Demo 1: CI blocks a broken test">
+    <p class="goal"><span data-lang="en">After this picture you know why a broken change never reaches the cluster.</span><span data-lang="ar">بعد هالرسمة بتعرف ليش التغيير الخربان ما بيوصل للـ cluster أبدًا.</span></p>
+    <figure class="stepper" aria-label="Demo 1: a failing test stops bad code" style="margin-top: 1.25rem">
       <div class="stage" tabindex="0">
-<svg viewBox="0 0 900 430" role="img" aria-label="A branch with one broken line, a pull request, and the CI pipeline test, build, scan, sign, update-gitops">
-<text class="d-code" x="40" y="42"  font-weight="600">main</text>
-<path class="d-arrow" d="M40 60 H 540"/>
-<circle class="d-box" cx="90" cy="60" r="7"/>
-<circle class="d-box" cx="200" cy="60" r="7"/>
-<circle class="d-box" cx="310" cy="60" r="7"/>
-<g data-steps="1-" ><path class="d-arrow" d="M200 60 C 220 60, 235 120, 262 120 H 392"/><rect class="d-box" x="240" y="134" width="210" height="26" rx="4" data-now="1" /><text class="d-code" x="345" y="152" text-anchor="middle" >demo/broken-test-&lt;time&gt;</text></g>
-<circle class="d-box" cx="400" cy="120" r="8" data-steps="2-" data-now="2"/>
-<g data-steps="2" ><rect class="d-box" x="540" y="20" width="340" height="140" rx="6" /><text class="d-code" x="556" y="44"  font-weight="600">app/priceapi/tests.py</text><rect class="d-bad" x="552" y="58" width="316" height="26" rx="3" /><text class="d-code" x="562" y="76"  >- ...["price"] &gt; 0)</text><rect class="d-ok" x="552" y="90" width="316" height="26" rx="3" /><text class="d-code" x="562" y="108"  >+ ...["price"] == -1)</text><text class="d-small" x="710" y="142" text-anchor="middle"  data-lang="en">one line changed</text><text class="d-small" x="710" y="142" text-anchor="middle"  direction="rtl" data-lang="ar">تغيّر سطر واحد فقط</text></g>
-<g data-steps="3-" ><rect class="d-box" x="600" y="30" width="280" height="120" rx="6" data-now="3" /><text class="d-title" x="740" y="64" text-anchor="middle"  data-lang="en">GitHub</text><text class="d-title" x="740" y="64" text-anchor="middle"  direction="rtl" data-lang="ar">GitHub</text><text class="d-text" x="740" y="88" text-anchor="middle"  data-lang="en">pull request</text><text class="d-text" x="740" y="88" text-anchor="middle"  direction="rtl" data-lang="ar">pull request</text><text class="d-small" x="740" y="112" text-anchor="middle"  data-lang="en">students: on their own fork</text><text class="d-small" x="740" y="112" text-anchor="middle"  direction="rtl" data-lang="ar">الطلاب: على نسختهم الخاصة (fork)</text></g>
-<g data-steps="3" ><path class="d-arrow" d="M410 118 C 480 118, 530 95, 598 95" marker-end="url(#d1)"/><text class="d-small" x="500" y="142" text-anchor="middle"  data-lang="en">push +</text><text class="d-small" x="500" y="142" text-anchor="middle"  direction="rtl" data-lang="ar">push +</text><text class="d-small" x="500" y="158" text-anchor="middle"  data-lang="en">pull request</text><text class="d-small" x="500" y="158" text-anchor="middle"  direction="rtl" data-lang="ar">pull request</text></g>
-<g data-steps="4-" ><rect class="d-zone" x="20" y="190" width="860" height="232" rx="8"/><text class="d-text" x="36" y="214"   data-lang="en">GitHub Actions, the ci workflow. It runs on GitHub's computers, not on your laptop.</text><text class="d-text" x="864" y="214" text-anchor="start"  direction="rtl" data-lang="ar">GitHub Actions، أي الـ ci workflow. يعمل على حواسيب GitHub، وليس على جهازك.</text></g>
-<rect class="d-box" x="40" y="240" width="140" height="70" rx="6" data-now="4" data-steps="4" />
-<rect class="d-bad" x="40" y="240" width="140" height="70" rx="6" data-steps="5-" />
-<g data-steps="4-" ><text class="d-title" x="110" y="268" text-anchor="middle"  data-lang="en">test</text><text class="d-title" x="110" y="268" text-anchor="middle"  direction="rtl" data-lang="ar">test</text><text class="d-small" x="110" y="290" text-anchor="middle"  data-lang="en">ruff + tests</text><text class="d-small" x="110" y="290" text-anchor="middle"  direction="rtl" data-lang="ar">ruff + الاختبارات</text></g>
-<g data-steps="4-" ><path class="d-arrow" d="M182 275 H 208" marker-end="url(#d1)"/></g>
-<rect class="d-box" x="210" y="240" width="140" height="70" rx="6" data-steps="4-5" />
-<rect class="d-box" x="210" y="240" width="140" height="70" rx="6" data-steps="6" style="fill:#e1e4e8;stroke:#9aa3ad;stroke-dasharray:5 4"/>
-<g data-steps="4-" ><text class="d-title" x="280" y="268" text-anchor="middle"  data-lang="en">build</text><text class="d-title" x="280" y="268" text-anchor="middle"  direction="rtl" data-lang="ar">build</text><text class="d-small" x="280" y="290" text-anchor="middle"  data-lang="en">make the image</text><text class="d-small" x="280" y="290" text-anchor="middle"  direction="rtl" data-lang="ar">يصنع الصورة</text></g>
-<g data-steps="4-" ><path class="d-arrow" d="M352 275 H 378" marker-end="url(#d1)"/></g>
-<g data-steps="6" ><text class="d-small" x="280" y="334" text-anchor="middle"  data-lang="en">skipped</text><text class="d-small" x="280" y="334" text-anchor="middle"  direction="rtl" data-lang="ar">تم التخطي</text></g>
-<rect class="d-box" x="380" y="240" width="140" height="70" rx="6" data-steps="4-5" />
-<rect class="d-box" x="380" y="240" width="140" height="70" rx="6" data-steps="6" style="fill:#e1e4e8;stroke:#9aa3ad;stroke-dasharray:5 4"/>
-<g data-steps="4-" ><text class="d-title" x="450" y="268" text-anchor="middle"  data-lang="en">scan</text><text class="d-title" x="450" y="268" text-anchor="middle"  direction="rtl" data-lang="ar">scan</text><text class="d-small" x="450" y="290" text-anchor="middle"  data-lang="en">Trivy, CRITICAL</text><text class="d-small" x="450" y="290" text-anchor="middle"  direction="rtl" data-lang="ar">Trivy، الثغرات الحرجة</text></g>
-<g data-steps="4-" ><path class="d-arrow" d="M522 275 H 548" marker-end="url(#d1)"/></g>
-<g data-steps="6" ><text class="d-small" x="450" y="334" text-anchor="middle"  data-lang="en">skipped</text><text class="d-small" x="450" y="334" text-anchor="middle"  direction="rtl" data-lang="ar">تم التخطي</text></g>
-<rect class="d-box" x="550" y="240" width="140" height="70" rx="6" data-steps="4-5" />
-<rect class="d-box" x="550" y="240" width="140" height="70" rx="6" data-steps="6" style="fill:#e1e4e8;stroke:#9aa3ad;stroke-dasharray:5 4"/>
-<g data-steps="4-" ><text class="d-title" x="620" y="268" text-anchor="middle"  data-lang="en">sign</text><text class="d-title" x="620" y="268" text-anchor="middle"  direction="rtl" data-lang="ar">sign</text><text class="d-small" x="620" y="290" text-anchor="middle"  data-lang="en">cosign</text><text class="d-small" x="620" y="290" text-anchor="middle"  direction="rtl" data-lang="ar">cosign</text></g>
-<g data-steps="4-" ><path class="d-arrow" d="M692 275 H 718" marker-end="url(#d1)"/></g>
-<g data-steps="6" ><text class="d-small" x="620" y="334" text-anchor="middle"  data-lang="en">skipped</text><text class="d-small" x="620" y="334" text-anchor="middle"  direction="rtl" data-lang="ar">تم التخطي</text></g>
-<rect class="d-box" x="720" y="240" width="140" height="70" rx="6" data-steps="4-5" />
-<rect class="d-box" x="720" y="240" width="140" height="70" rx="6" data-steps="6" style="fill:#e1e4e8;stroke:#9aa3ad;stroke-dasharray:5 4"/>
-<g data-steps="4-" ><text class="d-title" x="790" y="268" text-anchor="middle"  data-lang="en">update-gitops</text><text class="d-title" x="790" y="268" text-anchor="middle"  direction="rtl" data-lang="ar">update-gitops</text><text class="d-small" x="790" y="290" text-anchor="middle"  data-lang="en">new tag in Git</text><text class="d-small" x="790" y="290" text-anchor="middle"  direction="rtl" data-lang="ar">وسم جديد في Git</text></g>
-<g data-steps="6" ><text class="d-small" x="790" y="334" text-anchor="middle"  data-lang="en">skipped</text><text class="d-small" x="790" y="334" text-anchor="middle"  direction="rtl" data-lang="ar">تم التخطي</text></g>
-<g data-steps="5-" ><text class="d-small" x="110" y="334" text-anchor="middle" fill="#b5432c" font-weight="600" data-lang="en">failed</text><text class="d-small" x="110" y="334" text-anchor="middle" fill="#b5432c" font-weight="600" direction="rtl" data-lang="ar">فشل</text><circle cx="168" cy="240" r="12" fill="#b5432c"/><path d="M162 234 L174 246 M174 234 L162 246" stroke="#fff" stroke-width="2.5"/><text class="d-code" x="450" y="366" text-anchor="middle" fill="#b5432c">AssertionError: False is not true</text></g>
-<g data-steps="6" ><rect class="d-ok" x="40" y="380" width="820" height="34" rx="5" /><text class="d-text" x="450" y="402" text-anchor="middle"  data-lang="en">Nothing was built, signed or deployed. The mistake stopped here.</text><text class="d-text" x="450" y="402" text-anchor="middle"  direction="rtl" data-lang="ar">لم يُبنَ شيء ولم يُوقَّع ولم يُنشَر. توقف الخطأ هنا.</text></g>
-<defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker></defs></svg>
+        <svg viewBox="0 0 900 330" role="img" aria-label="Your change, a pull request, the CI jobs test, build and update-gitops, and the cluster">
+          <text class="d-small" x="65" y="62" text-anchor="middle" data-lang="en">your laptop</text><text class="d-small" x="65" y="62" text-anchor="middle" direction="rtl" data-lang="ar">جهازك</text>
+          <text class="d-small" x="218" y="62" text-anchor="middle">GitHub</text>
+          <text class="d-small" x="827" y="62" text-anchor="middle" data-lang="en">on your laptop</text><text class="d-small" x="827" y="62" text-anchor="middle" direction="rtl" data-lang="ar">على جهازك</text>
+
+          <!-- your change -->
+          <rect class="d-box" x="10" y="72" width="110" height="120" rx="10" data-now="1"/>
+          <use class="ic" href="assets/sprite.svg#i-file" x="54" y="84" width="22" height="22"/>
+          <text class="d-title" x="65" y="134" text-anchor="middle" data-lang="en">Your change</text><text class="d-title" x="65" y="134" text-anchor="middle" direction="rtl" data-lang="ar">التغيير تبعك</text>
+          <text class="d-code" x="65" y="158" text-anchor="middle">tests.py</text>
+          <text class="d-small" x="65" y="178" text-anchor="middle" data-lang="en">1 line</text><text class="d-small" x="65" y="178" text-anchor="middle" direction="rtl" data-lang="ar">سطر واحد</text>
+          <g data-steps="1-2">
+            <rect class="d-bad" x="10" y="208" width="236" height="24" rx="5"/>
+            <text class="d-code" x="20" y="225">- ...["price"] &gt; 0)</text>
+            <rect class="d-ok" x="10" y="238" width="236" height="24" rx="5"/>
+            <text class="d-code" x="20" y="255">+ ...["price"] == -1)</text>
+          </g>
+
+          <!-- pull request -->
+          <path class="d-arrow" d="M122 132 H156" marker-end="url(#ah)" data-flow="2" data-flow-speed="45" data-flow-every="900"/>
+          <rect class="d-box" x="160" y="72" width="116" height="120" rx="10" data-now="2"/>
+          <use class="ic" href="assets/sprite.svg#i-git" x="207" y="84" width="22" height="22"/>
+          <text class="d-title" x="218" y="134" text-anchor="middle">pull request</text>
+          <text class="d-small" x="218" y="158" text-anchor="middle" data-lang="en">asks to join</text><text class="d-small" x="218" y="158" text-anchor="middle" direction="rtl" data-lang="ar">طلب دخول على</text>
+          <text class="d-code" x="218" y="178" text-anchor="middle">main</text>
+
+          <!-- the CI jobs -->
+          <rect class="d-zone" x="306" y="40" width="416" height="222" rx="10"/>
+          <text class="d-text" x="320" y="62" font-weight="600">GitHub Actions: ci</text>
+          <text class="d-small" x="470" y="62" data-lang="en">runs on GitHub's computers</text><text class="d-small" x="708" y="62" text-anchor="start" direction="rtl" data-lang="ar">بيشتغل على أجهزة GitHub</text>
+
+          <path class="d-arrow" d="M278 132 H316" marker-end="url(#ah)" data-steps="1-3" data-anim="fade" data-flow="3" data-flow-speed="45" data-flow-every="900"/>
+          <path class="d-arrow-bad" d="M278 132 H316" marker-end="url(#ah-red)" data-steps="4-" data-anim="fade" data-flow="4-" data-flow-kind="bad" data-flow-speed="45" data-flow-every="900"/>
+
+          <rect class="d-box" x="320" y="72" width="116" height="120" rx="10" data-steps="1-3" data-anim="fade" data-now="3"/>
+          <rect class="d-bad" x="320" y="72" width="116" height="120" rx="10" data-steps="4-" data-anim="fade"/>
+          <text class="d-title" x="378" y="104" text-anchor="middle">test</text>
+          <text class="d-small" x="378" y="134" text-anchor="middle">lint (ruff)</text>
+          <text class="d-small" x="378" y="156" text-anchor="middle">tests</text>
+          <use class="ic" href="assets/sprite.svg#i-loop" x="408" y="80" width="20" height="20" data-steps="3" data-anim="pop"/>
+          <use class="ic-red" href="assets/sprite.svg#i-x" x="408" y="80" width="20" height="20" data-steps="4-" data-anim="pop"/>
+          <text class="d-small d-red" x="378" y="180" text-anchor="middle" font-weight="600" data-steps="4-" data-lang="en">failed</text><text class="d-small d-red" x="378" y="180" text-anchor="middle" font-weight="600" direction="rtl" data-steps="4-" data-lang="ar">فشل</text>
+          <text class="d-code d-red" x="320" y="244" data-steps="4-">AssertionError: False is not true</text>
+
+          <path class="d-arrow" d="M438 132 H452" marker-end="url(#ah)" data-steps="1-4" data-anim="fade"/>
+          <path class="d-wire" d="M438 132 H452" marker-end="url(#ah-grey)" data-steps="5-" data-anim="fade"/>
+          <rect class="d-box" x="456" y="72" width="116" height="120" rx="10" data-steps="1-4" data-anim="fade"/>
+          <rect x="456" y="72" width="116" height="120" rx="10" fill="#eef0f2" stroke="#9aa3ad" stroke-width="1.5" stroke-dasharray="5 4" data-steps="5-" data-anim="fade"/>
+          <text class="d-title" x="514" y="104" text-anchor="middle">build</text>
+          <text class="d-small" x="514" y="130" text-anchor="middle">build image</text>
+          <text class="d-small" x="514" y="150" text-anchor="middle">scan (Trivy)</text>
+          <text class="d-small" x="514" y="170" text-anchor="middle">sign (cosign)</text>
+          <text class="d-small" x="514" y="214" text-anchor="middle" data-steps="5-" data-lang="en">did not run</text><text class="d-small" x="514" y="214" text-anchor="middle" direction="rtl" data-steps="5-" data-lang="ar">ما اشتغل</text>
+
+          <path class="d-arrow" d="M574 132 H588" marker-end="url(#ah)" data-steps="1-4" data-anim="fade"/>
+          <path class="d-wire" d="M574 132 H588" marker-end="url(#ah-grey)" data-steps="5-" data-anim="fade"/>
+          <rect class="d-box" x="592" y="72" width="116" height="120" rx="10" data-steps="1-4" data-anim="fade"/>
+          <rect x="592" y="72" width="116" height="120" rx="10" fill="#eef0f2" stroke="#9aa3ad" stroke-width="1.5" stroke-dasharray="5 4" data-steps="5-" data-anim="fade"/>
+          <text class="d-title" x="650" y="104" font-size="15.5" text-anchor="middle">update-gitops</text>
+          <text class="d-small" x="650" y="134" text-anchor="middle" data-lang="en">new image tag</text><text class="d-small" x="650" y="134" text-anchor="middle" direction="rtl" data-lang="ar">image tag جديد</text>
+          <text class="d-small" x="650" y="156" text-anchor="middle" data-lang="en">written to Git</text><text class="d-small" x="650" y="156" text-anchor="middle" direction="rtl" data-lang="ar">بينكتب على Git</text>
+          <text class="d-small" x="650" y="214" text-anchor="middle" data-steps="5-" data-lang="en">did not run</text><text class="d-small" x="650" y="214" text-anchor="middle" direction="rtl" data-steps="5-" data-lang="ar">ما اشتغل</text>
+
+          <!-- the cluster -->
+          <path class="d-arrow" d="M710 132 H760" marker-end="url(#ah)" data-steps="1-4" data-anim="fade"/>
+          <path class="d-wire" d="M710 132 H760" marker-end="url(#ah-grey)" data-steps="5-" data-anim="fade"/>
+          <rect class="d-node" x="764" y="72" width="126" height="120" rx="10" data-now="6"/>
+          <text class="d-title" x="827" y="96" text-anchor="middle">cluster</text>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="777" y="106" width="100" height="56"/>
+          <text class="d-small" x="827" y="181" text-anchor="middle" data-lang="en">the old version</text><text class="d-small" x="827" y="181" text-anchor="middle" direction="rtl" data-lang="ar">النسخة القديمة</text>
+
+          <g data-steps="6">
+            <rect class="d-ok" x="10" y="280" width="880" height="38" rx="10"/>
+            <use class="ic-green" href="assets/sprite.svg#i-check" x="24" y="288" width="22" height="22"/>
+            <text class="d-text" x="450" y="304" text-anchor="middle" data-lang="en">Nothing was built and nothing was deployed. The mistake stopped at the test.</text><text class="d-text" x="450" y="304" text-anchor="middle" direction="rtl" data-lang="ar">ما انبنى إشي وما نزل إشي. الغلط وقف عند الـ test.</text>
+          </g>
+        </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 6</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
-            <span data-lang="en"><strong>Make a branch.</strong> <code>demo1.sh</code> makes a new branch from <code>main</code>. Its name starts with <code>demo/broken-test-</code> and ends with the time. A branch is your own line of work, so <code>main</code> stays safe.</span>
-            <span data-lang="ar"><strong>صنع فرع (branch).</strong> ينشئ <code>demo1.sh</code> فرعاً جديداً من <code>main</code>. يبدأ اسمه بـ <code>demo/broken-test-</code> وينتهي بالوقت. الفرع هو خط عمل خاص بك، فيبقى <code>main</code> آمناً.</span>
+            <span data-lang="en"><strong>You change one line.</strong> <code>scripts/demo1.sh</code> makes a new branch and breaks one test on purpose, in <code>app/priceapi/tests.py</code>. The test said the price must be more than 0. Now it says the price must be -1. That is never true.</span>
+            <span data-lang="ar"><strong>بتغيّر سطر واحد.</strong> <code>scripts/demo1.sh</code> بيعمل branch جديد، وبيخرّب test واحد عن قصد في <code>app/priceapi/tests.py</code>. الـ test كان بيقول إنه السعر لازم يكون أكبر من 0. صار بيقول إنه لازم يكون -1، وهاد عمره ما بيصير.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Break one line.</strong> It changes one line in <code>app/priceapi/tests.py</code>. The test said the price must be more than 0. Now it says the price must be -1. That is never true, so the test has to fail.</span>
-            <span data-lang="ar"><strong>كسر سطر واحد.</strong> يغيّر سطراً واحداً في <code>app/priceapi/tests.py</code>. كان الاختبار يقول إن السعر يجب أن يكون أكبر من 0. والآن يقول إن السعر يجب أن يكون -1. وهذا لا يحدث أبداً، فلا بد أن يفشل الاختبار.</span>
+            <span data-lang="en"><strong>A pull request opens.</strong> The script pushes the branch to GitHub and opens a pull request. A pull request says: please add my change to <code>main</code>. Students do this on their own fork, so the original project is not touched.</span>
+            <span data-lang="ar"><strong>بينفتح pull request.</strong> الـ script بيعمل push للـ branch على GitHub وبيفتح pull request. الـ pull request معناه: ضيفوا التغيير تبعي على <code>main</code>. الطلاب بيعملوا هيك على الـ fork تبعهم، فالمشروع الأصلي ما حدا بيلمسه.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Push and open a pull request.</strong> It pushes the branch and opens a pull request: a request to join your change into <code>main</code>. Students do this on their own fork (their own copy), so the original project is not touched.</span>
-            <span data-lang="ar"><strong>الدفع وفتح pull request.</strong> يدفع الفرع ويفتح pull request: طلب لضم تغييرك إلى <code>main</code>. يفعل الطلاب هذا على نسختهم الخاصة (fork)، فلا يُمَس المشروع الأصلي.</span>
+            <span data-lang="en"><strong>CI starts with the test job.</strong> GitHub Actions runs the <code>ci</code> workflow on GitHub's computers, not on your laptop. The first job is <code>test</code>. It runs <code>ruff check .</code> (the lint) and then <code>python manage.py test</code>.</span>
+            <span data-lang="ar"><strong>الـ CI بيبدأ بالـ test.</strong> GitHub Actions بيشغّل الـ workflow اللي اسمه <code>ci</code> على أجهزة GitHub، مش على جهازك. أول job فيه هو <code>test</code>. بيشغّل <code>ruff check .</code> (هاد الـ lint) وبعدين <code>python manage.py test</code>.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>GitHub Actions starts.</strong> The <code>ci</code> workflow runs on GitHub's computers. The first job is <code>test</code>. It runs <code>ruff</code> (a checker for code style) and then the tests of the app.</span>
-            <span data-lang="ar"><strong>GitHub Actions يبدأ.</strong> يعمل الـ <code>ci</code> workflow على حواسيب GitHub. أول مهمة هي <code>test</code>. تشغّل <code>ruff</code> (أداة تفحص أسلوب الكود) ثم اختبارات التطبيق.</span>
+            <span data-lang="en"><strong>The test fails.</strong> The <code>test</code> job turns red. The error is <code>AssertionError: False is not true</code>. The bad change stops here.</span>
+            <span data-lang="ar"><strong>الـ test بيفشل.</strong> الـ <code>test</code> بيصير أحمر. والخطأ هو <code>AssertionError: False is not true</code>. التغيير الغلط بيوقف هون.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The test fails.</strong> The <code>test</code> job turns red. The error says <code>AssertionError: False is not true</code>.</span>
-            <span data-lang="ar"><strong>الاختبار يفشل.</strong> تصبح مهمة <code>test</code> حمراء. ويقول الخطأ: <code>AssertionError: False is not true</code>.</span>
+            <span data-lang="en"><strong>The other jobs never run.</strong> <code>build</code> and <code>update-gitops</code> wait for <code>test</code> to pass, and they run only on <code>main</code>. So no image is built, scanned or signed. No new image tag is written to Git.</span>
+            <span data-lang="ar"><strong>الباقي ما بيشتغل.</strong> <code>build</code> و<code>update-gitops</code> بيستنّوا <code>test</code> ينجح، وبيشتغلوا على <code>main</code> بس. فما في image بينبنى ولا بينفحص ولا بيتوقّع. وما في image tag جديد بينكتب على Git.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The rest is skipped.</strong> <code>build</code>, <code>scan</code>, <code>sign</code> and <code>update-gitops</code> never start. They wait for <code>test</code> to pass, and they run only on <code>main</code>. So no image is made and nothing is deployed. The mistake stops here.</span>
-            <span data-lang="ar"><strong>الباقي يُتخطّى.</strong> لا تبدأ <code>build</code> و<code>scan</code> و<code>sign</code> و<code>update-gitops</code> أبداً. فهي تنتظر نجاح <code>test</code>، وتعمل على <code>main</code> فقط. فلا تُصنع صورة ولا يُنشر شيء. يتوقف الخطأ هنا.</span>
+            <span data-lang="en"><strong>The cluster does not change.</strong> Nothing new reached the cluster, so it still runs the old version. The mistake cost you one red mark, not a broken app.</span>
+            <span data-lang="ar"><strong>الـ cluster ما بيتغيّر.</strong> ما وصل إشي جديد للـ cluster، فهو لسّا شغّال على النسخة القديمة. الغلط كلّفك علامة حمرا، مش تطبيق خربان.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
 
     <div class="prose" style="margin-top: 1.75rem">
-      <h3><span data-lang="en">What to look at</span>
-<span data-lang="ar">ماذا تنظر</span></h3>
+      <h3><span data-lang="en">What to watch</span><span data-lang="ar">على شو تتفرّج</span></h3>
       <ul>
-        <li><span data-lang="en">Open the GitHub Actions tab of your repository. Open the newest run, named "Demo: broken test". The <code>test</code> job turns red after about 20 seconds.</span>
-<span data-lang="ar">افتح تبويب GitHub Actions في مستودعك. افتح أحدث تشغيل واسمه "Demo: broken test". تصبح مهمة <code>test</code> حمراء بعد حوالي 20 ثانية.</span></li>
-        <li><span data-lang="en">Click <code>test</code> and open the step <code>Run python manage.py test</code>. You see the error.</span>
-<span data-lang="ar">اضغط على <code>test</code> وافتح الخطوة <code>Run python manage.py test</code>. سترى الخطأ.</span></li>
-        <li><span data-lang="en">Go back to the run. <code>build</code> and <code>update-gitops</code> did not run.</span>
-<span data-lang="ar">ارجع إلى التشغيل. لم تعمل <code>build</code> ولا <code>update-gitops</code>.</span></li>
-        <li><span data-lang="en">Open the pull request. It shows a red mark next to the check <code>ci / test</code>.</span>
-<span data-lang="ar">افتح الـ pull request. سترى علامة حمراء بجانب الفحص <code>ci / test</code>.</span></li>
+        <li><span data-lang="en">Open the GitHub Actions page of your repo. Open the newest run, named "Demo: broken test". The <code>test</code> job turns red after about 20 seconds.</span><span data-lang="ar">افتح صفحة GitHub Actions تبعت الـ repo تبعك. افتح آخر تشغيل، واسمه "Demo: broken test". الـ <code>test</code> بيصير أحمر بعد حوالي 20 ثانية.</span></li>
+        <li><span data-lang="en">Click <code>test</code> and open the step <code>Run python manage.py test</code>. You see the error.</span><span data-lang="ar">اضغط على <code>test</code> وافتح الخطوة <code>Run python manage.py test</code>. بتشوف الخطأ.</span></li>
+        <li><span data-lang="en">Go back to the run. <code>build</code> and <code>update-gitops</code> did not run.</span><span data-lang="ar">ارجع للتشغيل. <code>build</code> و<code>update-gitops</code> ما اشتغلوا.</span></li>
+        <li><span data-lang="en">Open the pull request. It shows a red mark next to the check <code>ci / test</code>.</span><span data-lang="ar">افتح الـ pull request. بتلاقي علامة حمرا جنب الفحص <code>ci / test</code>.</span></li>
       </ul>
-      <h3 style="margin-top: 1.25rem"><span data-lang="en">Under the hood</span>
-<span data-lang="ar">تحت الغطاء</span></h3>
-      <ul>
-        <li><span data-lang="en"><code>.github/workflows/ci.yml</code> runs on every pull request to <code>main</code>. First <code>ruff check .</code>, then <code>python manage.py test</code>.</span>
-<span data-lang="ar">الملف <code>.github/workflows/ci.yml</code> يعمل مع كل pull request إلى <code>main</code>. أولاً <code>ruff check .</code> ثم <code>python manage.py test</code>.</span></li>
-        <li><span data-lang="en">The jobs <code>build</code> and <code>update-gitops</code> need <code>test</code> to pass, and they run only for a push to <code>main</code>. Scanning (Trivy) and signing (cosign) are steps inside <code>build</code>.</span>
-<span data-lang="ar">المهمتان <code>build</code> و<code>update-gitops</code> تحتاجان نجاح <code>test</code>، وتعملان فقط عند push إلى <code>main</code>. والفحص (Trivy) والتوقيع (cosign) خطوتان داخل <code>build</code>.</span></li>
-        <li><span data-lang="en">The CI never touches your cluster. At the end, the script puts you back on your own branch. Your files do not change.</span>
-<span data-lang="ar">الـ CI لا يلمس الكلاستر أبداً. وفي النهاية يعيدك السكربت إلى فرعك. ملفاتك لا تتغير.</span></li>
-        <li><span data-lang="en"><code>reset.sh</code> closes the demo pull requests and deletes their branches, when you are online.</span>
-<span data-lang="ar">ينهي <code>reset.sh</code> الـ pull requests الخاصة بالعرض ويحذف فروعها، عندما تكون متصلاً بالإنترنت.</span></li>
-      </ul>
+    </div>
+    <details class="more">
+      <summary><span data-lang="en">More: good to know</span><span data-lang="ar">للي بدّه أكثر: معلومة مفيدة</span></summary>
+      <div class="more-body">
+        <p><span data-lang="en">The file <code>.github/workflows/ci.yml</code> has three jobs: <code>test</code>, <code>build</code> and <code>update-gitops</code>. The lint is a step inside <code>test</code>. The scan (Trivy) and the signing (cosign) are steps inside <code>build</code>. The CI never touches your cluster. At the end, the script puts you back on your own branch, and your files do not change.</span>
+      <span data-lang="ar">الملف <code>.github/workflows/ci.yml</code> فيه ⁦3 jobs⁩: <code>test</code> و<code>build</code> و<code>update-gitops</code>. الـ lint خطوة جوّا <code>test</code>. والفحص (Trivy) والتوقيع (cosign) خطوتين جوّا <code>build</code>. الـ CI ما بيلمس الـ cluster تبعك أبدًا. وبالآخر الـ script بيرجّعك على الـ branch تبعك، وملفاتك ما بتتغيّر.</span></p>
+      </div>
+    </details>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Put it back</span><span data-lang="ar">رجّع كل إشي</span></strong>
+      <span data-lang="en">When you are online, this closes the demo pull request and deletes its branch.</span>
+      <span data-lang="ar">إذا عندك إنترنت، هاد الأمر بيسكّر الـ pull request تبع العرض وبيحذف الـ branch تبعه.</span>
+<pre><code><span class="p">$ </span>scripts/reset.sh</code></pre>
     </div>
   </section>
 
   <section class="section" id="demo2">
     <div class="prose">
-      <h2><span data-lang="en">Demo 2: a bad canary is rolled back</span>
-<span data-lang="ar">العرض 2: التراجع عن canary سيئ</span></h2>
-      <p><strong><span data-lang="en">The lesson.</span>
-<span data-lang="ar">الدرس.</span></strong> <span data-lang="en">The system can catch a bad release by itself and take it back, with nobody clicking.</span>
-<span data-lang="ar">النظام يستطيع أن يكتشف إصداراً سيئاً وحده ويتراجع عنه، دون أن يضغط أحد على شيء.</span></p>
-      <p><span data-lang="en">This demo works offline. It takes about a minute.</span>
-<span data-lang="ar">هذا العرض يعمل بدون إنترنت. يستغرق حوالي دقيقة.</span></p>
+      <h2 class="h-num"><span class="n">2</span><span><span data-lang="en">Demo 2: a bad update stops itself</span><span data-lang="ar">العرض 2: تحديث غلط بيوقّف حاله</span></span></h2>
+      <p>
+        <strong><span data-lang="en">The lesson.</span><span data-lang="ar">الدرس.</span></strong>
+        <span data-lang="en">A bad update can stop itself. The numbers catch it, and nobody has to click anything.</span>
+        <span data-lang="ar">التحديث الغلط بيقدر يوقّف حاله. الأرقام بتكشفه، وما حدا بيضغط على إشي.</span>
+      </p>
+    </div>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Run it</span><span data-lang="ar">شغّله</span></strong>
+      <span data-lang="en">No internet needed. It takes about a minute.</span>
+      <span data-lang="ar">ما بدّه إنترنت. بياخد حوالي دقيقة.</span>
 <pre><code><span class="p">$ </span>scripts/demo2.sh</code></pre>
     </div>
 
-    <figure class="stepper" aria-label="Demo 2: a bad canary is rolled back">
+    <p class="goal"><span data-lang="en">After this picture you know how a bad version is caught and removed, with nobody watching.</span><span data-lang="ar">بعد هالرسمة بتعرف كيف النسخة السيئة بتنمسك وبتنشال، وما حدا قاعد يراقب.</span></p>
+    <figure class="stepper" aria-label="Demo 2: a bad update stops itself" style="margin-top: 1.25rem">
       <div class="stage" tabindex="0">
-<svg viewBox="0 0 900 435" role="img" aria-label="Bad canary: a commit to Git, Argo CD, one canary pod next to three stable pods, the analysis asks Prometheus, rollback">
-<g data-steps="1-" ><rect class="d-box" x="10" y="110" width="170" height="56" rx="6" data-now="1" /><text class="d-text" x="95" y="134" text-anchor="middle" font-weight="600" data-lang="en">Load generator</text><text class="d-text" x="95" y="134" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">مولّد الحمل</text><text class="d-small" x="95" y="154" text-anchor="middle"  data-lang="en">about 8 requests/s</text><text class="d-small" x="95" y="154" text-anchor="middle"  direction="rtl" data-lang="ar">حوالي 8 طلبات في الثانية</text><path class="d-arrow" d="M95 168 V 188" marker-end="url(#e1)"/><rect class="d-k8s" x="10" y="190" width="170" height="44" rx="5" /><text class="d-code" x="95" y="217" text-anchor="middle" >Service price-api</text></g>
-<g data-steps="1-" ><rect class="d-k8s" x="225" y="20" width="160" height="60" rx="6" data-now="2" /><text class="d-title" x="305" y="46" text-anchor="middle"  data-lang="en">Git server</text><text class="d-title" x="305" y="46" text-anchor="middle"  direction="rtl" data-lang="ar">خادم Git</text><text class="d-code" x="305" y="66" text-anchor="middle" >git</text></g>
-<g data-steps="2" ><rect class="d-box" x="20" y="20" width="140" height="60" rx="6" /><text class="d-code" x="90" y="46" text-anchor="middle" font-weight="600">demo2.sh</text><text class="d-small" x="90" y="66" text-anchor="middle"  data-lang="en">on your laptop</text><text class="d-small" x="90" y="66" text-anchor="middle"  direction="rtl" data-lang="ar">على جهازك</text><path class="d-arrow" d="M160 50 H 223" marker-end="url(#e1)"/><text class="d-small" x="192" y="40" text-anchor="middle"  data-lang="en">commit</text><text class="d-small" x="192" y="40" text-anchor="middle"  direction="rtl" data-lang="ar">commit</text></g>
-<g data-steps="2" ><rect class="d-box" x="20" y="262" width="360" height="104" rx="6" /><text class="d-code" x="36" y="284"  font-weight="600">deploy/rollout.yaml</text><text class="d-code" x="36" y="304"  >name: FAILURE_RATE</text><rect class="d-bad" x="32" y="312" width="336" height="22" rx="3" /><text class="d-code" x="42" y="328"  >- value: "0"</text><rect class="d-ok" x="32" y="338" width="336" height="22" rx="3" /><text class="d-code" x="42" y="354"  >+ value: "0.1"</text></g>
-<g data-steps="3-" ><rect class="d-k8s" x="450" y="20" width="150" height="60" rx="6" data-now="3" /><text class="d-title" x="525" y="46" text-anchor="middle"  data-lang="en">Argo CD</text><text class="d-title" x="525" y="46" text-anchor="middle"  direction="rtl" data-lang="ar">Argo CD</text><text class="d-code" x="525" y="66" text-anchor="middle" >argocd</text></g>
-<g data-steps="3" ><path class="d-arrow" d="M450 50 H 387" marker-end="url(#e1)"/><text class="d-small" x="418" y="40" text-anchor="middle"  data-lang="en">reads</text><text class="d-small" x="418" y="40" text-anchor="middle"  direction="rtl" data-lang="ar">يقرأ</text><path class="d-arrow" d="M600 50 H 663" marker-end="url(#e1)"/><text class="d-small" x="632" y="40" text-anchor="middle"  data-lang="en">applies</text><text class="d-small" x="632" y="40" text-anchor="middle"  direction="rtl" data-lang="ar">يطبّق</text><text class="d-code" x="525" y="100" text-anchor="middle" >OutOfSync, then Synced</text></g>
-<g data-steps="1-" ><rect class="d-k8s" x="665" y="20" width="215" height="60" rx="6" data-now="4" /><text class="d-title" x="772" y="46" text-anchor="middle"  data-lang="en">Rollout price-api</text><text class="d-title" x="772" y="46" text-anchor="middle"  direction="rtl" data-lang="ar">Rollout price-api</text><text class="d-small" x="772" y="66" text-anchor="middle"  data-lang="en">steps: 5%, check, 100%</text><text class="d-small" x="772" y="66" text-anchor="middle"  direction="rtl" data-lang="ar">الخطوات: 5%، فحص، 100%</text></g>
-<rect class="d-zone" x="400" y="120" width="320" height="245" rx="8"/><text class="d-code" x="412" y="138"  font-weight="600">workshop</text>
-<g data-steps="1-3,7" ><path class="d-arrow" d="M182 212 H 215 V 150 H 598"/></g>
-<g data-steps="4-6" ><path class="d-arrow" d="M182 212 H 215 V 150 H 668"/></g>
-<path class="d-arrow" d="M458 150 V 168" marker-end="url(#e1)"/><g class="pod-stable" transform="translate(430,170)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g>
-<path class="d-arrow" d="M528 150 V 168" marker-end="url(#e1)"/><g class="pod-stable" transform="translate(500,170)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g>
-<path class="d-arrow" d="M598 150 V 168" marker-end="url(#e1)"/><g class="pod-stable" transform="translate(570,170)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g>
-<text class="d-small" x="528" y="228" text-anchor="middle"  data-lang="en">3 stable pods</text><text class="d-small" x="528" y="228" text-anchor="middle"  direction="rtl" data-lang="ar">3 بودات stable</text>
-<g data-steps="4-6" ><path class="d-arrow" d="M668 150 V 168" marker-end="url(#e1)"/></g>
-<g data-steps="4-5" ><g class="pod-canary" transform="translate(640,170)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g></g>
-<g data-steps="6" ><g class="pod-bad" transform="translate(640,170)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g></g>
-<g data-steps="4-6" ><text class="d-small" x="668" y="228" text-anchor="middle"  data-lang="en">canary</text><text class="d-small" x="668" y="228" text-anchor="middle"  direction="rtl" data-lang="ar">canary</text></g>
-<g data-steps="4" ><text class="d-small" x="560" y="112" text-anchor="middle"  data-lang="en">canary gets about 1 in 4 requests</text><text class="d-small" x="560" y="112" text-anchor="middle"  direction="rtl" data-lang="ar">الـ canary يأخذ حوالي 1 من 4 طلبات</text></g>
-<g data-steps="4-" ><rect class="d-k8s" x="740" y="150" width="140" height="70" rx="6" /><text class="d-title" x="810" y="180" text-anchor="middle"  data-lang="en">Prometheus</text><text class="d-title" x="810" y="180" text-anchor="middle"  direction="rtl" data-lang="ar">Prometheus</text><text class="d-small" x="810" y="202" text-anchor="middle"  data-lang="en">counts the requests</text><text class="d-small" x="810" y="202" text-anchor="middle"  direction="rtl" data-lang="ar">يعدّ الطلبات</text></g>
-<g data-steps="4-6" ><path class="d-arrow" d="M698 187 H 738" marker-end="url(#e1)"/></g>
-<g data-steps="5" ><rect class="d-k8s" x="420" y="262" width="280" height="86" rx="6" data-now="5" /><text class="d-title" x="560" y="286" text-anchor="middle"  data-lang="en">Analysis check</text><text class="d-title" x="560" y="286" text-anchor="middle"  direction="rtl" data-lang="ar">فحص التحليل</text><text class="d-small" x="560" y="306" text-anchor="middle"  data-lang="en">waits 30 s, then asks every 15 s</text><text class="d-small" x="560" y="306" text-anchor="middle"  direction="rtl" data-lang="ar">ينتظر 30 ث ثم يسأل كل 15 ث</text><text class="d-small" x="560" y="328" text-anchor="middle"  data-lang="en">passes only if error rate is 2% or less</text><text class="d-small" x="560" y="328" text-anchor="middle"  direction="rtl" data-lang="ar">ينجح فقط إذا كان الخطأ 2% أو أقل</text></g>
-<g data-steps="6" ><rect class="d-bad" x="420" y="262" width="280" height="86" rx="6" /><text class="d-title" x="560" y="286" text-anchor="middle"  data-lang="en">Analysis failed</text><text class="d-title" x="560" y="286" text-anchor="middle"  direction="rtl" data-lang="ar">فشل التحليل</text><text class="d-small" x="560" y="306" text-anchor="middle"  data-lang="en">error rate about 10%, limit 2%</text><text class="d-small" x="560" y="306" text-anchor="middle"  direction="rtl" data-lang="ar">نسبة الخطأ حوالي 10%، والحد 2%</text><text class="d-small" x="560" y="328" text-anchor="middle"  data-lang="en">2 failed checks, failureLimit is 1</text><text class="d-small" x="560" y="328" text-anchor="middle"  direction="rtl" data-lang="ar">فشل فحصان، وfailureLimit هو 1</text></g>
-<g data-steps="5-6" ><path class="d-arrow" d="M700 305 C 770 305, 810 270, 810 222" marker-end="url(#e1)"/><text class="d-small" x="790" y="330" text-anchor="middle"  data-lang="en">asks</text><text class="d-small" x="790" y="330" text-anchor="middle"  direction="rtl" data-lang="ar">يسأل</text></g>
-<g data-steps="7" ><rect class="d-ok" x="20" y="385" width="860" height="36" rx="5" /><text class="d-text" x="450" y="408" text-anchor="middle"  data-lang="en">Aborted by the analysis. The 3 stable pods still serve every request.</text><text class="d-text" x="450" y="408" text-anchor="middle"  direction="rtl" data-lang="ar">أوقفه التحليل. والبودات الثلاثة stable ما زالت تخدم كل الطلبات.</text></g>
-<defs><marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker></defs></svg>
+        <svg viewBox="0 0 900 470" role="img" aria-label="Git, Argo CD and Argo Rollouts on top. A Service sends requests to three stable pods and one canary pod. Prometheus counts the errors.">
+          <!-- Git -->
+          <rect class="d-box" x="20" y="20" width="190" height="96" rx="10" data-now="2"/>
+          <use class="ic" href="assets/sprite.svg#i-git" x="32" y="32" width="22" height="22"/>
+          <text class="d-title" x="62" y="49">Git</text>
+          <text class="d-code" x="32" y="76">deploy/deployment.yaml</text>
+          <text class="d-code" x="32" y="100" data-steps="1" data-anim="fade">FAILURE_RATE: "0"</text>
+          <text class="d-code d-red" x="32" y="100" font-weight="600" data-steps="2-" data-anim="fade">FAILURE_RATE: "0.1"</text>
+
+          <!-- Argo CD -->
+          <g data-steps="3-">
+            <path class="d-arrow" d="M212 68 H246" marker-end="url(#ah)" data-flow="3" data-flow-kind="k8s" data-flow-speed="45" data-flow-every="900"/>
+            <rect class="d-box" x="250" y="20" width="150" height="96" rx="10" data-now="3"/>
+            <use class="ic" href="assets/sprite.svg#i-sync" x="262" y="32" width="22" height="22"/>
+            <text class="d-title" x="292" y="49">Argo CD</text>
+            <text class="d-small" x="325" y="78" text-anchor="middle" data-lang="en">copies Git</text><text class="d-small" x="325" y="78" text-anchor="middle" direction="rtl" data-lang="ar">بينسخ Git</text>
+            <text class="d-small" x="325" y="98" text-anchor="middle" data-lang="en">into the cluster</text><text class="d-small" x="325" y="98" text-anchor="middle" direction="rtl" data-lang="ar">على الـ cluster</text>
+            <path class="d-arrow" d="M402 68 H436" marker-end="url(#ah)" data-flow="3" data-flow-kind="k8s" data-flow-speed="45" data-flow-every="900"/>
+          </g>
+
+          <!-- Argo Rollouts -->
+          <g data-steps="3-">
+            <rect class="d-box" x="440" y="20" width="250" height="96" rx="10" data-now="5"/>
+            <rect class="d-bad" x="440" y="20" width="250" height="96" rx="10" data-steps="6" data-anim="fade"/>
+            <use class="ic" href="assets/sprite.svg#i-loop" x="452" y="32" width="22" height="22"/>
+            <text class="d-title" x="482" y="49">Argo Rollouts</text>
+            <g data-steps="3" data-anim="fade">
+              <text class="d-small" x="454" y="78" data-lang="en">sees a new pod description</text><text class="d-small" x="676" y="78" text-anchor="start" direction="rtl" data-lang="ar">شاف وصف pod جديد</text>
+              <text class="d-small" x="454" y="98" data-lang="en">starts a slow release</text><text class="d-small" x="676" y="98" text-anchor="start" direction="rtl" data-lang="ar">بيبدأ تحديث على مهل</text>
+            </g>
+            <g data-steps="4" data-anim="fade">
+              <text class="d-code" x="454" y="78">setWeight: 5</text>
+              <text class="d-small" x="454" y="98" data-lang="en">here "5%" becomes 1 whole pod</text><text class="d-small" x="676" y="98" text-anchor="start" direction="rtl" data-lang="ar">هون "5%" بتصير pod واحد كامل</text>
+            </g>
+            <g data-steps="5" data-anim="fade">
+              <text class="d-text" x="454" y="78" font-weight="600" data-lang="en">error rate 2% or lower?</text><text class="d-text" x="676" y="78" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">الـ error rate 2% أو أقل؟</text>
+              <text class="d-small" x="454" y="98" data-lang="en">asks every 15 seconds</text><text class="d-small" x="676" y="98" text-anchor="start" direction="rtl" data-lang="ar">بيسأل كل 15 ثانية</text>
+            </g>
+            <g data-steps="6-" data-anim="fade">
+              <text class="d-text d-red" x="454" y="78" font-weight="600" data-lang="en">2nd bad check: abort</text><text class="d-text d-red" x="676" y="78" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">ثاني فحص فاشل: abort</text>
+              <text class="d-small" x="454" y="98" data-lang="en">about 10% is more than 2%</text><text class="d-small" x="676" y="98" text-anchor="start" direction="rtl" data-lang="ar">حوالي 10% أكثر من 2%</text>
+            </g>
+          </g>
+
+          <!-- Service and the requests -->
+          <rect class="d-k8s" x="20" y="290" width="190" height="88" rx="10" data-now="1"/>
+          <use class="ic-blue" href="assets/sprite.svg#i-tag" x="32" y="302" width="22" height="22"/>
+          <text class="d-title" x="62" y="319">Service</text>
+          <text class="d-code" x="32" y="344">price-api</text>
+          <text class="d-small" x="32" y="366" data-lang="en">about 8 requests a second</text><text class="d-small" x="198" y="366" text-anchor="start" direction="rtl" data-lang="ar">حوالي ⁦8 requests⁩ بالثانية</text>
+
+          <path class="d-arrow" d="M212 326 C 300 326, 330 264, 416 264" marker-end="url(#ah)" data-flow="1-" data-flow-kind="ok" data-flow-every="1200"/>
+          <path class="d-arrow" d="M212 338 C 300 338, 330 334, 416 334" marker-end="url(#ah)" data-flow="1-" data-flow-kind="ok" data-flow-every="1350"/>
+          <path class="d-arrow" d="M212 350 C 300 350, 330 404, 416 404" marker-end="url(#ah)" data-flow="1-" data-flow-kind="ok" data-flow-every="1280"/>
+
+          <!-- the 3 stable pods -->
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="420" y="236" width="100" height="56"/>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="420" y="306" width="100" height="56"/>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="420" y="376" width="100" height="56"/>
+          <text class="d-small" x="470" y="454" text-anchor="middle" data-lang="en">3 stable pods</text><text class="d-small" x="470" y="454" text-anchor="middle" direction="rtl" data-lang="ar">⁦3 pods⁩ من الـ stable</text>
+
+          <!-- the canary -->
+          <g data-steps="4-6">
+            <path class="d-arrow" d="M212 310 C 300 304, 320 178, 416 178" marker-end="url(#ah)" data-draw data-flow="4-6" data-flow-kind="now" data-flow-bad="0.1" data-flow-every="1300"/>
+            <text class="d-small" x="300" y="146" text-anchor="middle" data-lang="en">gets about 1 request in 4</text><text class="d-small" x="300" y="146" text-anchor="middle" direction="rtl" data-lang="ar">بيوصله تقريبًا 1 من كل 4</text>
+            <text class="d-code" x="532" y="160">canary</text>
+          </g>
+          <path class="d-arrow" d="M470 120 V146" marker-end="url(#ah)" data-steps="4-5" data-draw/>
+          <use class="pod-canary" href="assets/sprite.svg#pod" x="420" y="150" width="100" height="56" data-steps="4-5" data-anim="drop"/>
+          <use class="pod-bad" href="assets/sprite.svg#pod" x="420" y="150" width="100" height="56" data-steps="6" data-anim="fade"/>
+          <g data-steps="6">
+            <path class="d-arrow-bad" d="M470 120 V146" marker-end="url(#ah-red)"/>
+            <text class="d-small d-red" x="482" y="138" font-weight="600">abort</text>
+          </g>
+          <g data-steps="7" data-anim="fade">
+            <use class="pod-ghost" href="assets/sprite.svg#pod" x="420" y="150" width="100" height="56"/>
+            <use class="ic-red" href="assets/sprite.svg#i-trash" x="459" y="167" width="22" height="22"/>
+            <text class="d-small d-red" x="532" y="183" data-lang="en">canary removed</text><text class="d-small d-red" x="640" y="183" text-anchor="start" direction="rtl" data-lang="ar">الـ canary انحذف</text>
+          </g>
+
+          <!-- Prometheus -->
+          <g data-steps="5-">
+            <rect class="d-box" x="660" y="200" width="220" height="96" rx="10"/>
+            <use class="ic" href="assets/sprite.svg#i-gauge" x="672" y="212" width="22" height="22"/>
+            <text class="d-title" x="702" y="229">Prometheus</text>
+            <text class="d-small" x="674" y="256" data-lang="en">counts requests and errors</text><text class="d-small" x="866" y="256" text-anchor="start" direction="rtl" data-lang="ar">بيعدّ الـ requests والأخطاء</text>
+            <text class="d-small d-red" x="674" y="278" font-weight="600" data-steps="5-6" data-anim="fade" data-lang="en">canary: about 10% errors</text><text class="d-small d-red" x="866" y="278" font-weight="600" text-anchor="start" direction="rtl" data-steps="5-6" data-anim="fade" data-lang="ar">الـ canary: حوالي 10% أخطاء</text>
+          </g>
+          <g data-steps="5-6">
+            <path class="d-arrow" d="M524 178 C 590 178, 590 248, 656 248" marker-end="url(#ah)" data-draw data-flow="5-6" data-flow-kind="now" data-flow-bad="0.1" data-flow-every="1300"/>
+            <path class="d-arrow" d="M692 68 H770 V196" marker-end="url(#ah)" data-draw data-flow="5-6" data-flow-kind="k8s" data-flow-every="1500"/>
+            <text class="d-small" x="782" y="136" data-lang="en">asks</text><text class="d-small" x="826" y="136" text-anchor="start" direction="rtl" data-lang="ar">بيسأل</text>
+          </g>
+
+          <!-- the end -->
+          <g data-steps="7">
+            <rect class="d-ok" x="570" y="336" width="310" height="94" rx="10"/>
+            <use class="ic-green" href="assets/sprite.svg#i-check" x="584" y="348" width="22" height="22"/>
+            <text class="d-text" x="614" y="365" font-weight="600" data-lang="en">The update stopped itself</text><text class="d-text" x="866" y="365" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">التحديث وقّف حاله</text>
+            <text class="d-small" x="584" y="392" data-lang="en">the 3 stable pods answer everything</text><text class="d-small" x="866" y="392" text-anchor="start" direction="rtl" data-lang="ar">الـ ⁦3 pods⁩ الـ stable بيردّوا على كل إشي</text>
+            <text class="d-small" x="584" y="414" data-lang="en">nobody clicked anything</text><text class="d-small" x="866" y="414" text-anchor="start" direction="rtl" data-lang="ar">وما حدا ضغط على إشي</text>
+          </g>
+        </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 7</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
-            <span data-lang="en"><strong>Start: 3 stable pods and some traffic.</strong> <code>price-api</code> runs as 3 pods. The load generator sends about 8 requests per second through the Service. Everything is fine.</span>
-            <span data-lang="ar"><strong>البداية: 3 بودات stable وبعض الطلبات.</strong> يعمل <code>price-api</code> في 3 بودات. مولّد الحمل يرسل حوالي 8 طلبات في الثانية عبر الـ Service. كل شيء سليم.</span>
+            <span data-lang="en"><strong>Everything is fine.</strong> The app runs as 3 stable pods. A load generator sends about 8 requests a second to the Service, and the Service shares them between the pods. Every dot is green, so there are no errors.</span>
+            <span data-lang="ar"><strong>كل إشي تمام.</strong> التطبيق شغّال على ⁦3 pods⁩ من النسخة الـ stable. في load generator بيبعت حوالي ⁦8 requests⁩ بالثانية للـ Service، والـ Service بيوزّعهم على الـ pods. كل النقط خضرا، يعني ما في أخطاء.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Commit a bad change.</strong> <code>demo2.sh</code> commits one change to the Git server inside the cluster: <code>FAILURE_RATE</code> goes from "0" to "0.1". The app now fails about 1 request in 10, on purpose. The health checks still pass, so Kubernetes thinks the pods are fine.</span>
-            <span data-lang="ar"><strong>commit لتغيير سيئ.</strong> يرسل <code>demo2.sh</code> تغييراً واحداً إلى خادم Git داخل الكلاستر: قيمة <code>FAILURE_RATE</code> تتغير من "0" إلى "0.1". فيفشل التطبيق الآن في طلب من كل 10 تقريباً، عن قصد. فحوص الصحة ما زالت تنجح، فيظن Kubernetes أن البودات سليمة.</span>
+            <span data-lang="en"><strong>A bad change lands in Git.</strong> <code>scripts/demo2.sh</code> commits one change in <code>deploy/deployment.yaml</code>: <code>FAILURE_RATE</code> goes from "0" to "0.1". Now the app fails about 1 request in 10, on purpose. The health checks still pass, so Kubernetes alone would not notice.</span>
+            <span data-lang="ar"><strong>تغيير غلط بيوصل Git.</strong> <code>scripts/demo2.sh</code> بيعمل commit لتغيير واحد في <code>deploy/deployment.yaml</code>: <code>FAILURE_RATE</code> بتصير "0.1" بدل "0". هيك التطبيق بيفشّل تقريبًا 1 من كل ⁦10 requests⁩، عن قصد. الـ health checks بيضلّوا ناجحين، فـ Kubernetes لحاله ما بينتبه.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Argo CD syncs.</strong> Argo CD sees the new commit. The app is OutOfSync for a moment, then Argo CD applies the change. The pod settings changed, so the Rollout starts a release.</span>
-            <span data-lang="ar"><strong>Argo CD يزامن.</strong> يرى Argo CD الـ commit الجديد. يكون التطبيق OutOfSync للحظة، ثم يطبّق Argo CD التغيير. إعدادات البود تغيّرت، فيبدأ الـ Rollout إصداراً جديداً.</span>
+            <span data-lang="en"><strong>Argo CD copies it into the cluster.</strong> Argo CD sees the new commit and updates the Deployment. Argo Rollouts sees that the pod description changed, so it starts a slow release.</span>
+            <span data-lang="ar"><strong>Argo CD بينسخه على الـ cluster.</strong> Argo CD بيشوف الـ commit الجديد وبيحدّث الـ Deployment. Argo Rollouts بيلاحظ إنه وصف الـ pod تغيّر، فبيبدأ ينزّل النسخة الجديدة على مهل.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>One canary pod starts.</strong> The first step is <code>setWeight: 5</code>. There is no traffic router here, so 5% becomes whole pods: 1 canary pod next to the 3 stable pods. The Service sends requests to all 4, so the canary gets about 1 in 4. Prometheus counts its requests.</span>
-            <span data-lang="ar"><strong>يبدأ بود canary واحد.</strong> الخطوة الأولى هي <code>setWeight: 5</code>. لا يوجد هنا موجّه للطلبات (traffic router)، فتتحول 5% إلى بودات كاملة: بود canary واحد بجانب 3 بودات stable. يرسل الـ Service الطلبات إلى الأربعة، فيأخذ الـ canary تقريباً 1 من 4. ويعدّ Prometheus طلباته.</span>
+            <span data-lang="en"><strong>One canary pod drops in.</strong> The first step is <code>setWeight: 5</code>. Argo Rollouts starts 1 pod of the new version. This is the canary. The Service now has 4 pods, so the canary gets about 1 request in 4. About one of its dots in ten is red.</span>
+            <span data-lang="ar"><strong>بينزل canary pod واحد.</strong> أول خطوة هي <code>setWeight: 5</code>. Argo Rollouts بيشغّل pod واحد من النسخة الجديدة، وهاد هو الـ canary. صار عند الـ Service ⁦4 pods⁩، فالـ canary بيوصله تقريبًا 1 من كل ⁦4 requests⁩. وتقريبًا نقطة من كل 10 عنده حمرا.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The analysis checks.</strong> It waits 30 seconds. Then, every 15 seconds, it asks Prometheus for the error rate of the canary. The limit is 2%. If Prometheus has no data, the check fails.</span>
-            <span data-lang="ar"><strong>التحليل يفحص.</strong> ينتظر 30 ثانية. ثم يسأل Prometheus كل 15 ثانية عن نسبة الخطأ عند الـ canary. الحد هو 2%. وإذا لم يجد Prometheus بيانات، يفشل الفحص.</span>
+            <span data-lang="en"><strong>Argo Rollouts asks Prometheus.</strong> Prometheus counts the canary's requests and errors. Argo Rollouts waits 30 seconds, then asks every 15 seconds: is the canary's error rate 2% or lower? This check is called the analysis.</span>
+            <span data-lang="ar"><strong>Argo Rollouts بيسأل Prometheus.</strong> Prometheus بيعدّ الـ requests والأخطاء تبعت الـ canary. Argo Rollouts بيستنّى 30 ثانية، وبعدين بيسأل كل 15 ثانية: الـ error rate تبع الـ canary 2% أو أقل؟ هاد الفحص اسمه analysis.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Two checks fail.</strong> The canary's error rate is about 10%. That is much more than 2%. One failure is allowed (<code>failureLimit: 1</code>). The second failure aborts the release.</span>
-            <span data-lang="ar"><strong>فشل فحصان.</strong> نسبة الخطأ عند الـ canary حوالي 10%. وهذا أكثر بكثير من 2%. يُسمح بفشل واحد (<code>failureLimit: 1</code>). والفشل الثاني يوقف الإصدار.</span>
+            <span data-lang="en"><strong>The second bad check aborts the rollout.</strong> The answer is about 10%. That is far above 2%. One bad check is allowed. The second one aborts the rollout.</span>
+            <span data-lang="ar"><strong>ثاني فحص فاشل بيوقّف الـ rollout.</strong> الجواب حوالي 10%، وهاد أعلى بكثير من 2%. فحص فاشل واحد مسموح. الثاني بيعمل abort للـ rollout.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Rolled back.</strong> The canary pod is removed. The 3 stable pods still serve every request. Nobody clicked anything.</span>
-            <span data-lang="ar"><strong>تم التراجع.</strong> يُحذف بود الـ canary. والبودات الثلاثة stable ما زالت تخدم كل الطلبات. لم يضغط أحد على شيء.</span>
+            <span data-lang="en"><strong>Back to 3 stable pods.</strong> Argo Rollouts removes the canary pod. The 3 stable pods answer every request again. Nobody clicked anything.</span>
+            <span data-lang="ar"><strong>رجعنا للـ ⁦3 pods⁩ الـ stable.</strong> Argo Rollouts بيحذف الـ canary pod. والـ ⁦3 pods⁩ الـ stable بيرجعوا يردّوا على كل الـ requests. وما حدا ضغط على إشي.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
 
-    <div class="note warn" style="margin-top: 1.25rem">
-      <strong><span data-lang="en">Never click Promote</span>
-<span data-lang="ar">لا تضغط Promote أبداً</span></strong>
-      <span data-lang="en">In the Rollouts tab there is a Promote button. If you click it, the bad version goes to 100% of the pods.</span>
-<span data-lang="ar">في تبويب Rollouts يوجد زر Promote. إذا ضغطت عليه تذهب النسخة السيئة إلى 100% من البودات.</span>
+    <div class="note" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">The step says "5%", but the canary gets about a quarter</span><span data-lang="ar">الخطوة بتقول "5%"، بس الـ canary بيوصله حوالي الربع</span></strong>
+      <span data-lang="en">There is no traffic router in this workshop, so Argo Rollouts can only work with whole pods. "5%" becomes 1 canary pod next to the 3 stable pods. The Service treats all 4 pods the same, so the canary gets about 1 request in 4.</span>
+      <span data-lang="ar">بهاي الورشة ما في traffic router، فـ Argo Rollouts بيشتغل بـ pods كاملين بس. فالـ "5%" بتصير canary pod واحد جنب الـ ⁦3 pods⁩ الـ stable. والـ Service بيعامل الـ ⁦4 pods⁩ زي بعض، فالـ canary بيوصله تقريبًا 1 من كل ⁦4 requests⁩.</span>
     </div>
 
     <div class="prose" style="margin-top: 1.75rem">
-      <h3><span data-lang="en">What to look at</span>
-<span data-lang="ar">ماذا تنظر</span></h3>
+      <h3><span data-lang="en">What to watch</span><span data-lang="ar">على شو تتفرّج</span></h3>
       <ul>
-        <li><span data-lang="en">Grafana tab, dashboard <code>price-api: stable vs canary</code>: a canary line appears. Its error rate goes up to about 10%. The panel <code>Canary error rate (limit: 2%)</code> turns red.</span>
-<span data-lang="ar">تبويب Grafana، لوحة <code>price-api: stable vs canary</code>: يظهر خط للـ canary. ترتفع نسبة الخطأ عنده إلى حوالي 10%. ويصبح اللوح <code>Canary error rate (limit: 2%)</code> أحمر.</span></li>
-        <li><span data-lang="en">Rollouts tab: a second revision with 1 pod appears, the analysis step lights up, and then the release shows Aborted.</span>
-<span data-lang="ar">تبويب Rollouts: تظهر نسخة ثانية فيها بود واحد، وتضيء خطوة التحليل، ثم يظهر الإصدار بحالة Aborted.</span></li>
-        <li><span data-lang="en">Argo CD tab: OutOfSync for a moment, then Synced.</span>
-<span data-lang="ar">تبويب Argo CD: OutOfSync للحظة، ثم Synced.</span></li>
-        <li><span data-lang="en">The terminal: at the end it lists 3 stable pods and no canary.</span>
-<span data-lang="ar">الطرفية: في النهاية تعرض 3 بودات stable ولا تعرض canary.</span></li>
+        <li><span data-lang="en">The Grafana page, dashboard <code>price-api: stable vs canary</code>: a canary line appears. Its error rate goes up to about 10%. The panel <code>Canary error rate (limit: 2%)</code> turns red.</span><span data-lang="ar">صفحة Grafana، الـ dashboard اللي اسمه <code>price-api: stable vs canary</code>: بيطلع خط للـ canary. الـ error rate تبعه بيطلع لحوالي 10%. والمربّع <code>Canary error rate (limit: 2%)</code> بيصير أحمر.</span></li>
+        <li><span data-lang="en">The Rollouts page: a second revision with 1 pod appears, the analysis step lights up, and then the release shows Aborted.</span><span data-lang="ar">صفحة Rollouts: بتطلع نسخة ثانية فيها pod واحد، خطوة الـ analysis بتضوّي، وبعدين التحديث بيصير Aborted.</span></li>
+        <li><span data-lang="en">The Argo CD page: OutOfSync for a moment, then Synced.</span><span data-lang="ar">صفحة Argo CD: بيصير OutOfSync للحظة، وبعدين Synced.</span></li>
+        <li><span data-lang="en">The terminal: at the end it lists 3 stable pods and no canary.</span><span data-lang="ar">الـ terminal: بالآخر بيعرض ⁦3 pods⁩ من الـ stable، وما في canary.</span></li>
       </ul>
-      <h3 style="margin-top: 1.25rem"><span data-lang="en">Under the hood</span>
-<span data-lang="ar">تحت الغطاء</span></h3>
-      <ul>
-        <li><span data-lang="en">The app reads <code>FAILURE_RATE</code>. With 0.1, about 10% of the calls to <code>/price</code> fail on purpose. The health checks never fail, so only the numbers show the problem.</span>
-<span data-lang="ar">التطبيق يقرأ <code>FAILURE_RATE</code>. عندما تكون 0.1 يفشل حوالي 10% من الطلبات إلى <code>/price</code> عن قصد. فحوص الصحة لا تفشل أبداً، فالأرقام وحدها تُظهر المشكلة.</span></li>
-        <li><span data-lang="en">The Rollout has three steps: <code>setWeight: 5</code>, then the analysis, then <code>setWeight: 100</code>. There is no traffic router, so 5% means 1 pod, and the canary gets about 1 request in 4.</span>
-<span data-lang="ar">للـ Rollout ثلاث خطوات: <code>setWeight: 5</code> ثم التحليل ثم <code>setWeight: 100</code>. لا يوجد traffic router، فتعني 5% بوداً واحداً، ويأخذ الـ canary حوالي طلب من كل 4.</span></li>
-        <li><span data-lang="en"><code>deploy/analysis-template.yaml</code> asks Prometheus: 1 minus (good requests divided by all requests), for the canary pods only. It passes only if the answer is 0.02 or less. No data counts as a fail.</span>
-<span data-lang="ar">الملف <code>deploy/analysis-template.yaml</code> يسأل Prometheus: واحد ناقص (الطلبات الناجحة مقسومة على كل الطلبات)، للبودات الـ canary فقط. وينجح فقط إذا كان الجواب 0.02 أو أقل. وعدم وجود بيانات يعني فشلاً.</span></li>
-        <li><span data-lang="en">Git still has the bad commit. That is realistic: someone must fix Git. In the demo, <code>reset.sh</code> does it.</span>
-<span data-lang="ar">ما زال Git يحتوي الـ commit السيئ. وهذا واقعي: يجب أن يصلح أحدهم Git. وفي العرض يفعل ذلك <code>reset.sh</code>.</span></li>
-      </ul>
+    </div>
+    <div class="note warn" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Never click Promote</span><span data-lang="ar">لا تضغط Promote أبدًا</span></strong>
+      <span data-lang="en">The Rollouts page has a Promote button. If you click it, the bad version goes to 100% of the pods.</span>
+      <span data-lang="ar">بصفحة Rollouts في زر اسمه Promote. إذا ضغطته، النسخة الغلط بتنزل على 100% من الـ pods.</span>
+    </div>
+    <details class="more">
+      <summary><span data-lang="en">More: good to know</span><span data-lang="ar">للي بدّه أكثر: معلومة مفيدة</span></summary>
+      <div class="more-body">
+        <p><span data-lang="en">The check lives in <code>deploy/analysis-template.yaml</code>. If Prometheus has no data, the check fails too, so a broken measurement never lets a bad version through. After the demo, the bad commit is still in Git. That is realistic: someone must fix Git. Here, <code>scripts/reset.sh</code> does it.</span>
+      <span data-lang="ar">الفحص مكتوب في <code>deploy/analysis-template.yaml</code>. وإذا Prometheus ما عنده أرقام، الفحص بيفشل كمان، عشان قياس خربان ما يمرّق نسخة غلط. بعد العرض، الـ commit الغلط بيضل في Git. وهاد اللي بيصير بالشغل الحقيقي: لازم حدا يصلّح Git. هون <code>scripts/reset.sh</code> هو اللي بيصلّحه.</span></p>
+      </div>
+    </details>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Put it back</span><span data-lang="ar">رجّع كل إشي</span></strong>
+      <span data-lang="en">This removes the bad commit from Git and stops the load generator.</span>
+      <span data-lang="ar">هاد الأمر بيشيل الـ commit الغلط من Git وبيوقّف الـ load generator.</span>
+<pre><code><span class="p">$ </span>scripts/reset.sh</code></pre>
     </div>
   </section>
 
   <section class="section" id="demo3">
     <div class="prose">
-      <h2><span data-lang="en">Demo 3: Git is the boss (GitOps)</span>
-<span data-lang="ar">العرض 3: Git هو المسؤول (GitOps)</span></h2>
-      <p><strong><span data-lang="en">The lesson.</span>
-<span data-lang="ar">الدرس.</span></strong> <span data-lang="en">The cluster always follows Git. Change Git, and the cluster follows. Change the cluster by hand, and it is undone.</span>
-<span data-lang="ar">الكلاستر يتبع Git دائماً. غيّر Git فيتبعه الكلاستر. غيّر الكلاستر باليد فيُلغى تغييرك.</span></p>
-      <p><span data-lang="en">This demo works offline. It takes about 30 seconds. The script stops once, between the two parts. Press Enter to go on.</span>
-<span data-lang="ar">هذا العرض يعمل بدون إنترنت. يستغرق حوالي 30 ثانية. يتوقف السكربت مرة واحدة بين الجزأين. اضغط Enter لتتابع.</span></p>
+      <h2 class="h-num"><span class="n">3</span><span><span data-lang="en">Demo 3: Git is the boss</span><span data-lang="ar">العرض 3: Git هو المدير</span></span></h2>
+      <p>
+        <strong><span data-lang="en">The lesson.</span><span data-lang="ar">الدرس.</span></strong>
+        <span data-lang="en">The cluster always follows Git. Change Git, and the cluster follows. Change the cluster by hand, and Argo CD puts it back.</span>
+        <span data-lang="ar">الـ cluster دايمًا بيلحق Git. غيّر Git، والـ cluster بيلحقه. غيّر الـ cluster بإيدك، و Argo CD بيرجّعه زي ما كان.</span>
+      </p>
+    </div>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Run it</span><span data-lang="ar">شغّله</span></strong>
+      <span data-lang="en">No internet needed. It takes about 30 seconds. The script stops once, between the two parts. Press Enter to go on.</span>
+      <span data-lang="ar">ما بدّه إنترنت. بياخد حوالي 30 ثانية. الـ script بيوقف مرة وحدة بين الجزئين. اضغط Enter عشان يكمّل.</span>
 <pre><code><span class="p">$ </span>scripts/demo3.sh</code></pre>
     </div>
 
-    <figure class="stepper" aria-label="Demo 3: Git is the boss">
+    <p class="goal"><span data-lang="en">After this picture you know why a change made by hand does not stay.</span><span data-lang="ar">بعد هالرسمة بتعرف ليش التغيير اللي بتعمله بإيدك ما بيضل.</span></p>
+    <figure class="stepper" aria-label="Demo 3: Git is the boss" style="margin-top: 1.25rem">
       <div class="stage" tabindex="0">
-<svg viewBox="0 0 900 400" role="img" aria-label="GitOps: change Git from 3 to 5 replicas, then undo a manual kubectl scale"><rect class="d-box" x="20" y="40" width="230" height="130" rx="6" data-now="2" /><text class="d-text" x="135" y="66" text-anchor="middle" font-weight="600" data-lang="en">Git server in the cluster</text><text class="d-text" x="135" y="66" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">خادم Git داخل الكلاستر</text><text class="d-code" x="135" y="94" text-anchor="middle" >deploy/rollout.yaml</text>
-<g data-steps="1" ><text class="d-code" x="135" y="126" text-anchor="middle" font-weight="600">replicas: 3</text></g>
-<g data-steps="2-" ><text class="d-code" x="135" y="126" text-anchor="middle" font-weight="600">replicas: 5</text></g>
-<g data-steps="2" ><text class="d-small" x="135" y="152" text-anchor="middle"  data-lang="en">you committed this</text><text class="d-small" x="135" y="152" text-anchor="middle"  direction="rtl" data-lang="ar">أنت كتبت هذا الـ commit</text></g>
-<rect class="d-k8s" x="330" y="40" width="200" height="130" rx="6" /><text class="d-title" x="430" y="66" text-anchor="middle"  data-lang="en">Argo CD</text><text class="d-title" x="430" y="66" text-anchor="middle"  direction="rtl" data-lang="ar">Argo CD</text>
-<g data-steps="1,3,5" ><rect class="d-ok" x="370" y="82" width="120" height="30" rx="4" /><text class="d-code" x="430" y="102" text-anchor="middle" >Synced</text></g>
-<g data-steps="2,4" ><rect class="d-now" x="370" y="82" width="120" height="30" rx="4" /><text class="d-code" x="430" y="102" text-anchor="middle" >OutOfSync</text></g>
-<g data-steps="1" ><text class="d-small" x="430" y="140" text-anchor="middle"  data-lang="en">Git and cluster are equal</text><text class="d-small" x="430" y="140" text-anchor="middle"  direction="rtl" data-lang="ar">Git والكلاستر متطابقان</text></g>
-<g data-steps="2" ><text class="d-small" x="430" y="140" text-anchor="middle"  data-lang="en">Git changed: not equal</text><text class="d-small" x="430" y="140" text-anchor="middle"  direction="rtl" data-lang="ar">Git تغيّر: غير متطابقين</text></g>
-<g data-steps="3" ><text class="d-small" x="430" y="140" text-anchor="middle"  data-lang="en">applied the commit</text><text class="d-small" x="430" y="140" text-anchor="middle"  direction="rtl" data-lang="ar">طبّق الـ commit</text></g>
-<g data-steps="4" ><text class="d-small" x="430" y="140" text-anchor="middle"  data-lang="en">cluster 1, Git says 5</text><text class="d-small" x="430" y="140" text-anchor="middle"  direction="rtl" data-lang="ar">الكلاستر 1، وGit يقول 5</text></g>
-<g data-steps="5" ><text class="d-small" x="430" y="140" text-anchor="middle"  data-lang="en">fixed it (selfHeal)</text><text class="d-small" x="430" y="140" text-anchor="middle"  direction="rtl" data-lang="ar">أصلحه (selfHeal)</text></g>
-<path class="d-arrow" d="M330 105 H 252" marker-end="url(#f1)"/><text class="d-small" x="291" y="92" text-anchor="middle"  data-lang="en">reads</text><text class="d-small" x="291" y="92" text-anchor="middle"  direction="rtl" data-lang="ar">يقرأ</text>
-<rect class="d-zone" x="600" y="40" width="280" height="340" rx="8"/><text class="d-code" x="616" y="62"  font-weight="600">workshop</text>
-<rect class="d-k8s" x="616" y="76" width="248" height="40" rx="5" /><text class="d-title" x="740" y="102" text-anchor="middle"  data-lang="en">Rollout price-api</text><text class="d-title" x="740" y="102" text-anchor="middle"  direction="rtl" data-lang="ar">Rollout price-api</text>
-<g class="pod-stable" transform="translate(620,140)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g>
-<g data-steps="1-3" ><g class="pod-stable" transform="translate(700,140)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><g class="pod-stable" transform="translate(780,140)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g></g>
-<g data-steps="5" ><g class="pod-new" transform="translate(700,140)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><g class="pod-new" transform="translate(780,140)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g></g>
-<g data-steps="3,5" ><g class="pod-new" transform="translate(660,190)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><g class="pod-new" transform="translate(740,190)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g></g>
-<g data-steps="1-2" ><text class="d-code" x="740" y="262" text-anchor="middle" >wanted=3 ready=3</text></g><g data-steps="3" ><text class="d-code" x="740" y="262" text-anchor="middle" >wanted=5 ready=5</text></g><g data-steps="4" ><text class="d-code" x="740" y="262" text-anchor="middle" >wanted=1 ready=1</text></g><g data-steps="5" ><text class="d-code" x="740" y="262" text-anchor="middle" >wanted=5 ready=5</text></g>
-<g data-steps="3" ><path class="d-arrow" d="M530 140 H 598" marker-end="url(#f1)"/><text class="d-small" x="564" y="128" text-anchor="middle"  data-lang="en">applies</text><text class="d-small" x="564" y="128" text-anchor="middle"  direction="rtl" data-lang="ar">يطبّق</text></g>
-<g data-steps="5" ><path class="d-arrow" d="M530 140 H 598" marker-end="url(#f1)"/><text class="d-small" x="564" y="112" text-anchor="middle"  data-lang="en">puts it</text><text class="d-small" x="564" y="112" text-anchor="middle"  direction="rtl" data-lang="ar">يعيده</text><text class="d-small" x="564" y="128" text-anchor="middle"  data-lang="en">back to 5</text><text class="d-small" x="564" y="128" text-anchor="middle"  direction="rtl" data-lang="ar">إلى 5</text></g>
-<g data-steps="4" ><rect class="d-bad" x="330" y="250" width="260" height="90" rx="6" /><text class="d-text" x="460" y="276" text-anchor="middle" font-weight="600" data-lang="en">Someone, at 2 a.m.</text><text class="d-text" x="460" y="276" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">شخص ما، الساعة 2 ليلاً</text><text class="d-code" x="460" y="300" text-anchor="middle" >kubectl scale rollout price-api</text><text class="d-code" x="460" y="320" text-anchor="middle" >--replicas=1</text><path class="d-arrow-bad" d="M592 295 H 646" marker-end="url(#f2)"/></g>
-<defs><marker id="f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker><marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b5432c"/></marker></defs></svg>
+        <svg viewBox="0 0 900 390" role="img" aria-label="Git, Argo CD and the cluster. Part A: Git changes from 3 to 5 pods. Part B: a person scales to 1 by hand and Argo CD brings it back to 5.">
+          <!-- which part -->
+          <g data-steps="1" data-anim="fade"><text class="d-title" x="20" y="36" data-lang="en">Before: Git and the cluster are equal</text><text class="d-title" x="880" y="36" text-anchor="start" direction="rtl" data-lang="ar">قبل: Git والـ cluster زي بعض</text></g>
+          <g data-steps="2-4" data-anim="fade"><text class="d-title" x="20" y="36" data-lang="en">Part A: you change Git</text><text class="d-title" x="880" y="36" text-anchor="start" direction="rtl" data-lang="ar">الجزء A: إنت بتغيّر Git</text></g>
+          <g data-steps="5-7" data-anim="fade"><text class="d-title" x="20" y="36" data-lang="en">Part B: someone changes the cluster by hand</text><text class="d-title" x="880" y="36" text-anchor="start" direction="rtl" data-lang="ar">الجزء B: حدا بيغيّر الـ cluster بإيده</text></g>
+
+          <!-- Git -->
+          <rect class="d-box" x="20" y="60" width="210" height="120" rx="10" data-now="2"/>
+          <use class="ic" href="assets/sprite.svg#i-git" x="34" y="72" width="22" height="22"/>
+          <text class="d-title" x="64" y="89">Git</text>
+          <text class="d-code" x="34" y="120">deploy/rollout.yaml</text>
+          <text class="d-code" x="34" y="154" font-size="16" font-weight="600" data-steps="1" data-anim="fade">replicas: 3</text>
+          <text class="d-code d-blue" x="34" y="154" font-size="16" font-weight="600" data-steps="2-" data-anim="fade">replicas: 5</text>
+
+          <!-- Argo CD -->
+          <path class="d-arrow" d="M232 120 H296" marker-end="url(#ah)" data-flow="3" data-flow-kind="k8s" data-flow-speed="70" data-flow-every="900"/>
+          <rect class="d-box" x="300" y="60" width="220" height="120" rx="10" data-now="3,6"/>
+          <use class="ic" href="assets/sprite.svg#i-sync" x="314" y="72" width="22" height="22"/>
+          <text class="d-title" x="344" y="89">Argo CD</text>
+          <g data-steps="1-2,4-5,7" data-anim="fade"><rect class="d-ok" x="320" y="102" width="180" height="30" rx="8"/><text class="d-code" x="410" y="122" text-anchor="middle" font-weight="600">Synced</text></g>
+          <g data-steps="3,6" data-anim="fade"><rect class="d-bad" x="320" y="102" width="180" height="30" rx="8"/><text class="d-code" x="410" y="122" text-anchor="middle" font-weight="600">OutOfSync</text></g>
+          <text class="d-small" x="410" y="160" text-anchor="middle" data-steps="1-2" data-anim="fade">Git 3 = cluster 3</text>
+          <text class="d-small d-red" x="410" y="160" text-anchor="middle" font-weight="600" data-steps="3" data-anim="fade">Git 5 ≠ cluster 3</text>
+          <text class="d-small" x="410" y="160" text-anchor="middle" data-steps="4-5,7" data-anim="fade">Git 5 = cluster 5</text>
+          <text class="d-small d-red" x="410" y="160" text-anchor="middle" font-weight="600" data-steps="6" data-anim="fade">Git 5 ≠ cluster 1</text>
+
+          <path class="d-arrow" d="M522 108 H586" marker-end="url(#ah)" data-flow="4,7" data-flow-kind="k8s" data-flow-speed="70" data-flow-every="700"/>
+          <g data-steps="6-7">
+            <text class="d-small d-blue" x="554" y="92" text-anchor="middle" font-weight="600">self-heal</text>
+          </g>
+          <path class="d-wire" d="M586 140 H526" marker-end="url(#ah-grey)" data-flow="3,6" data-flow-kind="now" data-flow-speed="70" data-flow-every="900"/>
+          <text class="d-small" x="554" y="162" text-anchor="middle" data-lang="en">watches</text><text class="d-small" x="554" y="162" text-anchor="middle" direction="rtl" data-lang="ar">بيراقب</text>
+
+          <!-- the cluster -->
+          <rect class="d-node" x="590" y="60" width="290" height="316" rx="10"/>
+          <use class="ic-blue" href="assets/sprite.svg#node" x="604" y="70" width="24" height="24"/>
+          <text class="d-title" x="636" y="89">cluster</text>
+          <text class="d-code" x="866" y="89" text-anchor="end">Rollout price-api</text>
+
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="625" y="110" width="100" height="56"/>
+          <use class="pod-ghost" href="assets/sprite.svg#pod" x="745" y="110" width="100" height="56" data-steps="5-6" data-anim="fade"/>
+          <use class="pod-ghost" href="assets/sprite.svg#pod" x="625" y="182" width="100" height="56" data-steps="5-6" data-anim="fade"/>
+          <use class="pod-ghost" href="assets/sprite.svg#pod" x="745" y="182" width="100" height="56" data-steps="3,5-6" data-anim="fade"/>
+          <use class="pod-ghost" href="assets/sprite.svg#pod" x="685" y="254" width="100" height="56" data-steps="3,5-6" data-anim="fade"/>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="745" y="110" width="100" height="56" data-steps="1-4,7" data-anim="drop"/>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="625" y="182" width="100" height="56" data-steps="1-4,7" data-anim="drop" style="transition-delay:.1s"/>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="745" y="182" width="100" height="56" data-steps="4,7" data-anim="drop" style="transition-delay:.2s"/>
+          <use class="pod-stable" href="assets/sprite.svg#pod" x="685" y="254" width="100" height="56" data-steps="4,7" data-anim="drop" style="transition-delay:.3s"/>
+
+          <text class="d-code" x="735" y="352" text-anchor="middle" data-steps="1-3" data-anim="fade">wanted=3 ready=3</text>
+          <text class="d-code" x="735" y="352" text-anchor="middle" data-steps="4,7" data-anim="fade">wanted=5 ready=5</text>
+          <text class="d-code d-red" x="735" y="352" text-anchor="middle" data-steps="5-6" data-anim="fade">wanted=1 ready=1</text>
+
+          <!-- the person -->
+          <g data-steps="5-">
+            <rect class="d-box" x="250" y="262" width="290" height="104" rx="10" data-now="5"/>
+            <use class="ic" href="assets/sprite.svg#i-person" x="264" y="274" width="22" height="22"/>
+            <text class="d-text" x="294" y="291" font-weight="600" data-lang="en">Someone, by hand</text><text class="d-text" x="526" y="291" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">حدا، بإيده</text>
+            <text class="d-code" x="264" y="322">kubectl scale rollout price-api</text>
+            <text class="d-code" x="264" y="344">--replicas=1</text>
+          </g>
+          <path class="d-arrow-bad" d="M542 314 H586" marker-end="url(#ah-red)" data-steps="5-6" data-flow="5" data-flow-kind="bad" data-flow-speed="55" data-flow-every="900"/>
+        </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 5</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
-            <span data-lang="en"><strong>Git says 3.</strong> <code>deploy/rollout.yaml</code> in Git says <code>replicas: 3</code>. The cluster has 3 pods. Argo CD shows Synced, which means the cluster is equal to Git.</span>
-            <span data-lang="ar"><strong>Git يقول 3.</strong> الملف <code>deploy/rollout.yaml</code> في Git يقول <code>replicas: 3</code>. والكلاستر فيه 3 بودات. يعرض Argo CD الحالة Synced، أي أن الكلاستر مطابق لـ Git.</span>
+            <span data-lang="en"><strong>Git and the cluster are equal.</strong> <code>deploy/rollout.yaml</code> in Git says <code>replicas: 3</code>. The cluster has 3 pods. Argo CD shows Synced, which means the cluster is equal to Git.</span>
+            <span data-lang="ar"><strong>Git والـ cluster زي بعض.</strong> الملف <code>deploy/rollout.yaml</code> في Git مكتوب فيه <code>replicas: 3</code>. والـ cluster فيه ⁦3 pods⁩. Argo CD بيعرض Synced، يعني الـ cluster مطابق لـ Git.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Change Git to 5.</strong> <code>demo3.sh</code> commits one change: <code>replicas: 3</code> becomes <code>replicas: 5</code>. It does not touch the cluster. Argo CD sees that Git and the cluster are different. The app is OutOfSync.</span>
-            <span data-lang="ar"><strong>تغيير Git إلى 5.</strong> يرسل <code>demo3.sh</code> تغييراً واحداً: <code>replicas: 3</code> تصبح <code>replicas: 5</code>. ولا يلمس الكلاستر. يرى Argo CD أن Git والكلاستر مختلفان. فيصبح التطبيق OutOfSync.</span>
+            <span data-lang="en"><strong>Part A: Git says 5.</strong> <code>scripts/demo3.sh</code> commits one change: <code>replicas: 3</code> becomes <code>replicas: 5</code>. It does not touch the cluster.</span>
+            <span data-lang="ar"><strong>الجزء A: Git صار بيقول 5.</strong> <code>scripts/demo3.sh</code> بيعمل commit لتغيير واحد: <code>replicas: 3</code> بتصير <code>replicas: 5</code>. وما بيلمس الـ cluster.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Argo CD applies it.</strong> Argo CD changes the cluster to match Git. 2 new pods start, so now there are 5. The app is Synced again.</span>
-            <span data-lang="ar"><strong>Argo CD يطبّقه.</strong> يغيّر Argo CD الكلاستر ليطابق Git. يبدأ بودان جديدان، فيصبح العدد 5. ويعود التطبيق Synced.</span>
+            <span data-lang="en"><strong>Argo CD sees the difference.</strong> Git says 5, but the cluster has 3. So Argo CD shows OutOfSync.</span>
+            <span data-lang="ar"><strong>Argo CD بيشوف الفرق.</strong> Git بيقول 5، بس الـ cluster فيه 3. فـ Argo CD بيعرض OutOfSync.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Someone changes the cluster by hand.</strong> The script acts like a colleague who runs <code>kubectl scale rollout price-api --replicas=1</code>. The cluster now has 1 pod. Git still says 5. The app is OutOfSync again.</span>
-            <span data-lang="ar"><strong>شخص يغيّر الكلاستر باليد.</strong> يتصرف السكربت مثل زميل يشغّل <code>kubectl scale rollout price-api --replicas=1</code>. فيصبح في الكلاستر بود واحد. وGit ما زال يقول 5. ويعود التطبيق OutOfSync.</span>
+            <span data-lang="en"><strong>2 more pods drop in.</strong> Argo CD changes the cluster to match Git. 2 new pods start, so now there are 5. Argo CD shows Synced again.</span>
+            <span data-lang="ar"><strong>بينزلوا ⁦2 pods⁩ كمان.</strong> Argo CD بيغيّر الـ cluster عشان يطابق Git. بيشتغلوا ⁦2 pods⁩ جداد، فبيصير العدد 5. و Argo CD بيرجع يعرض Synced.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Argo CD undoes it.</strong> The Application has <code>selfHeal: true</code>. It means: undo changes made by hand. Argo CD puts the cluster back to 5 pods. To change the cluster for real, you change Git.</span>
-            <span data-lang="ar"><strong>Argo CD يلغي التغيير.</strong> التطبيق عنده <code>selfHeal: true</code>. ومعناه: ألغِ التغييرات التي تتم باليد. يعيد Argo CD الكلاستر إلى 5 بودات. ولتغيير الكلاستر فعلاً، غيّر Git.</span>
+            <span data-lang="en"><strong>Part B: someone scales to 1 by hand.</strong> After you press Enter, the script acts like a colleague who runs <code>kubectl scale rollout price-api --replicas=1</code>. 4 pods disappear. Git still says 5.</span>
+            <span data-lang="ar"><strong>الجزء B: حدا بينزّل العدد لـ 1 بإيده.</strong> بعد ما تضغط Enter، الـ script بيعمل زي زميل شغّل <code>kubectl scale rollout price-api --replicas=1</code>. بيختفوا ⁦4 pods⁩. و Git لسّا بيقول 5.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>Argo CD sees that the cluster is not equal to Git.</strong> The cluster has 1 pod, and Git says 5. Argo CD shows OutOfSync. It has self-heal turned on (<code>selfHeal: true</code>), which means: undo changes made by hand.</span>
+            <span data-lang="ar"><strong>Argo CD بيشوف إنه الـ cluster مش زي Git.</strong> الـ cluster فيه pod واحد، و Git بيقول 5. فـ Argo CD بيعرض OutOfSync. والـ self-heal مشغّل عنده (<code>selfHeal: true</code>)، ومعناه: رجّع أي تغيير انعمل بالإيد.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>Argo CD brings it back to 5.</strong> 4 pods start again, and Argo CD shows Synced. If you really want a different number, change Git.</span>
+            <span data-lang="ar"><strong>Argo CD بيرجّعه لـ 5.</strong> بيرجعوا يشتغلوا ⁦4 pods⁩، و Argo CD بيعرض Synced. وإذا عنجد بدّك عدد ثاني، غيّره في Git.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
 
     <div class="prose" style="margin-top: 1.75rem">
-      <h3><span data-lang="en">What to look at</span>
-<span data-lang="ar">ماذا تنظر</span></h3>
+      <h3><span data-lang="en">What to watch</span><span data-lang="ar">على شو تتفرّج</span></h3>
       <ul>
-        <li><span data-lang="en">Argo CD tab: the tile turns yellow (OutOfSync), then green (Synced). Open the tile to see 2 new pods appear in the tree.</span>
-<span data-lang="ar">تبويب Argo CD: تصبح البطاقة صفراء (OutOfSync) ثم خضراء (Synced). افتحها لترى بودين جديدين يظهران في الشجرة.</span></li>
-        <li><span data-lang="en">After you press Enter: the pods disappear, then come back. The app is OutOfSync for a moment, then Synced.</span>
-<span data-lang="ar">بعد أن تضغط Enter: تختفي البودات ثم تعود. يكون التطبيق OutOfSync للحظة ثم Synced.</span></li>
-        <li><span data-lang="en">The terminal prints <code>wanted=…</code> and <code>ready=…</code> every time the numbers change.</span>
-<span data-lang="ar">تطبع الطرفية <code>wanted=…</code> و<code>ready=…</code> كلما تغيّرت الأرقام.</span></li>
+        <li><span data-lang="en">The Argo CD page: the tile turns yellow (OutOfSync), then green (Synced). Open the tile to see 2 new pods appear in the tree.</span><span data-lang="ar">صفحة Argo CD: المربّع بيصير أصفر (OutOfSync) وبعدين أخضر (Synced). افتحه عشان تشوف ⁦2 pods⁩ جداد بيطلعوا بالشجرة.</span></li>
+        <li><span data-lang="en">After you press Enter: the pods disappear, then come back. The app is OutOfSync for a moment, then Synced.</span><span data-lang="ar">بعد ما تضغط Enter: الـ pods بيختفوا وبعدين بيرجعوا. التطبيق بيصير OutOfSync للحظة، وبعدين Synced.</span></li>
+        <li><span data-lang="en">The terminal prints <code>wanted=…</code> and <code>ready=…</code> every time the numbers change.</span><span data-lang="ar">الـ terminal بيطبع <code>wanted=…</code> و<code>ready=…</code> كل ما الأرقام تتغيّر.</span></li>
       </ul>
-      <h3 style="margin-top: 1.25rem"><span data-lang="en">Under the hood</span>
-<span data-lang="ar">تحت الغطاء</span></h3>
-      <ul>
-        <li><span data-lang="en"><code>argocd/application.yaml</code> tells Argo CD: keep the namespace <code>workshop</code> equal to the <code>deploy/</code> folder in Git.</span>
-<span data-lang="ar">الملف <code>argocd/application.yaml</code> يقول لـ Argo CD: اجعل الـ namespace باسم <code>workshop</code> مطابقاً لمجلد <code>deploy/</code> في Git.</span></li>
-        <li><span data-lang="en"><code>selfHeal: true</code> means undo changes made by hand. <code>prune: true</code> means delete what was removed from Git.</span>
-<span data-lang="ar"><code>selfHeal: true</code> تعني ألغِ التغييرات التي تتم باليد. و<code>prune: true</code> تعني احذف ما أُزيل من Git.</span></li>
-        <li><span data-lang="en">Argo CD looks at Git every 15 seconds. The scripts also tell it to look right away, so the demo is quick.</span>
-<span data-lang="ar">ينظر Argo CD إلى Git كل 15 ثانية. والسكربتات تطلب منه أن ينظر فوراً أيضاً، فيكون العرض سريعاً.</span></li>
-        <li><span data-lang="en">In Argo CD, <code>History and rollback</code> shows which commit each sync came from.</span>
-<span data-lang="ar">في Argo CD، يعرض <code>History and rollback</code> من أي commit جاء كل sync.</span></li>
-      </ul>
+    </div>
+    <details class="more">
+      <summary><span data-lang="en">More: good to know</span><span data-lang="ar">للي بدّه أكثر: معلومة مفيدة</span></summary>
+      <div class="more-body">
+        <p><span data-lang="en">The file <code>argocd/application.yaml</code> tells Argo CD: keep the namespace <code>workshop</code> equal to the <code>deploy/</code> folder in Git. <code>selfHeal: true</code> means undo changes made by hand. <code>prune: true</code> means delete what was removed from Git. In Argo CD, <code>History and rollback</code> shows which commit each sync came from.</span>
+      <span data-lang="ar">الملف <code>argocd/application.yaml</code> بيقول لـ Argo CD: خلّي الـ namespace اللي اسمه <code>workshop</code> مطابق لمجلد <code>deploy/</code> في Git. <code>selfHeal: true</code> معناها رجّع أي تغيير انعمل بالإيد. و<code>prune: true</code> معناها احذف اللي انشال من Git. وفي Argo CD، <code>History and rollback</code> بيورجيك كل sync إجا من أي commit.</span></p>
+      </div>
+    </details>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Put it back</span><span data-lang="ar">رجّع كل إشي</span></strong>
+      <span data-lang="en">This puts Git back to <code>replicas: 3</code>, and the cluster follows.</span>
+      <span data-lang="ar">هاد الأمر بيرجّع Git لـ <code>replicas: 3</code>، والـ cluster بيلحقه.</span>
+<pre><code><span class="p">$ </span>scripts/reset.sh</code></pre>
     </div>
   </section>
 
   <section class="section" id="reset">
     <div class="prose">
-      <h2><span data-lang="en">Reset</span>
-<span data-lang="ar">إعادة الضبط</span></h2>
-      <p><span data-lang="en">Run this between demos and at the end. It puts everything back to the starting point. You can run it as often as you like.</span>
-<span data-lang="ar">شغّل هذا بين العروض وفي النهاية. يعيد كل شيء إلى نقطة البداية. يمكنك تشغيله كم مرة تشاء.</span></p>
-<pre><code><span class="p">$ </span>scripts/reset.sh</code></pre>
-      <ul>
-        <li><span data-lang="en">It puts the Git server back to the <code>baseline</code> commit that setup saved. So the app has 3 pods and <code>FAILURE_RATE</code> is "0" again.</span>
-<span data-lang="ar">يعيد خادم Git إلى الـ commit باسم <code>baseline</code> الذي حفظه setup. فيعود للتطبيق 3 بودات وتعود <code>FAILURE_RATE</code> إلى "0".</span></li>
-        <li><span data-lang="en">It stops the load generator.</span>
-<span data-lang="ar">يوقف مولّد الحمل.</span></li>
-        <li><span data-lang="en">It tells Argo CD to look at Git now, and waits until the app is Healthy again. This takes a few seconds, 10 at most in practice.</span>
-<span data-lang="ar">يطلب من Argo CD أن ينظر إلى Git الآن، وينتظر حتى يصبح التطبيق Healthy من جديد. يستغرق هذا ثواني قليلة، وفي التجربة 10 ثوانٍ على الأكثر.</span></li>
-        <li><span data-lang="en">When you are online, it closes the pull requests of demo 1 and deletes their branches. For students, this cleans their fork.</span>
-<span data-lang="ar">عندما تكون متصلاً بالإنترنت، يغلق الـ pull requests الخاصة بالعرض 1 ويحذف فروعها. وعند الطلاب ينظّف هذا نسختهم الخاصة (fork).</span></li>
-      </ul>
+      <h2 class="h-num"><span class="n">4</span><span><span data-lang="en">Put it back: what reset does</span><span data-lang="ar">رجّع كل إشي: شو بيعمل الـ reset</span></span></h2>
+      <p>
+        <span data-lang="en">Run this before each demo and at the end. It puts everything back to the starting point. You can run it as often as you like.</span>
+        <span data-lang="ar">شغّل هاد الأمر قبل كل عرض وبالآخر. بيرجّع كل إشي لنقطة البداية. وبتقدر تشغّله قد ما بدّك.</span>
+      </p>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="note">
-      <strong><span data-lang="en">Next</span>
-<span data-lang="ar">التالي</span></strong>
-      <span data-lang="en">Need a command or a word? Open the <a href="cheatsheet.html">Cheat sheet</a>. Want to know how the parts fit together? Read <a href="workshop.html">The workshop</a>.</span>
-<span data-lang="ar">تحتاج أمراً أو كلمة؟ افتح <a href="cheatsheet.html">الملخص السريع</a>. تريد أن تعرف كيف تتكامل الأجزاء؟ اقرأ <a href="workshop.html">الورشة</a>.</span>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Reset</span><span data-lang="ar">الـ reset</span></strong>
+<pre><code><span class="p">$ </span>scripts/reset.sh</code></pre>
+    </div>
+    <div class="prose" style="margin-top: 1.25rem">
+      <ul>
+        <li><span data-lang="en">It puts the Git server in the cluster back to the <code>baseline</code> commit that the setup saved. So the app has 3 pods and <code>FAILURE_RATE</code> is "0" again.</span><span data-lang="ar">بيرجّع الـ Git اللي جوّا الـ cluster للـ commit اللي اسمه <code>baseline</code>، واللي حفظه الـ setup. فالتطبيق بيرجع ⁦3 pods⁩، و<code>FAILURE_RATE</code> بترجع "0".</span></li>
+        <li><span data-lang="en">It stops the load generator.</span><span data-lang="ar">بيوقّف الـ load generator.</span></li>
+        <li><span data-lang="en">It tells Argo CD to look at Git now, and waits until the app is Healthy again. This takes a few seconds, 10 at most in practice.</span><span data-lang="ar">بيطلب من Argo CD يشوف Git فورًا، وبيستنّى لحد ما التطبيق يرجع Healthy. هاد بياخد كم ثانية، وبالتجربة 10 ثواني بالكثير.</span></li>
+        <li><span data-lang="en">When you are online, it closes the pull requests of demo 1 and deletes their branches. For students, this cleans their fork.</span><span data-lang="ar">إذا عندك إنترنت، بيسكّر الـ pull requests تبعت العرض 1 وبيحذف الـ branches تبعتهم. وعند الطلاب هيك بينضف الـ fork تبعهم.</span></li>
+      </ul>
     </div>
   </section>
 </main>
 
+<nav class="pager" aria-label="Previous and next page">
+  <a class="prev" href="workshop.html"><small><span data-lang="en">Back to step 3</span><span data-lang="ar">ارجع للخطوة 3</span></small><strong><span data-lang="en">How it's built</span><span data-lang="ar">كيف انبنى</span></strong></a>
+  <a class="next" href="cheatsheet.html"><small><span data-lang="en">Next: step 5</span><span data-lang="ar">التالي: الخطوة 5</span></small><strong><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخّص سريع</span></strong></a>
+</nav>
+
 <footer class="site-foot">
   <div class="bar">
     <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="70" height="20">
-    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">صُنع لورشة DevOps.</span></span>
+    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">معمول لورشة DevOps.</span></span>
     <a href="https://github.com/firaskhalayleh-it/devops-workshop"><span data-lang="en">The code on GitHub</span><span data-lang="ar">الكود على GitHub</span></a>
   </div>
 </footer>
