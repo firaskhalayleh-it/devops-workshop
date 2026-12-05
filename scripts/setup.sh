@@ -102,12 +102,31 @@ git push -q --force "$MIRROR_URL" HEAD:refs/heads/main HEAD:refs/heads/baseline
 # ---- 5. Hand the app to Argo CD ----
 say "Creating the Argo CD application"
 kc apply -f argocd/application.yaml >/dev/null
-say "Waiting for the app to be Healthy (up to 5 minutes)"
-for _ in $(seq 1 60); do
-  [ "$(kc -n argocd get application price-api -o jsonpath='{.status.health.status}' 2>/dev/null)" = Healthy ] && break
-  sleep 5
-done
-kc -n workshop wait --for=condition=Ready pod --all --timeout=60s >/dev/null
+kc -n argocd annotate application price-api argocd.argoproj.io/refresh=normal --overwrite >/dev/null
+
+# If the app already runs and the image changed (e.g. after a CI build), Argo Rollouts starts a canary.
+# The analysis needs real traffic, so the load generator runs while we wait.
+if kc -n workshop get rollout price-api >/dev/null 2>&1; then
+  say "Sending test traffic while the new version is checked"
+  kc -n workshop delete job loadgen --ignore-not-found >/dev/null
+  kc apply -f scripts/loadgen.yaml >/dev/null
+  # A canary aborted by an earlier run without traffic: let it try again.
+  if [ "$(kc -n workshop get rollout price-api -o jsonpath='{.status.abort}')" = true ]; then
+    kc -n workshop patch rollout price-api --subresource=status --type merge -p '{"status":{"abort":false}}' >/dev/null
+  fi
+fi
+
+say "Waiting until Argo CD runs this exact commit and the app is Healthy (up to 5 minutes)"
+WANTED=$(git rev-parse HEAD)
+app() { kc -n argocd get application price-api -o "jsonpath=$1" 2>/dev/null; }
+rollout() { kc -n workshop get rollout price-api -o "jsonpath=$1" 2>/dev/null; }
+ready() {
+  [ "$(app '{.status.sync.revision}')" = "$WANTED" ] && [ "$(app '{.status.sync.status}')" = Synced ] &&
+    [ "$(rollout '{.status.phase}')" = Healthy ] && [ "$(rollout '{.status.abort}')" != true ]
+}
+for _ in $(seq 1 60); do ready && break; sleep 5; done
+kc -n workshop delete job loadgen --ignore-not-found >/dev/null
+ready || { echo "The app is not Healthy. Look at: kubectl --context $KCTX -n workshop get rollout price-api" >&2; exit 1; }
 ok "Everything is up"
 
 # ---- 6. What to open ----

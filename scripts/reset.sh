@@ -39,8 +39,8 @@ is_healthy || { echo "Rollout is still not Healthy. Check: kubectl --context $KC
 rm -rf "$CLONE"
 
 # Close demo 1 pull requests, only when GitHub is reachable. Best effort: a failure here is not fatal.
-if git remote get-url origin >/dev/null 2>&1 && gh auth status >/dev/null 2>&1 \
-   && curl -fsS -m 3 -o /dev/null https://api.github.com; then
+if git remote get-url origin >/dev/null 2>&1 && curl -fsS -m 3 -o /dev/null https://api.github.com \
+   && gh auth status >/dev/null 2>&1; then
   say "Closing demo 1 pull requests and deleting their branches"
   gh pr list --state open --json number,headRefName \
     --jq '.[] | select(.headRefName | startswith("demo/broken-test-")) | .number' |

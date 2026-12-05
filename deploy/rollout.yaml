@@ -19,7 +19,7 @@ spec:
         labels:
           role: stable
       # No traffic router here, so weights are rounded to whole pods:
-      # with 3 replicas, "5%" means 1 canary pod, which gets about a third of the requests.
+      # with 3 replicas, "5%" means 1 canary pod next to the 3 stable ones, so it gets about a quarter of the requests.
       steps:
         - setWeight: 5
         - analysis:

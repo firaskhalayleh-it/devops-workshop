@@ -39,6 +39,8 @@ scripts/setup.sh
 It creates the cluster, installs everything, builds the app image, loads every image into the cluster
 (so Wi-Fi can be off later), and prints the URLs and logins. It is safe to run again.
 Do not delete the cluster before the talk: the images live inside it.
+After a change lands on `main` (CI then commits a new image tag), run `git pull && scripts/setup.sh` once while online,
+so the new image is built into the cluster too.
 
 | What | URL (your laptop only, 127.0.0.1) |
 |---|---|
@@ -67,7 +69,8 @@ scripts/demo1.sh
 
 - **Say:** "I change one test so it can never pass, and open a pull request."
 - **Point at:** the GitHub Actions page printed at the end. The `test` job turns red. Nothing is built, nothing is deployed.
-- **Message:** the pipeline protects `main` before anyone reviews the code.
+- **Message:** the pipeline catches the bug before anyone reviews the code. Build, scan, sign and deploy only run
+  on `main` and only after `test` passes, so a broken change can never reach the cluster.
 
 ### Demo 2: a bad release stops itself (works offline)
 
@@ -104,8 +107,8 @@ To remove everything: `scripts/teardown.sh` (deletes the cluster and only its ku
 ## Good to know: what "5%" means here
 
 The canary step says `setWeight: 5`. There is no traffic router, so Argo Rollouts can only split by whole pods.
-With 3 replicas, 5% rounds up to **1 canary pod**, which receives about a third of the requests
-(2 stable pods + 1 canary pod). In a real cluster you would add a router (ingress or service mesh) for exact percentages.
+With 3 replicas, 5% rounds up to **1 canary pod** running next to the 3 stable pods, so it receives
+about a quarter of the requests (measured in rehearsal: ~20%). In a real cluster you would add a router (ingress or service mesh) for exact percentages.
 
 ## Security notes
 
@@ -115,6 +118,12 @@ With 3 replicas, 5% rounds up to **1 canary pod**, which receives about a third 
 - **Containers.** Non-root user (10001), read-only root filesystem, all Linux capabilities dropped, no privilege escalation, default seccomp, no service account token. The `workshop` namespace enforces the `restricted` Pod Security level.
 - **Network exposure.** Every published port is bound to 127.0.0.1 only, never to your network. The in-cluster Git server accepts pushes only through that local port.
 - **Your other clusters are safe.** `setup.sh` backs up `~/.kube/config`, restores your active context, and every command names the `devops-workshop` context. Helm uses its own folder (`.cache/helm`), not your personal setup.
+- **GitHub repository settings.** Secret scanning with push protection, Dependabot alerts and security updates,
+  private vulnerability reporting. Actions: only GitHub-owned and an explicit allowlist (docker, trivy, cosign),
+  full-SHA pinning required, default token read-only, workflows from outside contributors need approval.
+  `main` cannot be force-pushed or deleted. Commits use a GitHub no-reply email, not a personal address.
+- **CI never touches your laptop.** It runs only on GitHub-hosted runners and never gets cluster credentials; the cluster
+  pulls changes from Git (GitOps), nothing pushes into it.
 - **Demo shortcuts, not for production:** Argo CD runs plain HTTP, and the Git server has no login (it is reachable only on your laptop and inside the cluster).
 
 ## If it fails on stage
