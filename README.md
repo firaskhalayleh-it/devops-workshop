@@ -59,6 +59,9 @@ Open these tabs before you start: Argo CD, Grafana (dashboard "price-api: stable
 
 ## The three demos
 
+The full step-by-step script (what the terminal prints, what to show, what to say, fallbacks):
+[docs/presenter-guide.md](docs/presenter-guide.md).
+
 Run each one from the repo root. Run `scripts/reset.sh` between demos.
 
 ### Demo 1: CI blocks a broken change (needs internet)
