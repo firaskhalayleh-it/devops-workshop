@@ -1,4 +1,5 @@
-# A Rollout is a Deployment that can release slowly and roll back by itself.
+# The Rollout runs the pods of the Deployment in deployment.yaml, and adds two powers:
+# it releases a new version slowly (canary), and it rolls back by itself when the numbers are bad.
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
@@ -10,6 +11,11 @@ spec:
   selector:
     matchLabels:
       app: price-api
+  workloadRef:              # take the pod description from this Deployment
+    apiVersion: apps/v1
+    kind: Deployment
+    name: price-api
+    scaleDown: never        # the Deployment already asks for 0 pods in Git
   strategy:
     canary:
       canaryMetadata:
@@ -30,43 +36,3 @@ spec:
                 valueFrom:
                   podTemplateHashValue: Latest
         - setWeight: 100
-  template:
-    metadata:
-      labels:
-        app: price-api
-    spec:
-      automountServiceAccountToken: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 10001
-        runAsGroup: 10001
-        seccompProfile:
-          type: RuntimeDefault
-      containers:
-        - name: price-api
-          image: ghcr.io/firaskhalayleh-it/devops-workshop:bd48a35b92f979b8428fc0990729ca4bfd765759
-          imagePullPolicy: IfNotPresent
-          ports:
-            - name: http
-              containerPort: 8000
-          env:
-            - name: FAILURE_RATE
-              value: "0"
-          livenessProbe:
-            httpGet: { path: /healthz, port: http }
-          readinessProbe:
-            httpGet: { path: /readyz, port: http }
-          resources:
-            requests: { cpu: 25m, memory: 64Mi }
-            limits: { memory: 128Mi }
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: [ALL]
-          volumeMounts:
-            - name: tmp
-              mountPath: /tmp
-      volumes:
-        - name: tmp
-          emptyDir: {}

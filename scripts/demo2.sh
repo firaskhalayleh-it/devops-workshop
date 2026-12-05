@@ -21,8 +21,8 @@ CLONE="$ROOT/.workshop/demo2"
 rm -rf "$CLONE"
 git clone -q "$MIRROR_URL" "$CLONE"
 say "Committing a bad change: FAILURE_RATE 0 -> 0.1 (10% of requests will fail)"
-sed '/name: FAILURE_RATE/{n;s/value: "0"/value: "0.1"/;}' "$CLONE/deploy/rollout.yaml" > "$CLONE/rollout.tmp"
-mv "$CLONE/rollout.tmp" "$CLONE/deploy/rollout.yaml"
+sed '/name: FAILURE_RATE/{n;s/value: "0"/value: "0.1"/;}' "$CLONE/deploy/deployment.yaml" > "$CLONE/deployment.tmp"
+mv "$CLONE/deployment.tmp" "$CLONE/deploy/deployment.yaml"
 git -C "$CLONE" diff --quiet && { echo "Nothing changed. Run scripts/reset.sh first." >&2; exit 1; }
 git -C "$CLONE" diff
 git -C "$CLONE" -c user.name=Presenter -c user.email=presenter@example.com -c commit.gpgsign=false \

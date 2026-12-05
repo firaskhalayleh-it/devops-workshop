@@ -1,0 +1,55 @@
+# The Deployment: the normal Kubernetes way to say "run this app".
+# It describes the pod (image, ports, health checks, security).
+# In this workshop the Rollout (rollout.yaml) uses this Deployment and runs the pods for it,
+# so the Deployment itself keeps 0 pods. Change the pod here, and the Rollout releases it slowly.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: price-api
+  namespace: workshop
+spec:
+  replicas: 0               # the Rollout runs the pods, not this Deployment
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: price-api
+  template:
+    metadata:
+      labels:
+        app: price-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: price-api
+          image: ghcr.io/firaskhalayleh-it/devops-workshop:bd48a35b92f979b8428fc0990729ca4bfd765759
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: FAILURE_RATE
+              value: "0"
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+          resources:
+            requests: { cpu: 25m, memory: 64Mi }
+            limits: { memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
