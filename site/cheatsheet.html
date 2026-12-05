@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: words and commands</title>
+<meta name="title-en" content="Cheat sheet: words and commands">
+<meta name="title-ar" content="ملخص سريع: كلمات وأوامر">
+<meta name="description" content="The words and commands of the DevOps workshop on one page: Kubernetes, Docker, Git, Helm and the shell.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){var d=document.documentElement;d.classList.remove("no-js");var l=null;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")}catch(e){}if(l==="ar"){d.lang="ar";d.dir="rtl"}})();</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">انتقل إلى المحتوى</span></a>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="90" height="26">
+      <span><span data-lang="en">DevOps workshop</span><span data-lang="ar">ورشة DevOps</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html"><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></a>
+      <a href="start.html"><span data-lang="en">Start</span><span data-lang="ar">ابدأ</span></a>
+      <a href="kubernetes.html"><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></a>
+      <a href="workshop.html"><span data-lang="en">The workshop</span><span data-lang="ar">الورشة</span></a>
+      <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
+      <a href="cheatsheet.html" aria-current="page"><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخص سريع</span></a>
+      <a href="learn.html"><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم المزيد</span></a>
+    </nav>
+    <button class="lang-switch" type="button"><span data-lang="en" lang="ar">العربية</span><span data-lang="ar" lang="en">English</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="section page-title">
+    <h1><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخص سريع</span></h1>
+    <p class="lead">
+      <span data-lang="en">The words and commands you will meet in the workshop, on one page.</span>
+      <span data-lang="ar">الكلمات والأوامر التي ستقابلها في الورشة، في صفحة واحدة.</span>
+    </p>
+  </div>
+<section class="section" id="words">
+<div class="prose">
+<h2><span data-lang="en">Words</span><span data-lang="ar">الكلمات</span></h2>
+<p>
+  <span data-lang="en">Each word has one short meaning here.</span>
+  <span data-lang="ar">لكل كلمة هنا معنى قصير واحد.</span>
+</p>
+</div>
+<dl class="terms">
+<div><dt>Container</dt><dd><span data-lang="en">A program packed with everything it needs to run. It runs the same on every computer.</span><span data-lang="ar">برنامج معبّأ مع كل ما يحتاجه ليعمل. يعمل بنفس الشكل على كل جهاز.</span></dd></div>
+<div><dt>Image</dt><dd><span data-lang="en">The package a container starts from. It is like a recipe or a template.</span><span data-lang="ar">الحزمة التي يبدأ منها الـ container. تشبه وصفة أو قالباً.</span></dd></div>
+<div><dt>Registry</dt><dd><span data-lang="en">A place that stores images, so others can download them.</span><span data-lang="ar">مكان يخزّن الـ images ليتمكن الآخرون من تنزيلها.</span></dd></div>
+<div><dt>Docker</dt><dd><span data-lang="en">The tool that builds images and runs containers.</span><span data-lang="ar">الأداة التي تبني الـ images وتشغّل الـ containers.</span></dd></div>
+<div><dt>Kubernetes</dt><dd><span data-lang="en">A system that runs many containers on many computers and keeps them healthy.</span><span data-lang="ar">نظام يشغّل كثيراً من الـ containers على عدة أجهزة ويبقيها سليمة.</span></dd></div>
+<div><dt>Cluster</dt><dd><span data-lang="en">A group of computers that Kubernetes manages as one. Yours is one container on your laptop.</span><span data-lang="ar">مجموعة أجهزة يديرها Kubernetes كأنها جهاز واحد. كلاسترك عبارة عن container واحد على جهازك.</span></dd></div>
+<div><dt>Node</dt><dd><span data-lang="en">One computer in a cluster. Yours is called <code>devops-workshop-control-plane</code>.</span><span data-lang="ar">جهاز واحد داخل الكلاستر. اسم جهازك <code>devops-workshop-control-plane</code>.</span></dd></div>
+<div><dt>Control plane</dt><dd><span data-lang="en">The part of Kubernetes that makes the decisions: what runs, and where.</span><span data-lang="ar">الجزء الذي يتخذ القرارات في Kubernetes: ماذا يعمل وأين.</span></dd></div>
+<div><dt>Namespace</dt><dd><span data-lang="en">A named folder inside the cluster. It keeps things apart. Ours is <code>workshop</code>.</span><span data-lang="ar">مجلد له اسم داخل الكلاستر. يفصل الأشياء عن بعضها. مجلدنا اسمه <code>workshop</code>.</span></dd></div>
+<div><dt>Pod</dt><dd><span data-lang="en">The smallest thing Kubernetes runs. It holds one or more containers.</span><span data-lang="ar">أصغر وحدة يشغّلها Kubernetes. تحتوي container واحداً أو أكثر.</span></dd></div>
+<div><dt>ReplicaSet</dt><dd><span data-lang="en">Keeps a fixed number of identical pods running. If one dies, it makes a new one.</span><span data-lang="ar">يبقي عدداً ثابتاً من الـ pods المتطابقة شغالاً. إذا مات واحد، يصنع بدلاً منه.</span></dd></div>
+<div><dt>Deployment</dt><dd><span data-lang="en">Manages ReplicaSets and updates your app, one step at a time.</span><span data-lang="ar">يدير الـ ReplicaSets ويحدّث تطبيقك خطوة بخطوة.</span></dd></div>
+<div><dt>Rollout</dt><dd><span data-lang="en">Like a Deployment, but it can send a new version to a few pods first and check it. It comes from Argo Rollouts. Ours is <code>price-api</code>.</span><span data-lang="ar">يشبه الـ Deployment لكنه يستطيع إرسال النسخة الجديدة إلى بضعة pods أولاً وفحصها. يأتي من Argo Rollouts. اسمه عندنا <code>price-api</code>.</span></dd></div>
+<div><dt>Service</dt><dd><span data-lang="en">A fixed address for a group of pods. Pods come and go, but the Service stays.</span><span data-lang="ar">عنوان ثابت لمجموعة pods. الـ pods تأتي وتذهب لكن الـ Service يبقى.</span></dd></div>
+<div><dt>Label &amp; selector</dt><dd><span data-lang="en">A label is a tag on an object, like <code>app=price-api</code>. A selector finds objects by their labels.</span><span data-lang="ar">الـ label وسم على كائن، مثل <code>app=price-api</code>. والـ selector يجد الكائنات حسب وسومها.</span></dd></div>
+<div><dt>Owner (ownerReferences)</dt><dd><span data-lang="en">A field that says who created an object. A pod points to its ReplicaSet. Delete the owner and its children go too.</span><span data-lang="ar">حقل يقول من أنشأ الكائن. الـ pod يشير إلى الـ ReplicaSet الخاص به. إذا حُذف المالك حُذف أبناؤه معه.</span></dd></div>
+<div><dt>Controller</dt><dd><span data-lang="en">A loop that compares what you want with what exists, and fixes the difference.</span><span data-lang="ar">حلقة تقارن ما تريده بما هو موجود وتصلح الفرق.</span></dd></div>
+<div><dt>Desired state</dt><dd><span data-lang="en">What you asked for, for example "3 pods". Kubernetes works to make it true.</span><span data-lang="ar">ما طلبته، مثل "3 pods". يعمل Kubernetes ليجعله حقيقة.</span></dd></div>
+<div><dt>YAML manifest</dt><dd><span data-lang="en">A text file that describes what you want. You give it to Kubernetes.</span><span data-lang="ar">ملف نصي يصف ما تريده. تعطيه لـ Kubernetes.</span></dd></div>
+<div><dt>Helm chart</dt><dd><span data-lang="en">A ready-made package of YAML files for one tool. Setup uses charts to install Argo CD and Prometheus.</span><span data-lang="ar">حزمة جاهزة من ملفات YAML لأداة واحدة. يستخدم التجهيز الـ charts لتثبيت Argo CD وPrometheus.</span></dd></div>
+<div><dt>kind</dt><dd><span data-lang="en">A tool that makes a Kubernetes cluster inside a Docker container. The name means "Kubernetes in Docker".</span><span data-lang="ar">أداة تصنع كلاستر Kubernetes داخل container في Docker. اسمها يعني "Kubernetes in Docker".</span></dd></div>
+<div><dt>kubectl</dt><dd><span data-lang="en">The command-line tool that talks to a cluster.</span><span data-lang="ar">أداة سطر الأوامر التي تتحدث مع الكلاستر.</span></dd></div>
+<div><dt>kubeconfig &amp; context</dt><dd><span data-lang="en">The kubeconfig file (<code>~/.kube/config</code>) lists your clusters. A context is one choice from it: which cluster to talk to. Ours is <code>devops-workshop</code>.</span><span data-lang="ar">ملف kubeconfig (<code>~/.kube/config</code>) يسرد كلاسترك. والـ context هو اختيار واحد منه: مع أي كلاستر تتحدث. اختيارنا <code>devops-workshop</code>.</span></dd></div>
+<div><dt>CI</dt><dd><span data-lang="en">Continuous Integration. Every code change is built and tested by a machine, automatically.</span><span data-lang="ar">Continuous Integration. كل تغيير في الكود يُبنى ويُختبر تلقائياً بواسطة آلة.</span></dd></div>
+<div><dt>CD</dt><dd><span data-lang="en">Continuous Delivery (or Deployment). A change that passes the tests goes out to the cluster automatically.</span><span data-lang="ar">Continuous Delivery (أو Deployment). التغيير الذي ينجح في الاختبارات يصل إلى الكلاستر تلقائياً.</span></dd></div>
+<div><dt>GitHub Actions</dt><dd><span data-lang="en">GitHub's tool that runs CI jobs. Our CI runs lint, tests, build, a security scan and signing.</span><span data-lang="ar">أداة GitHub التي تشغّل مهام الـ CI. الـ CI عندنا يشغّل lint والاختبارات والبناء وفحص الأمان والتوقيع.</span></dd></div>
+<div><dt>GitOps</dt><dd><span data-lang="en">Git is the single source of truth. You change Git, and the cluster follows.</span><span data-lang="ar">Git هو المصدر الوحيد للحقيقة. تغيّر Git فيتبعه الكلاستر.</span></dd></div>
+<div><dt>Argo CD</dt><dd><span data-lang="en">A tool in the cluster that watches a Git folder and makes the cluster match it.</span><span data-lang="ar">أداة داخل الكلاستر تراقب مجلداً في Git وتجعل الكلاستر مطابقاً له.</span></dd></div>
+<div><dt>Sync / OutOfSync / self-heal</dt><dd><span data-lang="en">Sync means making the cluster match Git. OutOfSync means they differ. Self-heal means Argo CD fixes a difference by itself.</span><span data-lang="ar">Sync يعني جعل الكلاستر مطابقاً لـ Git. OutOfSync يعني أنهما مختلفان. Self-heal يعني أن Argo CD يصلح الفرق وحده.</span></dd></div>
+<div><dt>Canary</dt><dd><span data-lang="en">Send a new version to a few pods first. If it is bad, few users see it. Named after the canary in the coal mine.</span><span data-lang="ar">إرسال النسخة الجديدة إلى بضعة pods أولاً. إذا كانت سيئة يراها قلة من المستخدمين. الاسم من طائر الكناري في المناجم.</span></dd></div>
+<div><dt>Analysis</dt><dd><span data-lang="en">A check that runs during a rollout. It asks Prometheus for the error rate. Too many errors means the rollout is cancelled.</span><span data-lang="ar">فحص يعمل أثناء الـ rollout. يسأل Prometheus عن نسبة الأخطاء. إذا زادت الأخطاء يُلغى الـ rollout.</span></dd></div>
+<div><dt>Prometheus</dt><dd><span data-lang="en">A tool that collects numbers (metrics) from your apps and stores them over time.</span><span data-lang="ar">أداة تجمع أرقاماً (metrics) من تطبيقاتك وتخزّنها مع الوقت.</span></dd></div>
+<div><dt>Metric</dt><dd><span data-lang="en">A number measured over time, such as requests per second or errors.</span><span data-lang="ar">رقم يُقاس مع الوقت، مثل عدد الطلبات في الثانية أو الأخطاء.</span></dd></div>
+<div><dt>Grafana</dt><dd><span data-lang="en">A tool that draws metrics as graphs and dashboards.</span><span data-lang="ar">أداة ترسم الـ metrics كمخططات ولوحات.</span></dd></div>
+<div><dt>Rollback</dt><dd><span data-lang="en">Going back to the previous good version.</span><span data-lang="ar">العودة إلى النسخة الجيدة السابقة.</span></dd></div>
+</dl>
+</section>
+<section class="section" id="kubectl">
+<div class="prose">
+<h2><span data-lang="en">kubectl</span><span data-lang="ar">kubectl</span></h2>
+<p>
+  <span data-lang="en">Always add <code>--context devops-workshop</code>. Then the command talks to the workshop cluster and not to another cluster. <code>rs</code> is short for ReplicaSet, <code>svc</code> for Service, and <code>-n workshop</code> means "this namespace".</span>
+  <span data-lang="ar">أضف دائماً <code>--context devops-workshop</code>. عندها يتحدث الأمر مع كلاستر الورشة وليس مع كلاستر آخر. <code>rs</code> اختصار لـ ReplicaSet، و<code>svc</code> لـ Service، و<code>-n workshop</code> تعني "هذا الـ namespace".</span>
+</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Command</span><span data-lang="ar">الأمر</span></th><th><span data-lang="en">What it does</span><span data-lang="ar">ماذا يفعل</span></th></tr></thead>
+<tbody>
+<tr><td><code>kubectl --context devops-workshop get ns</code></td><td><span data-lang="en">Lists the namespaces.</span><span data-lang="ar">يعرض الـ namespaces.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop get pods</code></td><td><span data-lang="en">Lists the pods in the <code>workshop</code> namespace.</span><span data-lang="ar">يعرض الـ pods في namespace اسمه <code>workshop</code>.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop get pods --show-labels</code></td><td><span data-lang="en">Lists the pods and their labels.</span><span data-lang="ar">يعرض الـ pods مع وسومها.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop get rs</code></td><td><span data-lang="en">Lists the ReplicaSets.</span><span data-lang="ar">يعرض الـ ReplicaSets.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop get rollout</code></td><td><span data-lang="en">Lists the Rollouts.</span><span data-lang="ar">يعرض الـ Rollouts.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop get svc</code></td><td><span data-lang="en">Lists the Services.</span><span data-lang="ar">يعرض الـ Services.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop describe pod &lt;pod-name&gt;</code></td><td><span data-lang="en">Shows everything about one pod, with its recent events. Copy the name from <code>get pods</code>.</span><span data-lang="ar">يعرض كل شيء عن pod واحد مع أحداثه الأخيرة. انسخ الاسم من <code>get pods</code>.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop logs &lt;pod-name&gt;</code></td><td><span data-lang="en">Shows what the app in the pod printed.</span><span data-lang="ar">يعرض ما طبعه التطبيق داخل الـ pod.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop -n workshop get events</code></td><td><span data-lang="en">Lists what happened lately in the namespace.</span><span data-lang="ar">يعرض ما حدث مؤخراً في الـ namespace.</span></td></tr>
+<tr><td><code>kubectl --context devops-workshop get pods -A</code></td><td><span data-lang="en">Lists the pods in all namespaces.</span><span data-lang="ar">يعرض الـ pods في كل الـ namespaces.</span></td></tr>
+</tbody></table></div>
+<div class="prose" style="margin-top:1rem"><p>
+  <span data-lang="en">The cluster has no metrics-server, so <code>kubectl top</code> does not work here.</span>
+  <span data-lang="ar">الكلاستر ليس فيه metrics-server، لذلك الأمر <code>kubectl top</code> لا يعمل هنا.</span>
+</p></div>
+</section>
+<section class="section" id="docker">
+<div class="prose">
+<h2><span data-lang="en">docker</span><span data-lang="ar">docker</span></h2>
+<p>
+  <span data-lang="en">Your cluster is itself a Docker container. Run <code>docker ps</code> to see it.</span>
+  <span data-lang="ar">الكلاستر عندك هو نفسه container في Docker. شغّل <code>docker ps</code> لتراه.</span>
+</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Command</span><span data-lang="ar">الأمر</span></th><th><span data-lang="en">What it does</span><span data-lang="ar">ماذا يفعل</span></th></tr></thead>
+<tbody>
+<tr><td><code>docker ps</code></td><td><span data-lang="en">Lists the running containers. Add <code>-a</code> to see stopped ones too.</span><span data-lang="ar">يعرض الـ containers الشغالة. أضف <code>-a</code> لترى المتوقفة أيضاً.</span></td></tr>
+<tr><td><code>docker images</code></td><td><span data-lang="en">Lists the images on your computer.</span><span data-lang="ar">يعرض الـ images الموجودة على جهازك.</span></td></tr>
+<tr><td><code>docker build -t myapp .</code></td><td><span data-lang="en">Builds an image from the <code>Dockerfile</code> in this folder, and names it <code>myapp</code>.</span><span data-lang="ar">يبني image من ملف <code>Dockerfile</code> في هذا المجلد ويسميها <code>myapp</code>.</span></td></tr>
+<tr><td><code>docker logs &lt;container&gt;</code></td><td><span data-lang="en">Shows what a container printed.</span><span data-lang="ar">يعرض ما طبعه container.</span></td></tr>
+<tr><td><code>docker exec -it &lt;container&gt; sh</code></td><td><span data-lang="en">Opens a shell inside a running container.</span><span data-lang="ar">يفتح shell داخل container شغال.</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="git">
+<div class="prose">
+<h2><span data-lang="en">git</span><span data-lang="ar">git</span></h2>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Command</span><span data-lang="ar">الأمر</span></th><th><span data-lang="en">What it does</span><span data-lang="ar">ماذا يفعل</span></th></tr></thead>
+<tbody>
+<tr><td><code>git status</code></td><td><span data-lang="en">Shows which files changed.</span><span data-lang="ar">يعرض الملفات التي تغيّرت.</span></td></tr>
+<tr><td><code>git clone &lt;url&gt;</code></td><td><span data-lang="en">Downloads a project from GitHub into a new folder.</span><span data-lang="ar">ينزّل مشروعاً من GitHub إلى مجلد جديد.</span></td></tr>
+<tr><td><code>git checkout -b my-change</code></td><td><span data-lang="en">Makes a new branch called <code>my-change</code> and moves to it. A branch is your own line of work.</span><span data-lang="ar">ينشئ branch جديداً اسمه <code>my-change</code> وينتقل إليه. الـ branch هو خط عملك الخاص.</span></td></tr>
+<tr><td><code>git add .</code></td><td><span data-lang="en">Picks all changed files for the next commit.</span><span data-lang="ar">يختار كل الملفات المتغيرة للـ commit القادم.</span></td></tr>
+<tr><td><code>git commit -m "message"</code></td><td><span data-lang="en">Saves the picked changes with a short message.</span><span data-lang="ar">يحفظ التغييرات المختارة مع رسالة قصيرة.</span></td></tr>
+<tr><td><code>git push</code></td><td><span data-lang="en">Sends your commits to GitHub.</span><span data-lang="ar">يرسل الـ commits إلى GitHub.</span></td></tr>
+<tr><td><code>git pull</code></td><td><span data-lang="en">Gets the newest commits from GitHub.</span><span data-lang="ar">يجلب أحدث الـ commits من GitHub.</span></td></tr>
+<tr><td><code>git log --oneline</code></td><td><span data-lang="en">Shows the history, one line per commit.</span><span data-lang="ar">يعرض التاريخ، سطراً لكل commit.</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="helm">
+<div class="prose">
+<h2><span data-lang="en">helm</span><span data-lang="ar">helm</span></h2>
+<p>
+  <span data-lang="en">Helm has its own flag for the cluster: <code>--kube-context</code>. Setup keeps its own Helm folders inside the project. This only affects Helm's downloaded chart lists, and not the releases, which live in the cluster. So these commands show the workshop releases.</span>
+  <span data-lang="ar">لـ Helm علامة خاصة لاختيار الكلاستر: <code>--kube-context</code>. التجهيز يحتفظ بمجلدات Helm الخاصة به داخل المشروع. هذا يؤثر فقط على قوائم الـ charts المحمّلة، وليس على الـ releases التي تعيش داخل الكلاستر. لذلك تعرض هذه الأوامر الـ releases الخاصة بالورشة.</span>
+</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Command</span><span data-lang="ar">الأمر</span></th><th><span data-lang="en">What it does</span><span data-lang="ar">ماذا يفعل</span></th></tr></thead>
+<tbody>
+<tr><td><code>helm --kube-context devops-workshop list -A</code></td><td><span data-lang="en">Lists the Helm releases in all namespaces. You should see <code>argocd</code>, <code>argo-rollouts</code> and <code>kps</code>.</span><span data-lang="ar">يعرض الـ Helm releases في كل الـ namespaces. يجب أن ترى <code>argocd</code> و<code>argo-rollouts</code> و<code>kps</code>.</span></td></tr>
+<tr><td><code>helm --kube-context devops-workshop -n monitoring status kps</code></td><td><span data-lang="en">Shows the state of one release.</span><span data-lang="ar">يعرض حالة release واحد.</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="shell">
+<div class="prose">
+<h2><span data-lang="en">Linux shell basics</span><span data-lang="ar">أساسيات الـ shell</span></h2>
+<p>
+  <span data-lang="en">These work in Terminal on macOS and Linux, and in Git Bash on Windows.</span>
+  <span data-lang="ar">هذه تعمل في Terminal على macOS وLinux، وفي Git Bash على Windows.</span>
+</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Command</span><span data-lang="ar">الأمر</span></th><th><span data-lang="en">What it does</span><span data-lang="ar">ماذا يفعل</span></th></tr></thead>
+<tbody>
+<tr><td><code>pwd</code></td><td><span data-lang="en">Shows the folder you are in.</span><span data-lang="ar">يعرض المجلد الذي أنت فيه.</span></td></tr>
+<tr><td><code>ls</code></td><td><span data-lang="en">Lists the files in this folder.</span><span data-lang="ar">يعرض الملفات في هذا المجلد.</span></td></tr>
+<tr><td><code>cd devops-workshop</code></td><td><span data-lang="en">Goes into a folder. <code>cd ..</code> goes back up.</span><span data-lang="ar">يدخل إلى مجلد. و<code>cd ..</code> يعود خطوة للأعلى.</span></td></tr>
+<tr><td><code>cat deploy/service.yaml</code></td><td><span data-lang="en">Prints a file on the screen.</span><span data-lang="ar">يطبع محتوى ملف على الشاشة.</span></td></tr>
+<tr><td><code>less file</code></td><td><span data-lang="en">Reads a long file page by page. Press <code>q</code> to quit.</span><span data-lang="ar">يقرأ ملفاً طويلاً صفحة صفحة. اضغط <code>q</code> للخروج.</span></td></tr>
+<tr><td><code>grep error file</code></td><td><span data-lang="en">Finds the lines that contain the word <code>error</code>.</span><span data-lang="ar">يجد الأسطر التي تحتوي الكلمة <code>error</code>.</span></td></tr>
+<tr><td><code>chmod +x scripts/setup.sh</code></td><td><span data-lang="en">Lets you run a file as a program.</span><span data-lang="ar">يسمح لك بتشغيل الملف كبرنامج.</span></td></tr>
+<tr><td><code>ps</code></td><td><span data-lang="en">Lists the running programs.</span><span data-lang="ar">يعرض البرامج الشغالة.</span></td></tr>
+<tr><td><code>curl http://127.0.0.1:19090</code></td><td><span data-lang="en">Fetches a web address from the terminal.</span><span data-lang="ar">يجلب عنوان ويب من الـ terminal.</span></td></tr>
+<tr><td><code>a | b</code></td><td><span data-lang="en">The pipe. It sends the output of <code>a</code> into <code>b</code>. Example: <code>ls | grep scripts</code>.</span><span data-lang="ar">الـ pipe. يرسل خرج <code>a</code> إلى <code>b</code>. مثال: <code>ls | grep scripts</code>.</span></td></tr>
+<tr><td><code>sudo command</code></td><td><span data-lang="en">Runs a command as the administrator (macOS and Linux).</span><span data-lang="ar">يشغّل أمراً كمدير للنظام (macOS وLinux).</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="yaml">
+<div class="split">
+<div class="prose">
+<h2><span data-lang="en">YAML in 30 seconds</span><span data-lang="ar">YAML في 30 ثانية</span></h2>
+<ul>
+<li><span data-lang="en">Indentation matters. Use spaces, never tabs. Two spaces for each level.</span><span data-lang="ar">المسافات البادئة مهمة. استخدم مسافات، وليس Tab. مسافتان لكل مستوى.</span></li>
+<li><span data-lang="en"><code>key: value</code> sets one value.</span><span data-lang="ar"><code>key: value</code> يضبط قيمة واحدة.</span></li>
+<li><span data-lang="en">A key with indented lines under it holds a group: <code>metadata</code> holds <code>name</code> and <code>labels</code>.</span><span data-lang="ar">المفتاح الذي تحته أسطر مزاحة يحمل مجموعة: <code>metadata</code> يحمل <code>name</code> و<code>labels</code>.</span></li>
+<li><span data-lang="en">A line that starts with <code>-</code> is one item in a list. <code>ports</code> is a list with one item.</span><span data-lang="ar">السطر الذي يبدأ بـ <code>-</code> هو عنصر في قائمة. <code>ports</code> قائمة فيها عنصر واحد.</span></li>
+</ul>
+</div>
+<div>
+<pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: price-api
+  namespace: workshop
+  labels:
+    app: price-api
+spec:
+  selector:
+    app: price-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000</code></pre>
+<p style="margin-top:.5rem"><span data-lang="en">This is the real file <code>deploy/service.yaml</code> from the project. It says: send traffic on port 80 to the pods with the label <code>app: price-api</code>, on their port 8000.</span><span data-lang="ar">هذا هو الملف الحقيقي <code>deploy/service.yaml</code> من المشروع. يقول: أرسل الحركة القادمة على المنفذ 80 إلى الـ pods التي لها الوسم <code>app: price-api</code>، على منفذها 8000.</span></p>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="note">
+<strong><span data-lang="en">Next</span><span data-lang="ar">التالي</span></strong>
+<span data-lang="en">New to the workshop? Start with <a href="start.html">Start</a>. Want to see how the pieces fit? Open <a href="kubernetes.html">Kubernetes basics</a>.</span>
+<span data-lang="ar">جديد على الورشة؟ ابدأ من صفحة <a href="start.html">ابدأ</a>. تريد أن ترى كيف تتركب القطع؟ افتح <a href="kubernetes.html">أساسيات Kubernetes</a>.</span>
+</div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="bar">
+    <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="70" height="20">
+    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">صُنع لورشة DevOps.</span></span>
+    <a href="https://github.com/firaskhalayleh-it/devops-workshop"><span data-lang="en">The code on GitHub</span><span data-lang="ar">الكود على GitHub</span></a>
+  </div>
+</footer>
+</body>
+</html>

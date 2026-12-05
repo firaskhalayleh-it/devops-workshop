@@ -6,6 +6,8 @@ A small price app, and three short demos about DevOps:
 2. A bad update goes out, and it is undone by itself.
 3. The cluster always follows what is in Git.
 
+**Learn with pictures:** https://firaskhalayleh-it.github.io/devops-workshop/ (English and Arabic)
+
 ## Start here
 
 You need internet for this part. It takes about 15 minutes.

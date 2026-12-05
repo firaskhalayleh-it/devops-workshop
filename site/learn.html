@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn more: free places to learn the stack</title>
+<meta name="title-en" content="Learn more: free places to learn the stack">
+<meta name="title-ar" content="تعلّم المزيد: مصادر مجانية لتعلّم الأدوات">
+<meta name="description" content="Free places to learn Linux, Git, Docker, Kubernetes, CI/CD, GitOps and monitoring, and the same tools on AWS, Google Cloud and Azure.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){var d=document.documentElement;d.classList.remove("no-js");var l=null;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")}catch(e){}if(l==="ar"){d.lang="ar";d.dir="rtl"}})();</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">انتقل إلى المحتوى</span></a>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="90" height="26">
+      <span><span data-lang="en">DevOps workshop</span><span data-lang="ar">ورشة DevOps</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html"><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></a>
+      <a href="start.html"><span data-lang="en">Start</span><span data-lang="ar">ابدأ</span></a>
+      <a href="kubernetes.html"><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></a>
+      <a href="workshop.html"><span data-lang="en">The workshop</span><span data-lang="ar">الورشة</span></a>
+      <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
+      <a href="cheatsheet.html"><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخص سريع</span></a>
+      <a href="learn.html" aria-current="page"><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم المزيد</span></a>
+    </nav>
+    <button class="lang-switch" type="button"><span data-lang="en" lang="ar">العربية</span><span data-lang="ar" lang="en">English</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="section page-title">
+    <h1><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم المزيد</span></h1>
+    <p class="lead"><span data-lang="en">Free places to learn the tools from the workshop, in a good order. Start at the top and go down.</span><span data-lang="ar">مصادر مجانية لتعلّم أدوات الورشة، بترتيب جيد. ابدأ من الأعلى وانزل.</span></p>
+  </div>
+
+  <section class="section" id="order">
+    <div class="prose">
+      <h2><span data-lang="en">A good order to learn</span><span data-lang="ar">ترتيب جيد للتعلّم</span></h2>
+      <ol>
+        <li><a href="#linux"><strong><span data-lang="en">Linux and the shell</span><span data-lang="ar">Linux والـ shell</span></strong></a>. <span data-lang="en">Almost everything else runs on Linux, so start here.</span><span data-lang="ar">كل شيء آخر تقريباً يعمل على Linux، لذلك ابدأ من هنا.</span></li>
+        <li><a href="#git"><strong><span data-lang="en">Git and GitHub</span><span data-lang="ar">Git وGitHub</span></strong></a>. <span data-lang="en">You will keep all your files and settings in Git.</span><span data-lang="ar">ستحفظ كل ملفاتك وإعداداتك في Git.</span></li>
+        <li><a href="#docker"><strong><span data-lang="en">Docker</span><span data-lang="ar">Docker</span></strong></a>. <span data-lang="en">You need to know what a container is before you run many.</span><span data-lang="ar">يجب أن تعرف ما هي الحاوية قبل أن تشغّل الكثير منها.</span></li>
+        <li><a href="#kubernetes"><strong><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></strong></a>. <span data-lang="en">It runs and heals your containers.</span><span data-lang="ar">يشغّل حاوياتك ويصلحها عند الأعطال.</span></li>
+        <li><a href="#cicd"><strong><span data-lang="en">CI/CD with GitHub Actions</span><span data-lang="ar">CI/CD مع GitHub Actions</span></strong></a>. <span data-lang="en">It builds and tests your code on every push.</span><span data-lang="ar">يبني الكود ويختبره عند كل رفع.</span></li>
+        <li><a href="#gitops"><strong><span data-lang="en">GitOps with Argo CD and Argo Rollouts</span><span data-lang="ar">GitOps مع Argo CD وArgo Rollouts</span></strong></a>. <span data-lang="en">It puts your Git files into the cluster, and releases safely.</span><span data-lang="ar">ينقل ملفات Git إلى الكلاستر وينشر بأمان.</span></li>
+        <li><a href="#monitoring"><strong><span data-lang="en">Monitoring with Prometheus and Grafana</span><span data-lang="ar">المراقبة مع Prometheus وGrafana</span></strong></a>. <span data-lang="en">You must see what your apps are doing.</span><span data-lang="ar">يجب أن ترى ماذا تفعل تطبيقاتك.</span></li>
+        <li><a href="#cloud"><strong><span data-lang="en">One cloud provider</span><span data-lang="ar">مزوّد سحابة واحد</span></strong></a>. <span data-lang="en">Pick one and repeat the same steps there. The table below helps.</span><span data-lang="ar">اختر واحداً وكرر الخطوات نفسها هناك. الجدول أدناه يساعدك.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="linux">
+    <div class="prose">
+      <h2><span data-lang="en">Linux and the shell</span><span data-lang="ar">Linux والـ shell</span></h2>
+      <p><span data-lang="en">Most servers and containers run Linux. Learn to move around in the terminal first.</span><span data-lang="ar">معظم الخوادم والحاويات تعمل على Linux. تعلّم التنقل في الـ terminal أولاً.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://linuxcommand.org/tlcl.php">The Linux Command Line</a></td><td><span data-lang="en">A free book about the shell. It starts from zero.</span><span data-lang="ar">كتاب مجاني عن الـ shell. يبدأ من الصفر.</span></td><td><span data-lang="en">A few weeks, beginner</span><span data-lang="ar">بضعة أسابيع، مبتدئ</span></td></tr>
+<tr><td><a href="https://overthewire.org/wargames/bandit/">OverTheWire: Bandit</a></td><td><span data-lang="en">A game. You log in to a server and solve small puzzles with Linux commands.</span><span data-lang="ar">لعبة. تدخل إلى خادم وتحل ألغازاً صغيرة بأوامر Linux.</span></td><td><span data-lang="en">A few hours to a few days, beginner</span><span data-lang="ar">من ساعات إلى أيام، مبتدئ</span></td></tr>
+<tr><td><a href="https://www.edx.org/learn/linux/the-linux-foundation-introduction-to-linux">Introduction to Linux (LFS101)</a></td><td><span data-lang="en">A free course from the Linux Foundation on edX. You can audit it for free.</span><span data-lang="ar">دورة مجانية من Linux Foundation على edX. يمكنك متابعتها مجاناً.</span></td><td><span data-lang="en">Self-paced, beginner</span><span data-lang="ar">بالسرعة التي تناسبك، مبتدئ</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="git">
+    <div class="prose">
+      <h2><span data-lang="en">Git and GitHub</span><span data-lang="ar">Git وGitHub</span></h2>
+      <p><span data-lang="en">Every tool in the workshop reads its settings from a Git repository.</span><span data-lang="ar">كل أداة في الورشة تقرأ إعداداتها من مستودع Git.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://git-scm.com/book/en/v2">Pro Git</a></td><td><span data-lang="en">The official free Git book. Read the first three chapters.</span><span data-lang="ar">كتاب Git الرسمي المجاني. اقرأ الفصول الثلاثة الأولى.</span></td><td><span data-lang="en">A weekend for the basics, beginner</span><span data-lang="ar">عطلة نهاية أسبوع للأساسيات، مبتدئ</span></td></tr>
+<tr><td><a href="https://skills.github.com/">GitHub Skills</a></td><td><span data-lang="en">Short hands-on courses that run inside your own GitHub repository.</span><span data-lang="ar">دورات قصيرة وعملية تعمل داخل مستودعك على GitHub.</span></td><td><span data-lang="en">1 hour each, beginner</span><span data-lang="ar">ساعة لكل دورة، مبتدئ</span></td></tr>
+<tr><td><a href="https://docs.github.com/en/get-started/using-github/hello-world">Hello World (GitHub Docs)</a></td><td><span data-lang="en">A small guide: make a repository, a branch and a pull request.</span><span data-lang="ar">دليل صغير: أنشئ مستودعاً وفرعاً وطلب دمج.</span></td><td><span data-lang="en">30 minutes, beginner</span><span data-lang="ar">30 دقيقة، مبتدئ</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="docker">
+    <div class="prose">
+      <h2><span data-lang="en">Docker</span><span data-lang="ar">Docker</span></h2>
+      <p><span data-lang="en">A container packs your app and everything it needs into one box.</span><span data-lang="ar">الحاوية تضع تطبيقك وكل ما يحتاجه في صندوق واحد.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://docs.docker.com/learn/">Docker Docs: Get started</a></td><td><span data-lang="en">The official guides. Run a container, then build your own image.</span><span data-lang="ar">الأدلة الرسمية. شغّل حاوية ثم ابنِ صورتك الخاصة.</span></td><td><span data-lang="en">A few hours, beginner</span><span data-lang="ar">بضع ساعات، مبتدئ</span></td></tr>
+<tr><td><a href="https://labs.play-with-docker.com/">Play with Docker</a></td><td><span data-lang="en">A free Docker machine in your browser. Nothing to install.</span><span data-lang="ar">جهاز Docker مجاني داخل المتصفح. لا حاجة لتثبيت شيء.</span></td><td><span data-lang="en">As long as you like, beginner</span><span data-lang="ar">حسب رغبتك، مبتدئ</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="kubernetes">
+    <div class="prose">
+      <h2><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></h2>
+      <p><span data-lang="en">Kubernetes runs many containers for you and keeps them alive.</span><span data-lang="ar">Kubernetes يشغّل حاويات كثيرة عنك ويبقيها تعمل.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/">Kubernetes Basics</a></td><td><span data-lang="en">The official tutorial. It runs in your browser, with a small cluster.</span><span data-lang="ar">الدرس الرسمي. يعمل في المتصفح مع كلاستر صغير.</span></td><td><span data-lang="en">2 to 3 hours, beginner</span><span data-lang="ar">من ساعتين إلى 3، مبتدئ</span></td></tr>
+<tr><td><a href="https://training.linuxfoundation.org/training/introduction-to-kubernetes/">Introduction to Kubernetes (LFS158)</a></td><td><span data-lang="en">A free course from the CNCF and the Linux Foundation, on edX.</span><span data-lang="ar">دورة مجانية من CNCF وLinux Foundation على edX.</span></td><td><span data-lang="en">Self-paced, beginner</span><span data-lang="ar">بالسرعة التي تناسبك، مبتدئ</span></td></tr>
+<tr><td><a href="https://killercoda.com/playgrounds/scenario/kubernetes">Killercoda Kubernetes playground</a></td><td><span data-lang="en">A free cluster in your browser. Good for trying commands.</span><span data-lang="ar">كلاستر مجاني في المتصفح. مناسب لتجربة الأوامر.</span></td><td><span data-lang="en">Sessions of about 1 hour, all levels</span><span data-lang="ar">جلسات من حوالي ساعة، كل المستويات</span></td></tr>
+<tr><td><a href="https://kind.sigs.k8s.io/docs/user/quick-start/">kind quick start</a></td><td><span data-lang="en">How to make a cluster on your own laptop. This is what the workshop uses.</span><span data-lang="ar">كيف تنشئ كلاستر على جهازك. هذا ما تستخدمه الورشة.</span></td><td><span data-lang="en">20 minutes, beginner</span><span data-lang="ar">20 دقيقة، مبتدئ</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="cicd">
+    <div class="prose">
+      <h2><span data-lang="en">CI/CD with GitHub Actions</span><span data-lang="ar">CI/CD مع GitHub Actions</span></h2>
+      <p><span data-lang="en">A pipeline builds and tests your code every time you push.</span><span data-lang="ar">خط الإنتاج (pipeline) يبني الكود ويختبره كلما رفعت تغييراً.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://docs.github.com/en/actions/get-started/quickstart">GitHub Actions quickstart</a></td><td><span data-lang="en">Make your first workflow in a few minutes.</span><span data-lang="ar">أنشئ أول workflow لك في دقائق.</span></td><td><span data-lang="en">15 minutes, beginner</span><span data-lang="ar">15 دقيقة، مبتدئ</span></td></tr>
+<tr><td><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></td><td><span data-lang="en">The full official docs. Use it when you need a detail.</span><span data-lang="ar">التوثيق الرسمي الكامل. استخدمه عندما تحتاج تفصيلاً.</span></td><td><span data-lang="en">Read what you need, all levels</span><span data-lang="ar">اقرأ ما تحتاج، كل المستويات</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="gitops">
+    <div class="prose">
+      <h2><span data-lang="en">GitOps: Argo CD and Argo Rollouts</span><span data-lang="ar">GitOps: Argo CD وArgo Rollouts</span></h2>
+      <p><span data-lang="en">Git holds the wanted state. Argo CD makes the cluster match it. Argo Rollouts releases new versions slowly and safely.</span><span data-lang="ar">Git يحمل الحالة المطلوبة. Argo CD يجعل الكلاستر يطابقها. وArgo Rollouts ينشر الإصدارات الجديدة ببطء وأمان.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://argo-cd.readthedocs.io/en/stable/getting_started/">Argo CD: Getting started</a></td><td><span data-lang="en">Install Argo CD on a local cluster and deploy an example app.</span><span data-lang="ar">ثبّت Argo CD على كلاستر محلي وانشر تطبيقاً تجريبياً.</span></td><td><span data-lang="en">1 hour, intermediate</span><span data-lang="ar">ساعة، متوسط</span></td></tr>
+<tr><td><a href="https://argo-rollouts.readthedocs.io/en/stable/">Argo Rollouts documentation</a></td><td><span data-lang="en">Canary and blue-green releases. Start with the Getting Started page.</span><span data-lang="ar">إصدارات canary وblue-green. ابدأ بصفحة Getting Started.</span></td><td><span data-lang="en">1 to 2 hours, intermediate</span><span data-lang="ar">من ساعة إلى ساعتين، متوسط</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="monitoring">
+    <div class="prose">
+      <h2><span data-lang="en">Monitoring: Prometheus and Grafana</span><span data-lang="ar">المراقبة: Prometheus وGrafana</span></h2>
+      <p><span data-lang="en">Prometheus collects numbers about your apps. Grafana draws them as graphs.</span><span data-lang="ar">Prometheus يجمع أرقاماً عن تطبيقاتك. وGrafana يرسمها كمخططات.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://prometheus.io/docs/introduction/first_steps/">Prometheus: First steps</a></td><td><span data-lang="en">Run Prometheus and look at its own numbers.</span><span data-lang="ar">شغّل Prometheus وانظر إلى أرقامه.</span></td><td><span data-lang="en">30 minutes, beginner</span><span data-lang="ar">30 دقيقة، مبتدئ</span></td></tr>
+<tr><td><a href="https://grafana.com/tutorials/">Grafana tutorials</a></td><td><span data-lang="en">Step-by-step guides. Try the ones about dashboards and Prometheus.</span><span data-lang="ar">أدلة خطوة بخطوة. جرّب الأدلة عن اللوحات (dashboards) وPrometheus.</span></td><td><span data-lang="en">30 to 60 minutes each, beginner</span><span data-lang="ar">من 30 إلى 60 دقيقة لكل دليل، مبتدئ</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="prose">
+      <h2><span data-lang="en">The big picture</span><span data-lang="ar">الصورة الكبيرة</span></h2>
+      <p><span data-lang="en">A map of everything a DevOps engineer can learn. Use it to see what comes next.</span><span data-lang="ar">خريطة لكل ما يمكن أن يتعلمه مهندس DevOps. استخدمها لترى الخطوة التالية.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Resource</span><span data-lang="ar">المصدر</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th><th><span data-lang="en">Time and level</span><span data-lang="ar">الوقت والمستوى</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://roadmap.sh/devops">DevOps roadmap (roadmap.sh)</a></td><td><span data-lang="en">A free chart of topics, with links for each one.</span><span data-lang="ar">مخطط مجاني للمواضيع، مع روابط لكل موضوع.</span></td><td><span data-lang="en">Read in 15 minutes, all levels</span><span data-lang="ar">اقرأه في 15 دقيقة، كل المستويات</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="cloud">
+    <div class="prose">
+      <h2><span data-lang="en">The same stack on each cloud</span><span data-lang="ar">نفس الأدوات على كل سحابة</span></h2>
+      <p><span data-lang="en">Each cloud has its own name for the same job. This table shows what you used in the workshop and what it is called on each cloud.</span><span data-lang="ar">لكل سحابة اسمها الخاص لنفس المهمة. يوضح هذا الجدول ما استخدمته في الورشة وما اسمه على كل سحابة.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">What it does</span><span data-lang="ar">ماذا يفعل</span></th><th><span data-lang="en">In the workshop</span><span data-lang="ar">في الورشة</span></th><th>AWS</th><th>Google Cloud</th><th>Microsoft Azure</th></tr></thead>
+<tbody>
+<tr><td><strong><span data-lang="en">Run containers with Kubernetes</span><span data-lang="ar">تشغيل الحاويات مع Kubernetes</span></strong><br><span data-lang="en">Runs your containers and keeps them alive.</span><span data-lang="ar">يشغّل حاوياتك ويبقيها تعمل.</span></td><td><span data-lang="en">kind</span><span data-lang="ar">kind</span></td><td><a href="https://aws.amazon.com/eks/">Amazon EKS</a></td><td><a href="https://cloud.google.com/kubernetes-engine">Google Kubernetes Engine (GKE)</a></td><td><a href="https://azure.microsoft.com/en-us/products/kubernetes-service">Azure Kubernetes Service (AKS)</a></td></tr>
+<tr><td><strong><span data-lang="en">Store your images</span><span data-lang="ar">تخزين الصور (images)</span></strong><br><span data-lang="en">Keeps your Docker images.</span><span data-lang="ar">يحفظ صور Docker الخاصة بك.</span></td><td><span data-lang="en">GHCR</span><span data-lang="ar">GHCR</span></td><td><a href="https://aws.amazon.com/ecr/">Amazon ECR</a></td><td><a href="https://docs.cloud.google.com/artifact-registry/docs">Artifact Registry</a></td><td><a href="https://azure.microsoft.com/en-us/products/container-registry">Azure Container Registry (ACR)</a></td></tr>
+<tr><td><strong><span data-lang="en">CI/CD pipelines</span><span data-lang="ar">خطوط CI/CD</span></strong><br><span data-lang="en">Builds, tests and ships your code.</span><span data-lang="ar">يبني الكود ويختبره وينشره.</span></td><td><span data-lang="en">GitHub Actions</span><span data-lang="ar">GitHub Actions</span></td><td><a href="https://aws.amazon.com/codebuild/">AWS CodeBuild</a></td><td><a href="https://cloud.google.com/build">Cloud Build</a></td><td><a href="https://azure.microsoft.com/en-us/products/devops/pipelines">Azure Pipelines</a></td></tr>
+<tr><td><strong><span data-lang="en">Metrics</span><span data-lang="ar">المقاييس</span></strong><br><span data-lang="en">Collects numbers about your apps.</span><span data-lang="ar">يجمع أرقاماً عن تطبيقاتك.</span></td><td><span data-lang="en">Prometheus</span><span data-lang="ar">Prometheus</span></td><td><a href="https://aws.amazon.com/prometheus/">Amazon Managed Service for Prometheus</a></td><td><a href="https://docs.cloud.google.com/stackdriver/docs/managed-prometheus">Google Cloud Managed Service for Prometheus</a></td><td><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/prometheus-metrics-overview">Azure Monitor managed service for Prometheus</a></td></tr>
+<tr><td><strong><span data-lang="en">Dashboards</span><span data-lang="ar">اللوحات (dashboards)</span></strong><br><span data-lang="en">Shows the numbers as graphs.</span><span data-lang="ar">يعرض الأرقام كمخططات.</span></td><td><span data-lang="en">Grafana</span><span data-lang="ar">Grafana</span></td><td><a href="https://aws.amazon.com/grafana/">Amazon Managed Grafana</a></td><td><a href="https://docs.cloud.google.com/monitoring/dashboards">Cloud Monitoring dashboards</a></td><td><a href="https://azure.microsoft.com/en-us/products/managed-grafana">Azure Managed Grafana</a></td></tr>
+<tr><td><strong><span data-lang="en">Logs</span><span data-lang="ar">السجلات (logs)</span></strong><br><span data-lang="en">Keeps the text your apps print.</span><span data-lang="ar">يحفظ النصوص التي تطبعها تطبيقاتك.</span></td><td><span data-lang="en">kubectl logs</span><span data-lang="ar">kubectl logs</span></td><td><a href="https://aws.amazon.com/cloudwatch/">Amazon CloudWatch Logs</a></td><td><a href="https://cloud.google.com/logging">Cloud Logging</a></td><td><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs">Azure Monitor Logs</a></td></tr>
+<tr><td><strong><span data-lang="en">Secrets</span><span data-lang="ar">الأسرار (secrets)</span></strong><br><span data-lang="en">Keeps passwords and keys safe.</span><span data-lang="ar">يحفظ كلمات المرور والمفاتيح بأمان.</span></td><td><span data-lang="en">Kubernetes Secret</span><span data-lang="ar">Kubernetes Secret</span></td><td><a href="https://aws.amazon.com/secrets-manager/">AWS Secrets Manager</a></td><td><a href="https://cloud.google.com/security/products/secret-manager">Secret Manager</a></td><td><a href="https://azure.microsoft.com/en-us/products/key-vault">Azure Key Vault</a></td></tr>
+<tr><td><strong><span data-lang="en">Load balancer</span><span data-lang="ar">موزّع الحمل (load balancer)</span></strong><br><span data-lang="en">Sends visitors to your running pods.</span><span data-lang="ar">يوجّه الزوار إلى البودات العاملة.</span></td><td><span data-lang="en">NodePort on 127.0.0.1</span><span data-lang="ar">NodePort على 127.0.0.1</span></td><td><a href="https://aws.amazon.com/elasticloadbalancing/">Elastic Load Balancing</a></td><td><a href="https://cloud.google.com/load-balancing">Cloud Load Balancing</a></td><td><a href="https://azure.microsoft.com/en-us/products/load-balancer">Azure Load Balancer</a></td></tr>
+<tr><td><strong><span data-lang="en">Infrastructure as code</span><span data-lang="ar">البنية التحتية ككود</span></strong><br><span data-lang="en">Builds cloud resources from files.</span><span data-lang="ar">ينشئ موارد السحابة من ملفات.</span></td><td><span data-lang="en">Scripts</span><span data-lang="ar">سكربتات</span></td><td><a href="https://aws.amazon.com/cloudformation/">AWS CloudFormation</a></td><td><a href="https://docs.cloud.google.com/infrastructure-manager/docs/overview">Infrastructure Manager</a></td><td><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview">Bicep</a></td></tr>
+</tbody></table></div>
+    <div class="note" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Argo CD and Argo Rollouts</span><span data-lang="ar">Argo CD وArgo Rollouts</span></strong>
+      <span data-lang="en">GitOps tools run the same on every cloud. That is the point of Kubernetes. What you learned on your laptop works on EKS, GKE and AKS.</span><span data-lang="ar">أدوات GitOps تعمل بنفس الطريقة على كل سحابة. وهذه هي فكرة Kubernetes. ما تعلمته على جهازك يعمل على EKS وGKE وAKS.</span>
+    </div>
+    <div class="note" style="margin-top: 1.25rem">
+      <strong>Terraform</strong>
+      <span data-lang="en">Terraform is a tool that works on all three clouds. Learn it once: <a href="https://developer.hashicorp.com/terraform/intro">What is Terraform</a>.</span><span data-lang="ar">Terraform أداة تعمل على السحب الثلاث. تتعلمها مرة واحدة: <a href="https://developer.hashicorp.com/terraform/intro">ما هو Terraform</a>.</span>
+    </div>
+  </section>
+
+  <section class="section" id="students">
+    <div class="prose">
+      <h2><span data-lang="en">Free student programs</span><span data-lang="ar">برامج مجانية للطلاب</span></h2>
+      <p><span data-lang="en">The clouds give students free lessons and sometimes free credit. The offers change, so read the page for the rules in your country.</span><span data-lang="ar">تقدم السحب للطلاب دروساً مجانية وأحياناً رصيداً مجانياً. العروض تتغير، فاقرأ الصفحة لمعرفة الشروط في بلدك.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Program</span><span data-lang="ar">البرنامج</span></th><th><span data-lang="en">What you get</span><span data-lang="ar">ماذا تحصل</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://aws.amazon.com/education/awseducate/">AWS Educate</a></td><td><span data-lang="en">Free cloud lessons and badges from AWS.</span><span data-lang="ar">دروس سحابة وشارات مجانية من AWS.</span></td></tr>
+<tr><td><a href="https://www.cloudskillsboost.google/">Google Cloud Skills Boost</a></td><td><span data-lang="en">Hands-on labs and learning paths on Google Cloud. Some are free.</span><span data-lang="ar">مختبرات عملية ومسارات تعلّم على Google Cloud. بعضها مجاني.</span></td></tr>
+<tr><td><a href="https://cloud.google.com/edu/students">Google Cloud for students</a></td><td><span data-lang="en">The page for student offers from Google Cloud.</span><span data-lang="ar">صفحة عروض الطلاب من Google Cloud.</span></td></tr>
+<tr><td><a href="https://azure.microsoft.com/en-us/free/students">Azure for Students</a></td><td><span data-lang="en">Free Azure services and credit for students.</span><span data-lang="ar">خدمات Azure ورصيد مجاني للطلاب.</span></td></tr>
+<tr><td><a href="https://education.github.com/pack">GitHub Student Developer Pack</a></td><td><span data-lang="en">Free tools and offers from many companies, with proof that you are a student.</span><span data-lang="ar">أدوات وعروض مجانية من شركات كثيرة، مع إثبات أنك طالب.</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="certs">
+    <div class="prose">
+      <h2><span data-lang="en">Certificates, when you are ready</span><span data-lang="ar">الشهادات، عندما تصبح جاهزاً</span></h2>
+      <p><span data-lang="en">A certificate is optional. The exams cost money, so only take one when you feel ready. They are from the Linux Foundation.</span><span data-lang="ar">الشهادة اختيارية. الامتحانات مدفوعة، لذلك لا تقدّم إلا عندما تشعر أنك جاهز. وهي من Linux Foundation.</span></p>
+    </div>
+    <div class="table-wrap"><table>
+<thead><tr><th><span data-lang="en">Exam</span><span data-lang="ar">الامتحان</span></th><th><span data-lang="en">What it is</span><span data-lang="ar">ما هو</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/">KCNA</a></td><td><span data-lang="en">Kubernetes and Cloud Native Associate. Questions only. A good first step.</span><span data-lang="ar">Kubernetes and Cloud Native Associate. أسئلة فقط. خطوة أولى جيدة.</span></td></tr>
+<tr><td><a href="https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/">CKAD</a></td><td><span data-lang="en">Certified Kubernetes Application Developer. You solve tasks in a real cluster.</span><span data-lang="ar">Certified Kubernetes Application Developer. تحل مهام في كلاستر حقيقي.</span></td></tr>
+<tr><td><a href="https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/">CKA</a></td><td><span data-lang="en">Certified Kubernetes Administrator. You solve tasks in a real cluster.</span><span data-lang="ar">Certified Kubernetes Administrator. تحل مهام في كلاستر حقيقي.</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section">
+    <div class="note">
+      <strong><span data-lang="en">Back to the workshop</span><span data-lang="ar">العودة إلى الورشة</span></strong>
+      <span data-lang="en">Want a quick reminder of the commands? Open the <a href="cheatsheet.html">cheat sheet</a>.</span><span data-lang="ar">تريد تذكيراً سريعاً بالأوامر؟ افتح <a href="cheatsheet.html">الملخص السريع</a>.</span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="bar">
+    <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="70" height="20">
+    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">صُنع لورشة DevOps.</span></span>
+    <a href="https://github.com/firaskhalayleh-it/devops-workshop"><span data-lang="en">The code on GitHub</span><span data-lang="ar">الكود على GitHub</span></a>
+  </div>
+</footer>
+</body>
+</html>
