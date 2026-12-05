@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The workshop: what setup builds and how the parts talk</title>
-<meta name="title-en" content="The workshop: what setup builds and how the parts talk">
-<meta name="title-ar" content="الورشة: ماذا يبني setup وكيف تتحدث الأجزاء">
-<meta name="description" content="What scripts/setup.sh builds on your laptop, why each part is there, and how the parts talk to each other.">
+<title>How it's built: what setup builds and how the parts talk</title>
+<meta name="title-en" content="How it's built: what setup builds and how the parts talk">
+<meta name="title-ar" content="كيف انبنى: شو بيبني الـ setup وكيف القطع بتحكي مع بعض">
+<meta name="description" content="What scripts/setup.sh builds on your laptop, step by step, and how the parts talk to each other.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script>(function(){var d=document.documentElement;d.classList.remove("no-js");var l=null;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")}catch(e){}if(l==="ar"){d.lang="ar";d.dir="rtl"}})();</script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">انتقل إلى المحتوى</span></a>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#14161c"/></marker>
+  <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2554a6"/></marker>
+  <marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#b5432c"/></marker>
+  <marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#1d8468"/></marker>
+  <marker id="ah-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#9aa3ad"/></marker>
+</defs></svg>
+<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">روح للمحتوى</span></a>
 
 <header class="site-head">
   <div class="bar">
@@ -26,355 +33,357 @@
     </a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html"><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></a>
-      <a href="start.html"><span data-lang="en">Start</span><span data-lang="ar">ابدأ</span></a>
-      <a href="kubernetes.html"><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></a>
-      <a href="workshop.html" aria-current="page"><span data-lang="en">The workshop</span><span data-lang="ar">الورشة</span></a>
-      <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
-      <a href="cheatsheet.html"><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخص سريع</span></a>
-      <a href="learn.html"><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم المزيد</span></a>
+      <a href="start.html"><span class="n">1</span><span data-lang="en">Set up</span><span data-lang="ar">التجهيز</span></a>
+      <a href="kubernetes.html"><span class="n">2</span><span>Kubernetes</span></a>
+      <a href="workshop.html" aria-current="page"><span class="n">3</span><span data-lang="en">How it's built</span><span data-lang="ar">كيف انبنى</span></a>
+      <a href="demos.html"><span class="n">4</span><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
+      <a href="cheatsheet.html"><span class="n">5</span><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخّص</span></a>
+      <a href="learn.html"><span class="n">6</span><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم أكثر</span></a>
     </nav>
     <button class="lang-switch" type="button"><span data-lang="en" lang="ar">العربية</span><span data-lang="ar" lang="en">English</span></button>
   </div>
 </header>
 
-
-
 <main id="main">
   <div class="section page-title">
-    <h1><span data-lang="en">The workshop</span>
-<span data-lang="ar">الورشة</span></h1>
+    <p class="path-step"><b>3</b><span data-lang="en">Step 3 of 6</span><span data-lang="ar">الخطوة 3 من 6</span></p>
+    <h1><span data-lang="en">How the workshop is built</span><span data-lang="ar">كيف انبنت الورشة</span></h1>
     <p class="lead">
-      <span data-lang="en">When you run <code>scripts/setup.sh</code>, it builds a small, complete DevOps system on your laptop. This page shows what it builds, why each part is there, and how the parts talk to each other.</span>
-<span data-lang="ar">عندما تشغّل <code>scripts/setup.sh</code>، يبني لك نظام DevOps صغيراً وكاملاً على جهازك. تعرض هذه الصفحة ماذا يبني، ولماذا يوجد كل جزء، وكيف تتحدث الأجزاء مع بعضها.</span>
+      <span data-lang="en">When you run <code>scripts/setup.sh</code>, it builds a small, complete DevOps system on your laptop. This page shows what it builds, and how the parts talk to each other.</span>
+      <span data-lang="ar">لمّا تشغّل <code>scripts/setup.sh</code>، بيبنيلك نظام DevOps صغير وكامل على جهازك. بهاي الصفحة بنشوف شو بيبني، وكيف القطع بتحكي مع بعض.</span>
     </p>
+    <div class="you-learn">
+      <strong><span data-lang="en">On this page</span><span data-lang="ar">بهاي الصفحة</span></strong>
+      <ol>
+        <li><a href="#build"><span class="n">1</span><span data-lang="en">What setup builds</span><span data-lang="ar">شو بيبني الـ setup</span></a></li>
+        <li><a href="#talk"><span class="n">2</span><span data-lang="en">How the parts talk</span><span data-lang="ar">كيف القطع بتحكي مع بعض</span></a></li>
+      </ol>
+    </div>
   </div>
 
   <section class="section" id="build">
     <div class="prose">
-      <h2><span data-lang="en">What setup builds</span>
-<span data-lang="ar">ماذا يبني setup</span></h2>
+      <h2 class="h-num"><span class="n">1</span><span><span data-lang="en">What setup builds</span><span data-lang="ar">شو بيبني الـ setup</span></span></h2>
       <p>
-        <span data-lang="en">Press Next. The steps follow the order of the script. Watch the node fill up with namespaces, one by one. A namespace is a folder inside the cluster.</span>
-<span data-lang="ar">اضغط "التالي". الخطوات تتبع ترتيب السكربت. شاهد النود تمتلئ بالـ namespaces واحداً بعد الآخر. الـ namespace هو مجلد داخل الكلاستر.</span>
+        <span data-lang="en">First the script checks your tools and logs you in to GitHub. You saw that in step 1. Then it builds the cluster. Press Play or Next, and watch the node fill up, one namespace at a time. The order is the real order of the script.</span>
+        <span data-lang="ar">بالأول الـ script بيفحص الأدوات وبيدخّلك على GitHub، وهاد شفته بالخطوة 1. بعدها بيبني الـ cluster. اضغط «تشغيل» أو «التالي»، وشوف الـ node كيف بيتعبّى، namespace ورا namespace. الترتيب هو نفس ترتيب الـ script.</span>
       </p>
     </div>
 
+    <p class="goal"><span data-lang="en">After this picture you know every part that setup puts in your cluster, and in which order.</span><span data-lang="ar">بعد هالرسمة بتعرف كل قطعة الـ setup بيحطها في الـ cluster، وبأي ترتيب.</span></p>
     <figure class="stepper" aria-label="What setup builds">
       <div class="stage" tabindex="0">
-<svg viewBox="0 0 900 490" role="img" aria-label="Your laptop, Docker, one kind node and the namespaces that fill up step by step">
-<g data-steps="2-" ><rect class="d-box" x="640" y="6" width="250" height="50" rx="6" data-now="2" /><text class="d-text" x="765" y="28" text-anchor="middle" font-weight="600" data-lang="en">GitHub (internet)</text><text class="d-text" x="765" y="28" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">GitHub (الإنترنت)</text><text class="d-small" x="765" y="46" text-anchor="middle"  data-lang="en">login and your fork: only demo 1</text><text class="d-small" x="765" y="46" text-anchor="middle"  direction="rtl" data-lang="ar">الدخول والنسخة الخاصة: للعرض 1 فقط</text></g>
-<rect class="d-box" x="10" y="70" width="880" height="412" rx="10" />
-<text class="d-title" x="28" y="96"   data-lang="en">Your laptop</text><text class="d-title" x="872" y="96" text-anchor="start"  direction="rtl" data-lang="ar">جهازك</text>
-<g data-steps="1-" ><rect class="d-box" x="28" y="106" width="632" height="34" rx="5" data-now="1" /><text class="d-small" x="344" y="128" text-anchor="middle"  data-lang="en">Tools checked or installed: docker, kind, kubectl, helm, gh, git</text><text class="d-small" x="344" y="128" text-anchor="middle"  direction="rtl" data-lang="ar">الأدوات التي تُفحص أو تُثبَّت: docker, kind, kubectl, helm, gh, git</text></g>
-<g data-steps="1-" ><rect class="d-box" x="28" y="150" width="632" height="322" rx="8" fill="#f4f6f8"/><text class="d-text" x="344" y="172" text-anchor="middle" font-weight="600" data-lang="en">Docker Desktop is running</text><text class="d-text" x="344" y="172" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">Docker Desktop يعمل</text></g>
-<g data-steps="4" ><rect class="d-ok" x="45" y="184" width="230" height="34" rx="5" /><text class="d-code" x="160" y="206" text-anchor="middle" >price-api image</text><rect class="d-ok" x="295" y="184" width="230" height="34" rx="5" /><text class="d-code" x="410" y="206" text-anchor="middle" >git-mirror image</text><path class="d-arrow" d="M160 218 V 223" marker-end="url(#w1)"/><path class="d-arrow" d="M410 218 V 223" marker-end="url(#w1)"/></g>
-<g data-steps="3-" ><rect class="d-k8s" x="45" y="226" width="600" height="238" rx="8" data-now="3" /><text class="d-text" x="345" y="248" text-anchor="middle" font-weight="600" data-lang="en">Node: one container that acts like a whole computer</text><text class="d-text" x="345" y="248" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">النود: حاوية واحدة تعمل مثل كمبيوتر كامل</text><text class="d-code" x="345" y="266" text-anchor="middle" >devops-workshop-control-plane, API on 127.0.0.1:16443</text></g>
-<g data-steps="4-" ><text class="d-small" x="345" y="283" text-anchor="middle"  data-lang="en">The images are loaded inside the node</text><text class="d-small" x="345" y="283" text-anchor="middle"  direction="rtl" data-lang="ar">الصور محمّلة داخل النود</text></g>
-<g data-steps="5-" ><rect class="d-ok" x="335" y="292" width="150" height="72" rx="6" data-now="5" /><text class="d-code" x="410.0" y="314" text-anchor="middle" font-weight="600">argo-rollouts</text><text class="d-small" x="410.0" y="338" text-anchor="middle"  data-lang="en">Argo Rollouts</text><text class="d-small" x="410.0" y="338" text-anchor="middle"  direction="rtl" data-lang="ar">Argo Rollouts</text></g>
-<g data-steps="6-" ><rect class="d-ok" x="500" y="292" width="130" height="72" rx="6" data-now="6" /><text class="d-code" x="565.0" y="314" text-anchor="middle" font-weight="600">monitoring</text><text class="d-small" x="565.0" y="334" text-anchor="middle"  data-lang="en">Prometheus</text><text class="d-small" x="565.0" y="334" text-anchor="middle"  direction="rtl" data-lang="ar">Prometheus</text><text class="d-small" x="565.0" y="350" text-anchor="middle"  data-lang="en">Grafana</text><text class="d-small" x="565.0" y="350" text-anchor="middle"  direction="rtl" data-lang="ar">Grafana</text></g>
-<g data-steps="7-" ><rect class="d-ok" x="335" y="380" width="150" height="72" rx="6" data-now="7" /><text class="d-code" x="410.0" y="402" text-anchor="middle" font-weight="600">argocd</text><text class="d-small" x="410.0" y="426" text-anchor="middle"  data-lang="en">Argo CD</text><text class="d-small" x="410.0" y="426" text-anchor="middle"  direction="rtl" data-lang="ar">Argo CD</text></g>
-<g data-steps="8-" ><rect class="d-ok" x="500" y="380" width="130" height="72" rx="6" data-now="8" /><text class="d-code" x="565.0" y="402" text-anchor="middle" font-weight="600">git</text><text class="d-small" x="565.0" y="426" text-anchor="middle"  data-lang="en">Git server</text><text class="d-small" x="565.0" y="426" text-anchor="middle"  direction="rtl" data-lang="ar">خادم Git</text></g>
-<g data-steps="3-8" ><rect class="d-zone" x="60" y="292" width="250" height="160" rx="6"/><text class="d-code" x="80" y="314"  >workshop</text><text class="d-small" x="185" y="376" text-anchor="middle"  data-lang="en">empty for now</text><text class="d-small" x="185" y="376" text-anchor="middle"  direction="rtl" data-lang="ar">فارغ حالياً</text></g>
-<g data-steps="9-" ><rect class="d-ok" x="60" y="292" width="250" height="160" rx="6" data-now="9" /><text class="d-code" x="80" y="314"  font-weight="600">workshop</text><g class="pod-stable" transform="translate(76,330)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><g class="pod-stable" transform="translate(140,330)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><g class="pod-stable" transform="translate(204,330)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><text class="d-code" x="76" y="392"  >Rollout + Service price-api</text><text class="d-code" x="76" y="410"  >AnalysisTemplate</text><text class="d-code" x="76" y="428"  >ServiceMonitor</text><text class="d-small" x="76" y="446"   data-lang="en">3 pods, Healthy</text><text class="d-small" x="294" y="446" text-anchor="start"  direction="rtl" data-lang="ar">3 بودات، Healthy</text></g>
-<g data-steps="9" ><path class="d-arrow" d="M333 416 H 318" marker-end="url(#w1)"/></g>
-<g data-steps="3" ><rect class="d-now" x="678" y="150" width="200" height="112" rx="6" /><text class="d-small" x="778" y="174" text-anchor="middle"  data-lang="en">Your active kubectl</text><text class="d-small" x="778" y="174" text-anchor="middle"  direction="rtl" data-lang="ar">السياق النشط</text><text class="d-small" x="778" y="192" text-anchor="middle"  data-lang="en">context stays the same</text><text class="d-small" x="778" y="192" text-anchor="middle"  direction="rtl" data-lang="ar">في kubectl يبقى كما هو</text><text class="d-small" x="778" y="222" text-anchor="middle"  data-lang="en">Use this cluster with</text><text class="d-small" x="778" y="222" text-anchor="middle"  direction="rtl" data-lang="ar">استعمل هذا الكلاستر بـ</text><text class="d-code" x="778" y="242" text-anchor="middle" >--context devops-workshop</text></g>
-<g data-steps="8" ><rect class="d-box" x="678" y="150" width="200" height="100" rx="6" data-now="8" /><text class="d-text" x="778" y="176" text-anchor="middle" font-weight="600" data-lang="en">Your repo</text><text class="d-text" x="778" y="176" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">مستودعك</text><text class="d-small" x="778" y="198" text-anchor="middle"  data-lang="en">committed code only</text><text class="d-small" x="778" y="198" text-anchor="middle"  direction="rtl" data-lang="ar">الكود المحفوظ (committed) فقط</text><text class="d-code" x="778" y="220" text-anchor="middle" >127.0.0.1:13200</text><path class="d-arrow" d="M760 252 C 760 330, 700 416, 634 416" marker-end="url(#w1)"/><text class="d-small" x="772" y="346" data-lang="en">pushed as main,</text><text class="d-small" x="772" y="362" data-lang="en">and as baseline</text><text class="d-small" x="878" y="346" text-anchor="start" direction="rtl" data-lang="ar">تُدفع كـ main وكـ baseline</text></g>
-<defs><marker id="w1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker></defs></svg>
+        <svg viewBox="0 0 900 490" role="img" aria-label="One node that fills up step by step: images, then the namespaces argo-rollouts, monitoring, argocd, git and workshop">
+          <use class="ic" href="assets/sprite.svg#i-laptop" x="30" y="16" width="22" height="22"/>
+          <text class="d-small" x="60" y="33" data-lang="en">On your laptop, inside Docker Desktop</text><text class="d-small" x="870" y="33" text-anchor="start" direction="rtl" data-lang="ar">على اللابتوب تبعك، جوّا Docker Desktop</text>
+
+          <rect class="d-node" x="30" y="52" width="840" height="424" rx="12" data-now="1"/>
+          <use class="ic-blue" href="assets/sprite.svg#node" x="46" y="64" width="24" height="24"/>
+          <text class="d-title" x="78" y="83">node</text>
+          <text class="d-code" x="130" y="83" fill="#4a5261">devops-workshop-control-plane</text>
+          <text class="d-small" x="850" y="83" text-anchor="end" data-lang="en">the kind cluster: one node</text><text class="d-small" x="850" y="83" text-anchor="start" direction="rtl" data-lang="ar">الـ cluster تبع kind: فيه node واحد</text>
+
+          <g data-steps="2-">
+            <rect class="d-zone" x="50" y="106" width="200" height="350" rx="8" data-now="2"/>
+            <use class="ic" href="assets/sprite.svg#i-disk" x="62" y="115" width="18" height="18"/>
+            <text class="d-code" x="88" y="129" font-weight="600">images</text>
+            <use class="box-app" href="assets/sprite.svg#container" x="90" y="170" width="120" height="50" data-steps="2-" data-anim="drop"/>
+            <text class="d-code" x="150" y="242" text-anchor="middle">price-api</text>
+            <use class="box-grey" href="assets/sprite.svg#container" x="90" y="286" width="120" height="50" data-steps="2-" data-anim="drop" style="transition-delay:.15s"/>
+            <text class="d-code" x="150" y="358" text-anchor="middle">git-mirror</text>
+            <text class="d-small" x="150" y="420" text-anchor="middle" data-lang="en">kept inside the node</text><text class="d-small" x="150" y="420" text-anchor="middle" direction="rtl" data-lang="ar">محفوظين جوّا الـ node</text>
+          </g>
+
+          <g data-steps="3-">
+            <rect class="d-zone" x="270" y="106" width="180" height="140" rx="8" data-now="3"/><use class="ic" href="assets/sprite.svg#i-folder" x="282" y="115" width="18" height="18"/><text class="d-code" x="308" y="129" font-weight="600">argo-rollouts</text>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="310" y="146" width="100" height="56" data-steps="3-" data-anim="drop"/>
+            <text class="d-small" x="360" y="226" text-anchor="middle">Argo Rollouts</text>
+          </g>
+
+          <g data-steps="4-">
+            <rect class="d-zone" x="466" y="106" width="224" height="140" rx="8" data-now="4"/><use class="ic" href="assets/sprite.svg#i-folder" x="478" y="115" width="18" height="18"/><text class="d-code" x="504" y="129" font-weight="600">monitoring</text>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="478" y="147" width="96" height="54" data-steps="4-" data-anim="drop"/>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="582" y="147" width="96" height="54" data-steps="4-" data-anim="drop" style="transition-delay:0.15s"/>
+            <text class="d-small" x="526" y="226" text-anchor="middle">Prometheus</text>
+            <text class="d-small" x="630" y="226" text-anchor="middle">Grafana</text>
+          </g>
+
+          <g data-steps="5-">
+            <rect class="d-zone" x="706" y="106" width="144" height="140" rx="8" data-now="5"/><use class="ic" href="assets/sprite.svg#i-folder" x="718" y="115" width="18" height="18"/><text class="d-code" x="744" y="129" font-weight="600">argocd</text>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="728" y="146" width="100" height="56" data-steps="5-" data-anim="drop"/>
+            <text class="d-small" x="778" y="226" text-anchor="middle">Argo CD</text>
+          </g>
+
+          <g data-steps="6-">
+            <rect class="d-zone" x="270" y="280" width="180" height="176" rx="8" data-now="6"/><use class="ic" href="assets/sprite.svg#i-folder" x="282" y="289" width="18" height="18"/><text class="d-code" x="308" y="303" font-weight="600">git</text>
+            <use class="pod-new" href="assets/sprite.svg#pod" x="310" y="322" width="100" height="56" data-steps="6-" data-anim="drop"/>
+            <text class="d-small" x="360" y="402" text-anchor="middle">Git server</text>
+            <text class="d-code" x="360" y="428" text-anchor="middle" fill="#4a5261">main, baseline</text>
+          </g>
+
+          <g data-steps="7">
+            <path class="d-arrow" d="M778 248 V276" marker-end="url(#ah)" data-flow="7" data-flow-kind="k8s" data-flow-every="700"/>
+            <text class="d-small" x="760" y="267" text-anchor="end" data-lang="en">from Git</text><text class="d-small" x="766" y="267" text-anchor="start" direction="rtl" data-lang="ar">من Git</text>
+          </g>
+          <g data-steps="7-">
+            <rect class="d-zone" x="466" y="280" width="384" height="176" rx="8" data-now="7"/><use class="ic" href="assets/sprite.svg#i-folder" x="478" y="289" width="18" height="18"/><text class="d-code" x="504" y="303" font-weight="600">workshop</text>
+            <rect class="d-k8s" x="590" y="290" width="116" height="34" rx="8"/><text class="d-text" x="648" y="312" text-anchor="middle" font-weight="600">Deployment</text>
+            <rect class="d-k8s" x="740" y="290" width="98" height="34" rx="8"/><text class="d-text" x="789" y="312" text-anchor="middle" font-weight="600">Rollout</text>
+            <path class="d-arrow" d="M738 307 H712" marker-end="url(#ah)"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="490" y="340" width="100" height="56" data-steps="7-" data-anim="drop" style="transition-delay:0.2s"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="608" y="340" width="100" height="56" data-steps="7-" data-anim="drop" style="transition-delay:0.32s"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="726" y="340" width="100" height="56" data-steps="7-" data-anim="drop" style="transition-delay:0.44s"/>
+            <text class="d-small" x="658" y="426" text-anchor="middle" data-lang="en">3 pods, run by the Rollout</text><text class="d-small" x="658" y="426" text-anchor="middle" direction="rtl" data-lang="ar">⁦3 pods⁩ بيشغّلهم الـ Rollout</text>
+          </g>
+        </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 9</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
-            <span data-lang="en"><strong>Check the tools.</strong> <code>setup.sh</code> looks for <code>docker</code>, <code>kind</code>, <code>kubectl</code>, <code>helm</code>, <code>gh</code> and <code>git</code>. It installs what is missing, but it asks you first. Then it starts Docker.</span>
-            <span data-lang="ar"><strong>فحص الأدوات.</strong> يبحث <code>setup.sh</code> عن <code>docker</code> و<code>kind</code> و<code>kubectl</code> و<code>helm</code> و<code>gh</code> و<code>git</code>. ثم يثبّت الناقص، لكنه يسألك أولاً. بعد ذلك يشغّل Docker.</span>
+            <span data-lang="en"><strong>Start the kind cluster.</strong> kind starts one container that acts like a whole computer. This is your node, and Kubernetes runs inside it. Your other clusters are not touched.</span>
+            <span data-lang="ar"><strong>أول إشي: الـ cluster تبع kind.</strong> kind بيشغّل container واحد شغّال كأنه جهاز كامل. هاد هو الـ node تبعك، وKubernetes شغّال جوّاته. وباقي الـ clusters اللي عندك ما حدا بيقرّب عليهم.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Log in to GitHub.</strong> A browser opens and you log in. If the project is not yours, <code>setup.sh</code> makes your own copy of it (a fork). Only demo 1 needs this. If you skip it, demos 2 and 3 still work.</span>
-            <span data-lang="ar"><strong>الدخول إلى GitHub.</strong> يفتح المتصفح وتسجّل الدخول. وإذا لم يكن المشروع لك، ينشئ <code>setup.sh</code> نسختك الخاصة منه (fork). العرض 1 فقط يحتاج هذا. وإذا تخطيته، يعمل العرضان 2 و3 كالمعتاد.</span>
+            <span data-lang="en"><strong>Load the images into the node.</strong> The script builds the app image and the Git server image on your laptop. Then it loads both into the node. Later, with Wi-Fi off, the cluster still has what it needs.</span>
+            <span data-lang="ar"><strong>الـ images بتنزل على الـ node.</strong> الـ script بيبني الـ image تبع التطبيق والـ image تبع الـ Git server على جهازك، وبعدها بيحمّل الثنتين جوّا الـ node. هيك لمّا ينقطع الـ Wi-Fi، الـ cluster بيضل عنده كل اللي بيلزمه.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Start the kind cluster.</strong> kind starts one container that acts like a whole computer. This is your node, and Kubernetes runs inside it. Its API (the door that kubectl uses) is fixed at <code>127.0.0.1:16443</code>. kind makes the new cluster your active kubectl context, so <code>setup.sh</code> switches back to the one you had. Your other clusters are not touched.</span>
-            <span data-lang="ar"><strong>تشغيل كلاستر kind.</strong> يشغّل kind حاوية واحدة تعمل مثل كمبيوتر كامل. هذه هي النود، وKubernetes يعمل بداخلها. الـ API الخاص بها (الباب الذي يستعمله kubectl) ثابت على <code>127.0.0.1:16443</code>. يجعل kind الكلاستر الجديد هو السياق النشط، فيرجعك <code>setup.sh</code> إلى السياق الذي كان عندك. كلاستراتك الأخرى لا تُمَس.</span>
+            <span data-lang="en"><strong>Install Argo Rollouts.</strong> It goes into the namespace <code>argo-rollouts</code>. It adds a new kind of object, the <code>Rollout</code>. A Rollout releases a new version slowly, and goes back by itself if the version is bad.</span>
+            <span data-lang="ar"><strong>بينزل Argo Rollouts.</strong> مكانه الـ namespace اللي اسمه <code>argo-rollouts</code>. وبيضيف نوع جديد من الـ objects اسمه <code>Rollout</code>. الـ Rollout بينشر النسخة الجديدة شوي شوي، وإذا طلعت خربانة بيرجع للقديمة لحاله.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Build the images and load them into the node.</strong> <code>setup.sh</code> builds the app image and the Git server image on your laptop. Then it loads both into the node. The node also pulls the small curl image for the load generator. Later, with Wi-Fi off, the cluster still has everything it needs.</span>
-            <span data-lang="ar"><strong>بناء الصور وتحميلها في النود.</strong> يبني <code>setup.sh</code> صورة التطبيق وصورة خادم Git على جهازك. ثم يحمّل الاثنتين داخل النود. وتسحب النود أيضاً صورة curl الصغيرة الخاصة بمولّد الحمل. لاحقاً، والـ Wi-Fi مغلق، يبقى عند الكلاستر كل ما يحتاجه.</span>
+            <span data-lang="en"><strong>Install Prometheus and Grafana.</strong> Both go into <code>monitoring</code>. Prometheus collects numbers from the pods. Grafana draws them. This step takes a few minutes.</span>
+            <span data-lang="ar"><strong>بينزل Prometheus وGrafana.</strong> الاثنين في <code>monitoring</code>. Prometheus بيجمع الأرقام من الـ pods، وGrafana بيرسمها. هاي الخطوة بتاخد كم دقيقة.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Install Argo Rollouts.</strong> It goes into the namespace <code>argo-rollouts</code> with Helm. It adds the <code>Rollout</code> object: a Deployment that can release slowly and roll back by itself. Its dashboard opens at <code>127.0.0.1:13100</code>.</span>
-            <span data-lang="ar"><strong>تثبيت Argo Rollouts.</strong> يُثبَّت في الـ namespace باسم <code>argo-rollouts</code> بواسطة Helm. ويضيف كائن <code>Rollout</code>: وهو Deployment يستطيع الإصدار ببطء والتراجع وحده. وتفتح لوحته على <code>127.0.0.1:13100</code>.</span>
+            <span data-lang="en"><strong>Install Argo CD.</strong> It goes into <code>argocd</code>. Its job: copy what Git says into the cluster. It looks at Git every 15 seconds.</span>
+            <span data-lang="ar"><strong>بينزل Argo CD.</strong> مكانه <code>argocd</code>. شغلته: ينسخ اللي مكتوب في Git على الـ cluster. وبيشيّك على Git كل 15 ثانية.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Install Prometheus and Grafana.</strong> The package is called kube-prometheus-stack. It goes into <code>monitoring</code>. Prometheus collects numbers from the pods. Grafana draws them. <code>setup.sh</code> first makes a random Grafana password and keeps it only in the cluster. This step takes a few minutes.</span>
-            <span data-lang="ar"><strong>تثبيت Prometheus وGrafana.</strong> اسم الحزمة kube-prometheus-stack. تُثبَّت في <code>monitoring</code>. يجمع Prometheus الأرقام من البودات، ويرسمها Grafana. يصنع <code>setup.sh</code> أولاً كلمة مرور عشوائية لـ Grafana ويحفظها داخل الكلاستر فقط. تستغرق هذه الخطوة بضع دقائق.</span>
+            <span data-lang="en"><strong>Start the small Git server.</strong> It runs in the namespace <code>git</code>. The script pushes your committed code to it as two branches: <code>main</code> and <code>baseline</code>. Argo CD watches <code>main</code>. <code>baseline</code> is the starting point that <code>reset.sh</code> goes back to.</span>
+            <span data-lang="ar"><strong>بيشتغل الـ Git server الصغير.</strong> مكانه الـ namespace اللي اسمه <code>git</code>. الـ script بيعمل push للكود اللي عملتله commit، على شكل ⁦2 branches⁩: <code>main</code> و<code>baseline</code>. Argo CD بيراقب <code>main</code>. أمّا <code>baseline</code> فهو نقطة البداية اللي بيرجعلها <code>reset.sh</code>.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Install Argo CD.</strong> It goes into <code>argocd</code>. Argo CD copies what Git says into the cluster. We set it to look at Git every 15 seconds. Its page opens at <code>127.0.0.1:18080</code>.</span>
-            <span data-lang="ar"><strong>تثبيت Argo CD.</strong> يُثبَّت في <code>argocd</code>. ينسخ Argo CD ما يقوله Git إلى الكلاستر. ضبطناه ليفحص Git كل 15 ثانية. وتفتح صفحته على <code>127.0.0.1:18080</code>.</span>
-          </li>
-          <li>
-            <span data-lang="en"><strong>Start the Git server and push your code.</strong> A small Git server starts in the namespace <code>git</code>. Then <code>setup.sh</code> pushes your committed code to it, two times: as the branch <code>main</code> and as the branch <code>baseline</code>. Argo CD watches <code>main</code>. <code>baseline</code> is the starting point that <code>reset.sh</code> goes back to. Only committed code goes in.</span>
-            <span data-lang="ar"><strong>تشغيل خادم Git ودفع الكود.</strong> يبدأ خادم Git صغير في الـ namespace باسم <code>git</code>. ثم يدفع <code>setup.sh</code> إليه الكود المحفوظ (committed) مرتين: كفرع <code>main</code> وكفرع <code>baseline</code>. يراقب Argo CD الفرع <code>main</code>. أما <code>baseline</code> فهو نقطة البداية التي يعود إليها <code>reset.sh</code>. الكود المحفوظ فقط يدخل.</span>
-          </li>
-          <li>
-            <span data-lang="en"><strong>Create the Argo CD application.</strong> One file, <code>argocd/application.yaml</code>, tells Argo CD: keep the namespace <code>workshop</code> the same as the <code>deploy/</code> folder in Git. Argo CD creates the Rollout, the Service and the rest. Three pods start. <code>setup.sh</code> waits until the app is Healthy (up to 5 minutes). Then it prints your links.</span>
-            <span data-lang="ar"><strong>إنشاء تطبيق Argo CD.</strong> ملف واحد هو <code>argocd/application.yaml</code> يقول لـ Argo CD: اجعل الـ namespace باسم <code>workshop</code> مثل مجلد <code>deploy/</code> في Git. فينشئ Argo CD الـ Rollout والـ Service وبقية الأشياء. وتبدأ ثلاثة بودات. ينتظر <code>setup.sh</code> حتى يصبح التطبيق Healthy (حتى 5 دقائق). ثم يطبع لك الروابط.</span>
+            <span data-lang="en"><strong>Argo CD creates the app from Git.</strong> One file, <code>argocd/application.yaml</code>, tells Argo CD: keep the namespace <code>workshop</code> the same as the <code>deploy/</code> folder in Git. Argo CD creates the Deployment, the Rollout and the rest. The Rollout starts 3 pods. When the app is Healthy, the script shows your links.</span>
+            <span data-lang="ar"><strong>Argo CD بيعمل التطبيق من Git.</strong> في ملف واحد، <code>argocd/application.yaml</code>، بيقول لـ Argo CD: خلّي الـ namespace اللي اسمه <code>workshop</code> زي المجلد <code>deploy/</code> في Git بالزبط. فـ Argo CD بيعمل الـ Deployment والـ Rollout والباقي، والـ Rollout بيشغّل ⁦3 pods⁩. ولمّا التطبيق يصير Healthy، الـ script بيعرضلك الروابط.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
-
     <div class="note try" style="margin-top: 1.25rem">
-      <strong><span data-lang="en">Try it</span>
-<span data-lang="ar">جرّب</span></strong>
+      <strong><span data-lang="en">Try it</span><span data-lang="ar">جرّب</span></strong>
       <span data-lang="en">After setup, see the namespaces it made:</span>
-<span data-lang="ar">بعد انتهاء setup، شاهد الـ namespaces التي صنعها:</span>
+      <span data-lang="ar">بعد ما يخلص الـ setup، شوف الـ namespaces اللي عملها:</span>
 <pre><code><span class="p">$ </span>kubectl --context devops-workshop get namespaces</code></pre>
     </div>
   </section>
 
   <section class="section" id="talk">
     <div class="prose">
-      <h2><span data-lang="en">How the parts talk</span>
-<span data-lang="ar">كيف تتحدث الأجزاء</span></h2>
+      <h2 class="h-num"><span class="n">2</span><span><span data-lang="en">How the parts talk</span><span data-lang="ar">كيف القطع بتحكي مع بعض</span></span></h2>
       <p>
-        <span data-lang="en">Now the parts are installed. Who talks to whom? Follow the arrows. Each arrow points to the one that is asked.</span>
-<span data-lang="ar">الآن الأجزاء مثبّتة. من يتحدث مع من؟ تتبّع الأسهم. كل سهم يشير إلى من يُسأل.</span>
+        <span data-lang="en">Now everything is installed. Who talks to whom? Follow the moving dots. They show which way things travel.</span>
+        <span data-lang="ar">هلأ كل إشي نازل وشغّال. مين بيحكي مع مين؟ امشي مع النقط اللي بتتحرّك، هي بتورجيك كل إشي لوين رايح.</span>
       </p>
     </div>
 
+    <p class="goal"><span data-lang="en">After this picture you can follow one change from your laptop to a running pod.</span><span data-lang="ar">بعد هالرسمة بتقدر تتبّع أي تغيير من اللابتوب تبعك لحد ما يصير pod شغّال.</span></p>
     <figure class="stepper" aria-label="How the parts talk">
       <div class="stage" tabindex="0">
-<svg viewBox="0 0 900 480" role="img" aria-label="How the laptop, Git server, Argo CD, Argo Rollouts, Prometheus and Grafana talk to each other">
-<rect class="d-box" x="230" y="8" width="660" height="464" rx="10" fill="#f4f6f8"/>
-<text class="d-small" x="560" y="30" text-anchor="middle"  data-lang="en">The node (your cluster)</text><text class="d-small" x="560" y="30" text-anchor="middle"  direction="rtl" data-lang="ar">النود (الكلاستر عندك)</text>
-<g data-steps="1-" ><rect class="d-box" x="10" y="340" width="190" height="80" rx="6" data-now="1" /><text class="d-text" x="105" y="366" text-anchor="middle" font-weight="600" data-lang="en">Your laptop</text><text class="d-text" x="105" y="366" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">جهازك</text><text class="d-small" x="105" y="386" text-anchor="middle"  data-lang="en">git push to</text><text class="d-small" x="105" y="386" text-anchor="middle"  direction="rtl" data-lang="ar">git push إلى</text><text class="d-code" x="105" y="406" text-anchor="middle" >127.0.0.1:13200</text></g>
-<g data-steps="1-" ><rect class="d-k8s" x="250" y="340" width="150" height="80" rx="6" /><text class="d-title" x="325" y="366" text-anchor="middle"  data-lang="en">Git server</text><text class="d-title" x="325" y="366" text-anchor="middle"  direction="rtl" data-lang="ar">خادم Git</text><text class="d-code" x="325" y="388" text-anchor="middle" >git</text><text class="d-small" x="325" y="408" text-anchor="middle"  data-lang="en">the mirror</text><text class="d-small" x="325" y="408" text-anchor="middle"  direction="rtl" data-lang="ar">النسخة المحلية</text></g>
-<g data-steps="1" ><path class="d-arrow" d="M200 380 H 248" marker-end="url(#w2)"/></g>
-<g data-steps="2-" ><rect class="d-k8s" x="250" y="200" width="150" height="80" rx="6" data-now="2" /><text class="d-title" x="325" y="226" text-anchor="middle"  data-lang="en">Argo CD</text><text class="d-title" x="325" y="226" text-anchor="middle"  direction="rtl" data-lang="ar">Argo CD</text><text class="d-code" x="325" y="248" text-anchor="middle" >argocd</text><text class="d-small" x="325" y="268" text-anchor="middle"  data-lang="en">syncs from Git</text><text class="d-small" x="325" y="268" text-anchor="middle"  direction="rtl" data-lang="ar">يزامن من Git</text></g>
-<g data-steps="2" ><path class="d-arrow" d="M325 340 V 282" marker-end="url(#w2)"/><text class="d-small" x="362" y="316"   data-lang="en">every 15 s</text><text class="d-small" x="395" y="316" text-anchor="start"  direction="rtl" data-lang="ar">كل 15 ث</text></g>
-<g data-steps="3-" ><rect class="d-zone" x="500" y="150" width="200" height="295" rx="8"/><text class="d-code" x="512" y="170"  font-weight="600">workshop</text><rect class="d-k8s" x="512" y="184" width="176" height="50" rx="5" data-now="3" /><text class="d-title" x="600" y="206" text-anchor="middle"  data-lang="en">Rollout</text><text class="d-title" x="600" y="206" text-anchor="middle"  direction="rtl" data-lang="ar">Rollout</text><text class="d-code" x="600" y="224" text-anchor="middle" >price-api</text><g class="pod-stable" transform="translate(508,258)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><g class="pod-stable" transform="translate(570,258)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><g class="pod-stable" transform="translate(632,258)" ><rect class="pod-body" width="56" height="34" rx="2"/><path class="pod-ribs" d="M10 4v26M19 4v26M28 4v26M37 4v26M46 4v26"/></g><rect class="d-box" x="512" y="308" width="176" height="36" rx="5" /><text class="d-code" x="600" y="331" text-anchor="middle" >ServiceMonitor</text><rect class="d-box" x="512" y="356" width="176" height="36" rx="5" data-now="6" /><text class="d-code" x="600" y="379" text-anchor="middle" >AnalysisTemplate</text><rect class="d-box" x="512" y="404" width="176" height="30" rx="5" /><text class="d-code" x="600" y="424" text-anchor="middle" >Service price-api</text></g>
-<g data-steps="3" ><path class="d-arrow" d="M400 240 H 498" marker-end="url(#w2)"/><text class="d-small" x="450" y="214" text-anchor="middle"  data-lang="en">applies</text><text class="d-small" x="450" y="214" text-anchor="middle"  direction="rtl" data-lang="ar">يطبّق</text><text class="d-code" x="450" y="230" text-anchor="middle" >deploy/</text></g>
-<g data-steps="4-" ><rect class="d-k8s" x="250" y="60" width="150" height="80" rx="6" data-now="4" /><text class="d-title" x="325" y="86" text-anchor="middle"  data-lang="en">Argo Rollouts</text><text class="d-title" x="325" y="86" text-anchor="middle"  direction="rtl" data-lang="ar">Argo Rollouts</text><text class="d-code" x="325" y="108" text-anchor="middle" >argo-rollouts</text><text class="d-small" x="325" y="128" text-anchor="middle"  data-lang="en">runs the releases</text><text class="d-small" x="325" y="128" text-anchor="middle"  direction="rtl" data-lang="ar">يدير الإصدارات</text></g>
-<g data-steps="4" ><path class="d-arrow" d="M400 100 C 456 100, 460 205, 510 209" marker-end="url(#w2)"/><text class="d-small" x="448" y="72" text-anchor="middle"  data-lang="en">manages</text><text class="d-small" x="448" y="72" text-anchor="middle"  direction="rtl" data-lang="ar">يدير</text><text class="d-small" x="448" y="88" text-anchor="middle"  data-lang="en">the Rollout</text><text class="d-small" x="448" y="88" text-anchor="middle"  direction="rtl" data-lang="ar">الـ Rollout</text></g>
-<g data-steps="3-" ><path class="d-arrow-own" d="M600 236 V 256" marker-end="url(#w3)"/></g>
-<g data-steps="5-" ><rect class="d-zone" x="765" y="50" width="120" height="395" rx="8"/><text class="d-code" x="825" y="70" text-anchor="middle" font-weight="600">monitoring</text><rect class="d-k8s" x="775" y="242" width="100" height="70" rx="5" data-now="5" /><text class="d-text" x="825" y="282" text-anchor="middle" font-weight="600" data-lang="en">Prometheus</text><text class="d-text" x="825" y="282" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">Prometheus</text><rect class="d-k8s" x="775" y="92" width="100" height="60" rx="5" /><text class="d-text" x="825" y="127" text-anchor="middle" font-weight="600" data-lang="en">Grafana</text><text class="d-text" x="825" y="127" text-anchor="middle" font-weight="600" direction="rtl" data-lang="ar">Grafana</text></g>
-<g data-steps="5" ><path class="d-arrow" d="M775 277 H 690" marker-end="url(#w2)"/><text class="d-small" x="732" y="250" text-anchor="middle"  data-lang="en">scrapes</text><text class="d-small" x="732" y="250" text-anchor="middle"  direction="rtl" data-lang="ar">يجمع</text><text class="d-small" x="732" y="266" text-anchor="middle"  data-lang="en">every 10 s</text><text class="d-small" x="732" y="266" text-anchor="middle"  direction="rtl" data-lang="ar">كل 10 ث</text></g>
-<g data-steps="5-" ><path class="d-arrow" d="M825 152 V 240" marker-end="url(#w2)"/><text class="d-small" x="846" y="200"   data-lang="en">reads</text><text class="d-small" x="880" y="200" text-anchor="start"  direction="rtl" data-lang="ar">يقرأ</text></g>
-<g data-steps="6" ><path class="d-arrow" d="M688 374 C 740 374, 810 360, 825 314" marker-end="url(#w2)"/><text class="d-small" x="735" y="358" text-anchor="middle"  data-lang="en">asks</text><text class="d-small" x="735" y="358" text-anchor="middle"  direction="rtl" data-lang="ar">يسأل</text></g>
-<g data-steps="7" ><rect class="d-box" x="10" y="60" width="190" height="150" rx="6" data-now="7" /><text class="d-title" x="105" y="88" text-anchor="middle"  data-lang="en">GitHub</text><text class="d-title" x="105" y="88" text-anchor="middle"  direction="rtl" data-lang="ar">GitHub</text><text class="d-small" x="105" y="110" text-anchor="middle"  data-lang="en">and GitHub Actions (CI)</text><text class="d-small" x="105" y="110" text-anchor="middle"  direction="rtl" data-lang="ar">وGitHub Actions (CI)</text><text class="d-small" x="105" y="138" text-anchor="middle"  data-lang="en">They only change Git:</text><text class="d-small" x="105" y="138" text-anchor="middle"  direction="rtl" data-lang="ar">هما يغيّران Git فقط:</text><text class="d-small" x="105" y="156" text-anchor="middle"  data-lang="en">a new image tag in</text><text class="d-small" x="105" y="156" text-anchor="middle"  direction="rtl" data-lang="ar">وسماً جديداً للصورة في</text><text class="d-code" x="105" y="174" text-anchor="middle" >deploy/rollout.yaml</text><path class="d-arrow-bad" d="M200 130 H 222"/><path d="M222 122 L236 138 M236 122 L222 138" stroke="#b5432c" stroke-width="3"/><text class="d-small" x="105" y="196" text-anchor="middle" fill="#b5432c" data-lang="en">No way into the cluster</text><text class="d-small" x="105" y="196" text-anchor="middle" fill="#b5432c" direction="rtl" data-lang="ar">لا طريق إلى الكلاستر</text></g>
-<defs><marker id="w2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14161c"/></marker><marker id="w3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2554a6"/></marker></defs></svg>
+        <svg viewBox="0 0 900 490" role="img" aria-label="Your laptop pushes to the Git server. Argo CD reads Git and writes the Deployment and the Rollout. The Rollout runs 3 pods. The Service, Prometheus, Grafana and Argo Rollouts connect to them">
+          <rect class="d-node" x="10" y="84" width="880" height="392" rx="12"/>
+          <use class="ic-blue" href="assets/sprite.svg#node" x="730" y="94" width="22" height="22"/>
+          <text class="d-title" x="760" y="112">node</text>
+
+          <rect class="d-box" x="30" y="10" width="160" height="56" rx="10" data-now="1"/>
+          <use class="ic" href="assets/sprite.svg#i-laptop" x="42" y="27" width="22" height="22"/>
+          <text class="d-text" x="72" y="44" font-weight="600" data-lang="en">Your laptop</text><text class="d-text" x="180" y="44" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">اللابتوب تبعك</text>
+          <rect class="d-box" x="30" y="290" width="160" height="68" rx="10" data-now="1"/><use class="ic" href="assets/sprite.svg#i-git" x="42" y="302" width="22" height="22"/><text class="d-text" x="72" y="319" font-weight="600">Git server</text><text class="d-code" x="110" y="343" text-anchor="middle" fill="#4a5261">namespace: git</text>
+          <path class="d-arrow" d="M110 68 V286" marker-end="url(#ah)" data-flow="1-" data-flow-every="1500"/>
+          <text class="d-code" x="122" y="184">git push</text>
+
+          <g data-steps="2-">
+            <rect class="d-box" x="240" y="290" width="160" height="68" rx="10" data-now="2"/><use class="ic" href="assets/sprite.svg#i-sync" x="252" y="302" width="22" height="22"/><text class="d-text" x="282" y="319" font-weight="600">Argo CD</text><text class="d-code" x="320" y="343" text-anchor="middle" fill="#4a5261">namespace: argocd</text>
+            <path class="d-arrow" d="M192 324 H236" marker-end="url(#ah)" data-draw data-flow="2-" data-flow-every="1500"/>
+            <text class="d-small" x="215" y="312" text-anchor="middle" data-lang="en">reads</text><text class="d-small" x="215" y="312" text-anchor="middle" direction="rtl" data-lang="ar">بيقرا</text>
+            <rect class="d-zone" x="430" y="116" width="280" height="348" rx="8"/>
+            <use class="ic" href="assets/sprite.svg#i-folder" x="442" y="124" width="18" height="18"/>
+            <text class="d-code" x="466" y="138" font-weight="600">workshop</text>
+            <rect class="d-k8s" x="444" y="148" width="108" height="42" rx="10"/><text class="d-text" x="498" y="174" text-anchor="middle" font-weight="600">Deployment</text>
+            <rect class="d-k8s" x="594" y="148" width="104" height="42" rx="10" data-now="3"/><text class="d-text" x="646" y="174" text-anchor="middle" font-weight="600">Rollout</text>
+            <path class="d-arrow" d="M320 288 V169 H440" marker-end="url(#ah)" data-draw data-flow="2-" data-flow-kind="k8s" data-flow-every="1400"/>
+            <text class="d-small" x="376" y="160" text-anchor="middle" data-lang="en">writes both</text><text class="d-small" x="376" y="160" text-anchor="middle" direction="rtl" data-lang="ar">بيكتب الاثنين</text>
+          </g>
+
+          <g data-steps="3-">
+            <path class="d-arrow" d="M592 168 H556" marker-end="url(#ah)" data-draw/>
+            <path class="d-arrow" d="M670 192 V222" marker-end="url(#ah)" data-flow="3" data-flow-kind="k8s" data-flow-every="700"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="596" y="226" width="100" height="56" data-steps="3-" data-anim="drop"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="596" y="296" width="100" height="56" data-steps="3-" data-anim="drop" style="transition-delay:0.12s"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="596" y="366" width="100" height="56" data-steps="3-" data-anim="drop" style="transition-delay:0.24s"/>
+          </g>
+
+          <g data-steps="4-">
+            <rect class="d-k8s" x="452" y="290" width="92" height="68" rx="10" data-now="4"/><text class="d-text" x="498" y="317" text-anchor="middle" font-weight="600">Service</text><text class="d-code" x="498" y="343" text-anchor="middle" fill="#4a5261">price-api</text>
+            <text class="d-code" x="498" y="448" text-anchor="middle">requests</text>
+            <path class="d-arrow" d="M498 430 V362" marker-end="url(#ah)" data-flow="4-" data-flow-kind="ok" data-flow-every="500"/>
+            <path class="d-arrow" d="M546 312 C 568 312, 568 254, 592 254" marker-end="url(#ah)" data-flow="4-" data-flow-kind="ok" data-flow-every="1500"/>
+            <path class="d-arrow" d="M546 324 H592" marker-end="url(#ah)" data-flow="4-" data-flow-kind="ok" data-flow-every="1500"/>
+            <path class="d-arrow" d="M546 336 C 568 336, 568 394, 592 394" marker-end="url(#ah)" data-flow="4-" data-flow-kind="ok" data-flow-every="1500"/>
+          </g>
+
+          <g data-steps="5-">
+            <rect class="d-box" x="742" y="290" width="142" height="68" rx="10" data-now="5"/><use class="ic" href="assets/sprite.svg#i-gauge" x="754" y="302" width="22" height="22"/><text class="d-text" x="784" y="319" font-weight="600">Prometheus</text><text class="d-code" x="813" y="343" text-anchor="middle" fill="#4a5261">monitoring</text>
+            <path class="d-arrow" d="M700 254 C 724 254, 720 310, 738 310" marker-end="url(#ah)" data-flow="5-" data-flow-every="1700"/>
+            <path class="d-arrow" d="M700 324 H738" marker-end="url(#ah)" data-flow="5-" data-flow-every="1700"/>
+            <path class="d-arrow" d="M700 394 C 724 394, 720 338, 738 338" marker-end="url(#ah)" data-flow="5-" data-flow-every="1700"/>
+          </g>
+
+          <g data-steps="6-">
+            <rect class="d-box" x="742" y="150" width="142" height="68" rx="10" data-now="6"/><use class="ic" href="assets/sprite.svg#i-chart" x="754" y="162" width="22" height="22"/><text class="d-text" x="784" y="179" font-weight="600">Grafana</text><text class="d-code" x="813" y="203" text-anchor="middle" fill="#4a5261">monitoring</text>
+            <path class="d-arrow" d="M813 288 V222" marker-end="url(#ah)" data-draw data-flow="6-" data-flow-every="1300"/>
+          </g>
+
+          <g data-steps="7-">
+            <rect class="d-box" x="742" y="400" width="142" height="64" rx="10" data-now="7"/><text class="d-text" x="813" y="427" text-anchor="middle" font-weight="600">Argo Rollouts</text><text class="d-code" x="813" y="453" text-anchor="middle" fill="#4a5261">argo-rollouts</text>
+            <path class="d-arrow" d="M813 398 V362" marker-end="url(#ah)" data-draw data-flow="7-" data-flow-kind="now" data-flow-every="900"/>
+            <text class="d-small" x="804" y="385" text-anchor="end" data-lang="en">healthy?</text><text class="d-small" x="804" y="385" text-anchor="start" direction="rtl" data-lang="ar">منيح؟</text>
+          </g>
+        </svg>
       </div>
       <div class="controls">
-        <span class="count">Step 1 of 7</span>
+        <span class="count"></span>
         <ol class="captions">
           <li>
             <span data-lang="en"><strong>You push to the Git server.</strong> The Git server lives inside the cluster. From your laptop, its address is <code>git://127.0.0.1:13200/workshop.git</code>. Inside the cluster, the same server is <code>git://git-mirror.git.svc.cluster.local/workshop.git</code>.</span>
-            <span data-lang="ar"><strong>تدفع إلى خادم Git.</strong> خادم Git يعيش داخل الكلاستر. من جهازك عنوانه <code>git://127.0.0.1:13200/workshop.git</code>. وداخل الكلاستر نفس الخادم هو <code>git://git-mirror.git.svc.cluster.local/workshop.git</code>.</span>
+            <span data-lang="ar"><strong>إنت بتعمل push على الـ Git server.</strong> الـ Git server موجود جوّا الـ cluster. من جهازك عنوانه <code>git://127.0.0.1:13200/workshop.git</code>. ومن جوّا الـ cluster نفس الـ server عنوانه <code>git://git-mirror.git.svc.cluster.local/workshop.git</code>.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Argo CD looks at Git every 15 seconds.</strong> Argo CD asks the Git server: is there a new commit on <code>main</code>? It checks again and again. The demo scripts also tell it to look right away, so you do not wait.</span>
-            <span data-lang="ar"><strong>Argo CD ينظر إلى Git كل 15 ثانية.</strong> يسأل Argo CD خادم Git: هل يوجد commit جديد على <code>main</code>؟ ويكرر الفحص باستمرار. وسكربتات العروض تطلب منه أيضاً أن ينظر فوراً، حتى لا تنتظر.</span>
+            <span data-lang="en"><strong>Argo CD reads Git and writes into the cluster.</strong> Every 15 seconds it asks the Git server: is there a new commit on <code>main</code>? Then it copies the <code>deploy/</code> folder into the namespace <code>workshop</code>: the Deployment, the Rollout and the rest.</span>
+            <span data-lang="ar"><strong>Argo CD بيقرا Git وبيكتب على الـ cluster.</strong> كل 15 ثانية بيسأل الـ Git server: في commit جديد على <code>main</code>؟ وبعدها بينسخ المجلد <code>deploy/</code> على الـ namespace اللي اسمه <code>workshop</code>: الـ Deployment والـ Rollout والباقي.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Argo CD applies the <code>deploy/</code> folder.</strong> It copies the files into the namespace <code>workshop</code>: the Rollout, the Service, the ServiceMonitor and the AnalysisTemplate. It also puts the Grafana dashboard file into <code>monitoring</code>. The Rollout owns the pods, as you saw on the Kubernetes page.</span>
-            <span data-lang="ar"><strong>Argo CD يطبّق مجلد <code>deploy/</code>.</strong> ينسخ الملفات إلى الـ namespace باسم <code>workshop</code>: الـ Rollout والـ Service والـ ServiceMonitor والـ AnalysisTemplate. ويضع أيضاً ملف لوحة Grafana في <code>monitoring</code>. والـ Rollout هو مالك البودات، كما رأيت في صفحة Kubernetes.</span>
+            <span data-lang="en"><strong>The Rollout runs 3 pods.</strong> The Deployment only describes the pod. The Rollout takes that description (<code>workloadRef</code>) and runs 3 copies of it.</span>
+            <span data-lang="ar"><strong>الـ Rollout بيشغّل ⁦3 pods⁩.</strong> الـ Deployment بس بيوصف الـ pod. والـ Rollout بياخد هالوصف (<code>workloadRef</code>) وبيشغّل منه 3 نسخ.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Argo Rollouts manages the Rollout.</strong> This controller watches the Rollout. It makes the ReplicaSet and the pods. When the pod settings change, it releases the new version slowly: first one canary pod, then a check, then the rest.</span>
-            <span data-lang="ar"><strong>Argo Rollouts يدير الـ Rollout.</strong> هذا المتحكم (controller) يراقب الـ Rollout. يصنع الـ ReplicaSet والبودات. وعندما تتغير إعدادات البود، يطرح النسخة الجديدة ببطء: أولاً بود canary واحد، ثم فحص، ثم الباقي.</span>
+            <span data-lang="en"><strong>The Service sends requests to the pods.</strong> Inside the cluster, the app has one fixed address: <code>http://price-api</code>. The Service takes each request and gives it to one of the pods.</span>
+            <span data-lang="ar"><strong>الـ Service بيوزّع الـ requests على الـ pods.</strong> جوّا الـ cluster التطبيق إله عنوان واحد ثابت: <code>http://price-api</code>. الـ Service بيستلم كل request وبيعطيه لواحد من الـ pods.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>Prometheus collects numbers. Grafana draws them.</strong> The ServiceMonitor tells Prometheus to read <code>/metrics</code> on every price-api pod every 10 seconds. Grafana does not read the pods. It reads Prometheus.</span>
-            <span data-lang="ar"><strong>Prometheus يجمع الأرقام وGrafana يرسمها.</strong> يقول الـ ServiceMonitor لـ Prometheus أن يقرأ <code>/metrics</code> من كل بود price-api كل 10 ثوانٍ. Grafana لا يقرأ البودات. هو يقرأ Prometheus.</span>
+            <span data-lang="en"><strong>Prometheus reads numbers from the pods.</strong> Every 10 seconds it reads <code>/metrics</code> on every price-api pod. The numbers say how many requests came, and how many failed.</span>
+            <span data-lang="ar"><strong>Prometheus بيقرا الأرقام من الـ pods.</strong> كل 10 ثواني بيقرا <code>/metrics</code> من كل pod تبع price-api. والأرقام بتقول كم request إجا، وكم واحد فشل.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>The check asks Prometheus.</strong> The AnalysisTemplate holds one question: how many of the canary's requests failed? Argo Rollouts asks Prometheus this question during a release. If the answer is bad, the release stops by itself.</span>
-            <span data-lang="ar"><strong>الفحص يسأل Prometheus.</strong> الـ AnalysisTemplate يحمل سؤالاً واحداً: كم طلباً من طلبات الـ canary فشل؟ يسأل Argo Rollouts هذا السؤال لـ Prometheus أثناء الإصدار. وإذا كان الجواب سيئاً يتوقف الإصدار وحده.</span>
+            <span data-lang="en"><strong>Grafana reads Prometheus.</strong> Grafana does not read the pods. It asks Prometheus for the numbers and draws them on the dashboard <code>price-api: stable vs canary</code>.</span>
+            <span data-lang="ar"><strong>Grafana بيقرا من Prometheus.</strong> Grafana ما بيقرا من الـ pods. بيطلب الأرقام من Prometheus وبيرسمها على الـ dashboard اللي اسمه <code>price-api: stable vs canary</code>.</span>
           </li>
           <li>
-            <span data-lang="en"><strong>GitHub is a separate world.</strong> GitHub and GitHub Actions run on the internet. The CI tests and builds the code, then writes a new image tag into <code>deploy/rollout.yaml</code> in Git. It never reaches into your cluster. Only Argo CD, inside the cluster, changes the cluster.</span>
-            <span data-lang="ar"><strong>GitHub عالم منفصل.</strong> يعمل GitHub وGitHub Actions على الإنترنت. يختبر الـ CI الكود ويبنيه، ثم يكتب وسم صورة جديداً في <code>deploy/rollout.yaml</code> داخل Git. ولا يصل أبداً إلى الكلاستر عندك. فقط Argo CD، من داخل الكلاستر، يغيّر الكلاستر.</span>
+            <span data-lang="en"><strong>Argo Rollouts asks: is the new version healthy?</strong> During a release it asks Prometheus one question: how many of the canary's requests failed? If the answer is bad, the release stops by itself. You will see this in demo 2.</span>
+            <span data-lang="ar"><strong>Argo Rollouts بيسأل: النسخة الجديدة منيحة؟</strong> وقت نشر نسخة جديدة، بيسأل Prometheus سؤال واحد: كم request فشل عند الـ canary؟ وإذا الجواب مش منيح، النشر بيوقف لحاله. رح تشوف هاد بالعرض 2.</span>
           </li>
         </ol>
         <div class="buttons">
-          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">السابق</span></button>
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
           <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
         </div>
       </div>
-      <div class="dots" aria-hidden="true" style="padding: 0 1.5rem 1rem"></div>
+      <div class="dots"></div>
     </figure>
   </section>
 
-  <section class="section" id="parts">
+  <section class="section" id="more">
+    <h2><span data-lang="en">If you need more</span><span data-lang="ar">إذا بدّك أكثر</span></h2>
+    <p class="lead"><span data-lang="en">You can skip all of this. Open a box only when you need it.</span><span data-lang="ar">بتقدر تتخطّى كل هاد. افتح أي صندوق بس لمّا تحتاجه.</span></p>
+    <details class="more" id="parts">
+      <summary><span><span data-lang="en">Ports and links</span><span data-lang="ar">الـ ports والروابط</span></span></summary>
+      <div class="more-body">
     <div class="prose">
-      <h2><span data-lang="en">The parts, in one table</span>
-<span data-lang="ar">الأجزاء في جدول واحد</span></h2>
+      
       <p>
         <span data-lang="en">Every link works only on your laptop. They all start with <code>127.0.0.1</code>.</span>
-<span data-lang="ar">كل الروابط تعمل على جهازك فقط. كلها تبدأ بـ <code>127.0.0.1</code>.</span>
+        <span data-lang="ar">كل الروابط بتشتغل على جهازك بس. وكلها بتبدأ بـ <code>127.0.0.1</code>.</span>
       </p>
     </div>
-    <div style="margin-top: 1.25rem">
-    <div class="table-wrap">
+    <div class="table-wrap" style="margin-top: 1.25rem">
       <table>
-        <thead>
-          <tr>
-            <th><span data-lang="en">Part</span>
-<span data-lang="ar">الجزء</span></th>
-            <th><span data-lang="en">What it does</span>
-<span data-lang="ar">ماذا يفعل</span></th>
-            <th><span data-lang="en">Namespace</span>
-<span data-lang="ar">الـ namespace</span></th>
-            <th><span data-lang="en">Link on your laptop</span>
-<span data-lang="ar">الرابط على جهازك</span></th>
-          </tr>
-        </thead>
+        <thead><tr>
+          <th><span data-lang="en">Part</span><span data-lang="ar">القطعة</span></th>
+          <th><span data-lang="en">What it does</span><span data-lang="ar">شو بيعمل</span></th>
+          <th>Namespace</th>
+          <th><span data-lang="en">Link on your laptop</span><span data-lang="ar">الرابط على جهازك</span></th>
+        </tr></thead>
         <tbody>
-          <tr>
-            <td><strong><span data-lang="en">Docker Desktop</span>
-<span data-lang="ar">Docker Desktop</span></strong></td>
-            <td><span data-lang="en">Runs containers on your laptop.</span>
-<span data-lang="ar">يشغّل الحاويات على جهازك.</span></td>
-            <td>your laptop</td>
-            <td>–</td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">kind node</span>
-<span data-lang="ar">نود kind</span></strong></td>
-            <td><span data-lang="en">The one container that is your cluster. Its name is <code>devops-workshop-control-plane</code>.</span>
-<span data-lang="ar">الحاوية الواحدة التي هي الكلاستر. اسمها <code>devops-workshop-control-plane</code>.</span></td>
-            <td>your laptop</td>
-            <td><code>127.0.0.1:16443</code> <span data-lang="en">(the API, for kubectl and Lens)</span>
-<span data-lang="ar">(الـ API، لأجل kubectl وLens)</span></td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">Argo CD</span>
-<span data-lang="ar">Argo CD</span></strong></td>
-            <td><span data-lang="en">Copies Git into the cluster, and undoes changes made by hand.</span>
-<span data-lang="ar">ينسخ Git إلى الكلاستر، ويلغي التغييرات التي تتم باليد.</span></td>
-            <td><code>argocd</code></td>
-            <td><a href="http://127.0.0.1:18080"><code>127.0.0.1:18080</code></a><br><span data-lang="en">login: <code>admin</code> and the password that setup prints</span>
-<span data-lang="ar">الدخول: <code>admin</code> وكلمة المرور التي يطبعها setup</span></td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">Argo Rollouts</span>
-<span data-lang="ar">Argo Rollouts</span></strong></td>
-            <td><span data-lang="en">Releases a new version slowly and rolls it back if the check fails.</span>
-<span data-lang="ar">يطرح النسخة الجديدة ببطء ويتراجع إذا فشل الفحص.</span></td>
-            <td><code>argo-rollouts</code></td>
-            <td><a href="http://127.0.0.1:13100"><code>127.0.0.1:13100</code></a><br><span data-lang="en">no login</span>
-<span data-lang="ar">بدون تسجيل دخول</span></td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">Prometheus</span>
-<span data-lang="ar">Prometheus</span></strong></td>
-            <td><span data-lang="en">Collects numbers from the pods every 10 seconds.</span>
-<span data-lang="ar">يجمع الأرقام من البودات كل 10 ثوانٍ.</span></td>
-            <td><code>monitoring</code></td>
-            <td><a href="http://127.0.0.1:19090"><code>127.0.0.1:19090</code></a><br><span data-lang="en">no login</span>
-<span data-lang="ar">بدون تسجيل دخول</span></td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">Grafana</span>
-<span data-lang="ar">Grafana</span></strong></td>
-            <td><span data-lang="en">Draws the numbers. Open the dashboard <code>price-api: stable vs canary</code>.</span>
-<span data-lang="ar">يرسم الأرقام. افتح اللوحة <code>price-api: stable vs canary</code>.</span></td>
-            <td><code>monitoring</code></td>
-            <td><a href="http://127.0.0.1:13000"><code>127.0.0.1:13000</code></a><br><span data-lang="en">login: <code>admin</code> and the password that setup prints</span>
-<span data-lang="ar">الدخول: <code>admin</code> وكلمة المرور التي يطبعها setup</span></td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">Git server</span>
-<span data-lang="ar">خادم Git</span></strong></td>
-            <td><span data-lang="en">A small Git server inside the cluster. Argo CD reads it, and you push to it.</span>
-<span data-lang="ar">خادم Git صغير داخل الكلاستر. يقرأ منه Argo CD وأنت تدفع إليه.</span></td>
-            <td><code>git</code></td>
-            <td><code>git://127.0.0.1:13200/workshop.git</code><br><span data-lang="en">not a web page: use it with <code>git push</code></span>
-<span data-lang="ar">ليست صفحة ويب: استعملها مع <code>git push</code></span></td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">The app price-api</span>
-<span data-lang="ar">تطبيق price-api</span></strong></td>
-            <td><span data-lang="en">The price service. 3 pods, owned by a Rollout.</span>
-<span data-lang="ar">خدمة الأسعار. 3 بودات، مالكها Rollout.</span></td>
-            <td><code>workshop</code></td>
-            <td><span data-lang="en">no port on your laptop; inside the cluster it is <code>http://price-api</code></span>
-<span data-lang="ar">لا منفذ على جهازك؛ داخل الكلاستر هو <code>http://price-api</code></span></td>
-          </tr>
-          <tr>
-            <td><strong><span data-lang="en">Load generator</span>
-<span data-lang="ar">مولّد الحمل</span></strong></td>
-            <td><span data-lang="en">A small job that sends about 8 requests per second. Demo 2 starts it, and <code>reset.sh</code> stops it.</span>
-<span data-lang="ar">مهمة صغيرة ترسل حوالي 8 طلبات في الثانية. يشغّلها العرض 2 ويوقفها <code>reset.sh</code>.</span></td>
-            <td><code>workshop</code></td>
-            <td>–</td>
-          </tr>
+          <tr><td><strong>Docker Desktop</strong></td><td><span data-lang="en">Runs containers on your laptop.</span><span data-lang="ar">بيشغّل الـ containers على جهازك.</span></td><td><span data-lang="en">your laptop</span><span data-lang="ar">جهازك</span></td><td>–</td></tr>
+          <tr><td><strong><span data-lang="en">kind node</span><span data-lang="ar">الـ node تبع kind</span></strong></td><td><span data-lang="en">The one container that is your cluster. Its name is <code>devops-workshop-control-plane</code>.</span><span data-lang="ar">الـ container الوحيد اللي هو الـ cluster تبعك. اسمه <code>devops-workshop-control-plane</code>.</span></td><td><span data-lang="en">your laptop</span><span data-lang="ar">جهازك</span></td><td><code>127.0.0.1:16443</code> <span data-lang="en">(the API, for kubectl and Lens)</span><span data-lang="ar">(الـ API، لـ kubectl وLens)</span></td></tr>
+          <tr><td><strong>Argo CD</strong></td><td><span data-lang="en">Copies Git into the cluster, and undoes changes made by hand.</span><span data-lang="ar">بينسخ Git على الـ cluster، وبيلغي أي تغيير انعمل بالإيد.</span></td><td><code>argocd</code></td><td><a href="http://127.0.0.1:18080"><code>127.0.0.1:18080</code></a><br><span data-lang="en">login: <code>admin</code>, and the password that the <code>scripts/setup.sh</code> script shows at the end</span><span data-lang="ar">الدخول: <code>admin</code>، وكلمة السر بيعرضها الـ script <code>scripts/setup.sh</code> بآخره</span></td></tr>
+          <tr><td><strong>Argo Rollouts</strong></td><td><span data-lang="en">Releases a new version slowly, and goes back if the check fails.</span><span data-lang="ar">بينشر النسخة الجديدة شوي شوي، وبيرجع للقديمة إذا الفحص فشل.</span></td><td><code>argo-rollouts</code></td><td><a href="http://127.0.0.1:13100"><code>127.0.0.1:13100</code></a><br><span data-lang="en">no login</span><span data-lang="ar">بدون تسجيل دخول</span></td></tr>
+          <tr><td><strong>Prometheus</strong></td><td><span data-lang="en">Collects numbers from the pods every 10 seconds.</span><span data-lang="ar">بيجمع الأرقام من الـ pods كل 10 ثواني.</span></td><td><code>monitoring</code></td><td><a href="http://127.0.0.1:19090"><code>127.0.0.1:19090</code></a><br><span data-lang="en">no login</span><span data-lang="ar">بدون تسجيل دخول</span></td></tr>
+          <tr><td><strong>Grafana</strong></td><td><span data-lang="en">Draws the numbers. Open the dashboard <code>price-api: stable vs canary</code>.</span><span data-lang="ar">بيرسم الأرقام. افتح الـ dashboard اللي اسمه <code>price-api: stable vs canary</code>.</span></td><td><code>monitoring</code></td><td><a href="http://127.0.0.1:13000"><code>127.0.0.1:13000</code></a><br><span data-lang="en">login: <code>admin</code>, and the password that the <code>scripts/setup.sh</code> script shows at the end</span><span data-lang="ar">الدخول: <code>admin</code>، وكلمة السر بيعرضها الـ script <code>scripts/setup.sh</code> بآخره</span></td></tr>
+          <tr><td><strong>Git server</strong></td><td><span data-lang="en">A small Git server inside the cluster. Argo CD reads it, and you push to it.</span><span data-lang="ar">Git server صغير جوّا الـ cluster. Argo CD بيقرا منه، وإنت بتعمل push عليه.</span></td><td><code>git</code></td><td><code>git://127.0.0.1:13200/workshop.git</code><br><span data-lang="en">not a web page: use it with <code>git push</code></span><span data-lang="ar">مش صفحة بتفتحها: بتستخدمه مع <code>git push</code></span></td></tr>
+          <tr><td><strong><span data-lang="en">The app price-api</span><span data-lang="ar">التطبيق price-api</span></strong></td><td><span data-lang="en">The price app. A Deployment describes it, and a Rollout runs its 3 pods.</span><span data-lang="ar">تطبيق الأسعار. الـ Deployment بيوصفه، والـ Rollout بيشغّل الـ ⁦3 pods⁩ تبعته.</span></td><td><code>workshop</code></td><td><span data-lang="en">no port on your laptop. Inside the cluster it is <code>http://price-api</code></span><span data-lang="ar">ما إله port على جهازك. جوّا الـ cluster عنوانه <code>http://price-api</code></span></td></tr>
+          <tr><td><strong><span data-lang="en">Load generator</span><span data-lang="ar">مولّد الـ requests</span></strong></td><td><span data-lang="en">A small Job that sends about 8 requests per second. Demo 2 starts it, and <code>reset.sh</code> stops it.</span><span data-lang="ar">Job صغير بيبعت حوالي ⁦8 requests⁩ بالثانية. العرض 2 بيشغّله، و<code>reset.sh</code> بيوقفه.</span></td><td><code>workshop</code></td><td>–</td></tr>
         </tbody>
       </table>
     </div>
-    </div>
-  </section>
-
-  <section class="section" id="git-inside">
+  
+      </div>
+    </details>
+    <details class="more" id="git-inside">
+      <summary><span><span data-lang="en">Why a Git server inside the cluster</span><span data-lang="ar">ليش في Git server جوّا الـ cluster</span></span></summary>
+      <div class="more-body">
     <div class="prose">
-      <h2><span data-lang="en">Why a Git server inside the cluster</span>
-<span data-lang="ar">لماذا خادم Git داخل الكلاستر</span></h2>
+      
       <p>
-        <span data-lang="en">Normally, Argo CD would read Git from GitHub. GitHub needs the internet. If the Wi-Fi in the room is slow or off, the demo breaks.</span>
-<span data-lang="ar">في العادة يقرأ Argo CD الكود من GitHub. وGitHub يحتاج إلى الإنترنت. فإذا كان الـ Wi-Fi في القاعة بطيئاً أو مغلقاً، ينكسر العرض.</span>
-      </p>
-      <p>
-        <span data-lang="en">So setup puts a copy of the code on a small Git server inside the cluster. Argo CD reads that copy. Demos 2 and 3 only change that copy, so they work with Wi-Fi off. Only demo 1 needs the internet, because the CI runs on GitHub.</span>
-<span data-lang="ar">لذلك يضع setup نسخة من الكود على خادم Git صغير داخل الكلاستر. ويقرأ Argo CD هذه النسخة. والعرضان 2 و3 يغيّران هذه النسخة فقط، فيعملان والـ Wi-Fi مغلق. العرض 1 فقط يحتاج إلى الإنترنت، لأن الـ CI يعمل على GitHub.</span>
+        <span data-lang="en">Normally Argo CD reads Git from GitHub, and GitHub needs the internet. If the Wi-Fi in the room is slow or off, the demo breaks. So the script puts a copy of your code on a small Git server inside the cluster, and Argo CD reads that copy. Demos 2 and 3 only change that copy, so they work without internet. Only demo 1 needs the internet, because the CI runs on GitHub.</span>
+        <span data-lang="ar">بالعادة Argo CD بيقرا Git من GitHub، وGitHub بدّه إنترنت. فإذا الـ Wi-Fi بالقاعة بطيء أو مقطوع، العرض بيخرب. عشان هيك الـ script بيحط نسخة من الكود تبعك على Git server صغير جوّا الـ cluster، وArgo CD بيقرا من هاي النسخة. العرض 2 والعرض 3 بيغيّروا هاي النسخة بس، فبيشتغلوا بدون إنترنت. بس العرض 1 بدّه إنترنت، لأنه الـ CI شغّال على GitHub.</span>
       </p>
     </div>
-  </section>
-
-  <section class="section" id="safe">
+  
+      </div>
+    </details>
+    <details class="more" id="safe">
+      <summary><span><span data-lang="en">Safe by design</span><span data-lang="ar">آمن من الأساس</span></span></summary>
+      <div class="more-body">
     <div class="prose">
-      <h2><span data-lang="en">Safe by design</span>
-<span data-lang="ar">آمن بالتصميم</span></h2>
+      
       <ul>
-        <li><span data-lang="en">All links work only on your laptop (<code>127.0.0.1</code>), not on your network.</span>
-<span data-lang="ar">كل الروابط تعمل على جهازك فقط (<code>127.0.0.1</code>)، وليس على شبكتك.</span></li>
-        <li><span data-lang="en">No passwords are saved in Git. They are made on your laptop and stay in the cluster.</span>
-<span data-lang="ar">لا تُحفظ كلمات المرور في Git. تُصنع على جهازك وتبقى داخل الكلاستر.</span></li>
-        <li><span data-lang="en">Your other clusters are safe. The scripts always use the <code>devops-workshop</code> cluster, and setup keeps your active kubectl context.</span>
-<span data-lang="ar">كلاستراتك الأخرى بأمان. السكربتات تستعمل دائماً الكلاستر <code>devops-workshop</code>، ويحافظ setup على سياق kubectl النشط عندك.</span></li>
-        <li><span data-lang="en">The CI has the smallest rights it needs. It can never reach your laptop or your cluster. Every image is scanned and signed.</span>
-<span data-lang="ar">الـ CI عنده أصغر الصلاحيات التي يحتاجها. ولا يستطيع الوصول إلى جهازك أو الكلاستر. وكل صورة تُفحص وتُوقَّع.</span></li>
-        <li><span data-lang="en">The app does not run as root, and it cannot change its own files.</span>
-<span data-lang="ar">التطبيق لا يعمل كمستخدم root، ولا يستطيع تغيير ملفاته.</span></li>
+        <li><span data-lang="en">All links work only on your laptop (<code>127.0.0.1</code>), not on your network.</span><span data-lang="ar">كل الروابط بتشتغل على جهازك بس (<code>127.0.0.1</code>)، مش على الشبكة.</span></li>
+        <li><span data-lang="en">No passwords are saved in Git. They are made on your laptop and stay in the cluster.</span><span data-lang="ar">ما في كلمات سر محفوظة في Git. بتنعمل على جهازك وبتضل جوّا الـ cluster.</span></li>
+        <li><span data-lang="en">Your other clusters are safe. The scripts always use the <code>devops-workshop</code> cluster, and setup keeps your active kubectl context.</span><span data-lang="ar">باقي الـ clusters اللي عندك بأمان. الـ scripts دايمًا بتشتغل على الـ cluster اللي اسمه <code>devops-workshop</code>، والـ setup ما بيغيّر الـ context اللي إنت عليه في kubectl.</span></li>
+        <li><span data-lang="en">The CI has the smallest rights it needs. It only writes a new image tag into <code>deploy/deployment.yaml</code> in Git. It can never reach your laptop or your cluster. Every image is scanned and signed.</span><span data-lang="ar">الـ CI معه أقل صلاحيات بيحتاجها. كل اللي بيعمله إنه بيكتب tag جديد للـ image في <code>deploy/deployment.yaml</code> جوّا Git. وما بيقدر يوصل لا لجهازك ولا للـ cluster. وكل image بتنفحص وبتتوقّع.</span></li>
+        <li><span data-lang="en">The app does not run as root, and it cannot change its own files.</span><span data-lang="ar">التطبيق ما بيشتغل كـ root، وما بيقدر يغيّر ملفاته.</span></li>
       </ul>
       <div class="note warn" style="margin-top: 1rem">
-        <strong><span data-lang="en">Only for the demo</span>
-<span data-lang="ar">للعرض فقط</span></strong>
+        <strong><span data-lang="en">Only for the demo</span><span data-lang="ar">للعرض بس</span></strong>
         <span data-lang="en">Argo CD uses plain HTTP, and the Git server has no password. This is fine on your own laptop. Do not copy it for real work.</span>
-<span data-lang="ar">يستعمل Argo CD بروتوكول HTTP العادي، وخادم Git بلا كلمة مرور. هذا مقبول على جهازك الخاص. لا تنسخه للعمل الحقيقي.</span>
+        <span data-lang="ar">Argo CD شغّال على HTTP عادي، والـ Git server ما عليه كلمة سر. هاد مقبول على جهازك إنت. بس ما تعمل هيك بشغل حقيقي.</span>
       </div>
     </div>
+  
+      </div>
+    </details>
   </section>
 
-  <section class="section">
-    <div class="note">
-      <strong><span data-lang="en">Next</span>
-<span data-lang="ar">التالي</span></strong>
-      <span data-lang="en">Now see the three demos run on this system: <a href="demos.html">Demos</a>.</span>
-<span data-lang="ar">الآن شاهد العروض الثلاثة تعمل على هذا النظام: <a href="demos.html">العروض</a>.</span>
-    </div>
-  </section>
+
+
 </main>
+
+<nav class="pager" aria-label="Previous and next page">
+  <a class="prev" href="kubernetes.html"><small><span data-lang="en">Back to step 2</span><span data-lang="ar">ارجع للخطوة 2</span></small><strong><span data-lang="en">Kubernetes basics</span><span data-lang="ar">أساسيات Kubernetes</span></strong></a>
+  <a class="next" href="demos.html"><small><span data-lang="en">Next: step 4</span><span data-lang="ar">التالي: الخطوة 4</span></small><strong><span data-lang="en">The three demos</span><span data-lang="ar">العروض الثلاثة</span></strong></a>
+</nav>
 
 <footer class="site-foot">
   <div class="bar">
     <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="70" height="20">
-    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">صُنع لورشة DevOps.</span></span>
+    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">معمول لورشة DevOps.</span></span>
     <a href="https://github.com/firaskhalayleh-it/devops-workshop"><span data-lang="en">The code on GitHub</span><span data-lang="ar">الكود على GitHub</span></a>
   </div>
 </footer>

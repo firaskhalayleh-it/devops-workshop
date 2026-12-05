@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start: set up the workshop on your laptop</title>
-<meta name="title-en" content="Start: set up the workshop on your laptop">
-<meta name="title-ar" content="ابدأ: جهّز الورشة على جهازك">
-<meta name="description" content="How to set up and run the DevOps workshop on Windows, macOS or Linux in about 15 minutes.">
+<title>Set up your laptop for the workshop</title>
+<meta name="title-en" content="Set up your laptop for the workshop">
+<meta name="title-ar" content="جهّز جهازك للورشة">
+<meta name="description" content="Set up the DevOps workshop on Windows, macOS or Linux in about 15 minutes, open its pages, and see your cluster in Lens.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script>(function(){var d=document.documentElement;d.classList.remove("no-js");var l=null;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")}catch(e){}if(l==="ar"){d.lang="ar";d.dir="rtl"}})();</script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">انتقل إلى المحتوى</span></a>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#14161c"/></marker>
+  <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2554a6"/></marker>
+  <marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#b5432c"/></marker>
+  <marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#1d8468"/></marker>
+  <marker id="ah-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#9aa3ad"/></marker>
+</defs></svg>
+<a class="skip" href="#main"><span data-lang="en">Skip to the content</span><span data-lang="ar">روح للمحتوى</span></a>
 
 <header class="site-head">
   <div class="bar">
@@ -26,12 +33,12 @@
     </a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html"><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></a>
-      <a href="start.html" aria-current="page"><span data-lang="en">Start</span><span data-lang="ar">ابدأ</span></a>
-      <a href="kubernetes.html"><span data-lang="en">Kubernetes</span><span data-lang="ar">Kubernetes</span></a>
-      <a href="workshop.html"><span data-lang="en">The workshop</span><span data-lang="ar">الورشة</span></a>
-      <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
-      <a href="cheatsheet.html"><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخص سريع</span></a>
-      <a href="learn.html"><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم المزيد</span></a>
+      <a href="start.html" aria-current="page"><span class="n">1</span><span data-lang="en">Set up</span><span data-lang="ar">التجهيز</span></a>
+      <a href="kubernetes.html"><span class="n">2</span><span>Kubernetes</span></a>
+      <a href="workshop.html"><span class="n">3</span><span data-lang="en">How it's built</span><span data-lang="ar">كيف انبنى</span></a>
+      <a href="demos.html"><span class="n">4</span><span data-lang="en">Demos</span><span data-lang="ar">العروض</span></a>
+      <a href="cheatsheet.html"><span class="n">5</span><span data-lang="en">Cheat sheet</span><span data-lang="ar">ملخّص</span></a>
+      <a href="learn.html"><span class="n">6</span><span data-lang="en">Learn more</span><span data-lang="ar">تعلّم أكثر</span></a>
     </nav>
     <button class="lang-switch" type="button"><span data-lang="en" lang="ar">العربية</span><span data-lang="ar" lang="en">English</span></button>
   </div>
@@ -39,212 +46,559 @@
 
 <main id="main">
   <div class="section page-title">
-    <h1><span data-lang="en">Set up the workshop on your laptop</span><span data-lang="ar">جهّز الورشة على جهازك</span></h1>
+    <p class="path-step"><b>1</b><span data-lang="en">Step 1 of 6</span><span data-lang="ar">الخطوة 1 من 6</span></p>
+    <h1><span data-lang="en">Set up your laptop</span><span data-lang="ar">جهّز جهازك</span></h1>
     <p class="lead">
       <span data-lang="en">Setup takes about 15 minutes. You need internet once. After that, demos 2 and 3 work offline.</span>
-      <span data-lang="ar">التجهيز يأخذ حوالي 15 دقيقة. تحتاج الإنترنت مرة واحدة فقط. بعد ذلك تعمل العروض 2 و3 بدون إنترنت.</span>
+      <span data-lang="ar">الـ setup بياخد حوالي 15 دقيقة. بدّك إنترنت مرة وحدة بس. بعدها العرض 2 والعرض 3 بيشتغلوا بدون إنترنت.</span>
     </p>
+    <div class="you-learn">
+      <strong><span data-lang="en">On this page</span><span data-lang="ar">بهاي الصفحة</span></strong>
+      <ol>
+        <li><a href="#need"><span class="n">1</span><span data-lang="en">What you need</span><span data-lang="ar">شو بدّك</span></a></li>
+        <li><a href="#run"><span class="n">2</span><span data-lang="en">Run the setup</span><span data-lang="ar">شغّل الـ setup</span></a></li>
+        <li><a href="#done"><span class="n">3</span><span data-lang="en">When it is done</span><span data-lang="ar">لمّا يخلص</span></a></li>
+      </ol>
+    </div>
   </div>
-<section class="section" id="need">
-<div class="prose">
-<h2><span data-lang="en">What you need</span><span data-lang="ar">ما تحتاجه</span></h2>
-<ul>
-<li><span data-lang="en">A laptop with about 8 GB of memory or more. The cluster uses about 4 GB.</span><span data-lang="ar">جهاز بذاكرة 8 GB أو أكثر. الكلاستر يستخدم حوالي 4 GB.</span></li>
-<li><span data-lang="en">Internet while you run the setup.</span><span data-lang="ar">إنترنت أثناء تشغيل التجهيز.</span></li>
-<li><span data-lang="en">A GitHub account. Demo 1 needs it.</span><span data-lang="ar">حساب على GitHub. العرض 1 يحتاجه.</span></li>
-</ul>
-</div>
-</section>
-<section class="section" id="steps">
-<div class="prose">
-<h2><span data-lang="en">Step by step for your computer</span><span data-lang="ar">الخطوات لجهازك</span></h2>
-<p>
-  <span data-lang="en">Pick your computer. The page opens the right tab for you.</span>
-  <span data-lang="ar">اختر جهازك. الصفحة تفتح التبويب المناسب تلقائياً.</span>
-</p>
-</div>
-<div class="tabs">
-<div role="tablist" aria-label="Your computer">
-  <button role="tab" id="tab-win" aria-controls="panel-win" data-os="win" type="button">Windows</button>
-  <button role="tab" id="tab-mac" aria-controls="panel-mac" data-os="mac" type="button">macOS</button>
-  <button role="tab" id="tab-linux" aria-controls="panel-linux" data-os="linux" type="button">Linux</button>
-</div>
-<div role="tabpanel" id="panel-win" aria-labelledby="tab-win">
-<p>
-  <span data-lang="en">Open <strong>PowerShell</strong> and install Git:</span>
-  <span data-lang="ar">افتح <strong>PowerShell</strong> وثبّت Git:</span>
-</p><pre><code><span class="p">$ </span>winget install --id Git.Git -e</code></pre><p>
-  <span data-lang="en">Now open <strong>Git Bash</strong> from the Start menu. Do not use PowerShell. Do not use Command Prompt. Then type these 3 lines:</span>
-  <span data-lang="ar">الآن افتح <strong>Git Bash</strong> من قائمة Start. لا تستخدم PowerShell ولا Command Prompt. ثم اكتب هذه الأسطر الثلاثة:</span>
-</p><pre><code><span class="p">$ </span>git clone https://github.com/firaskhalayleh-it/devops-workshop.git
-<span class="p">$ </span>cd devops-workshop
-<span class="p">$ </span>scripts/setup.sh</code></pre><p>
-  <span data-lang="en">If <code>winget</code> says it is missing, install "App Installer" from the Microsoft Store. Setup installs the other tools with winget (Docker Desktop, kind, kubectl, helm and gh). Windows may ask for administrator rights. Click Yes.</span>
-  <span data-lang="ar">إذا قال إن <code>winget</code> غير موجود، ثبّت "App Installer" من Microsoft Store. التجهيز يثبّت باقي الأدوات بواسطة winget (Docker Desktop و kind و kubectl و helm و gh). قد يطلب Windows صلاحيات المدير. اضغط Yes.</span>
-</p>
-</div>
-<div role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
-<p>
-  <span data-lang="en">Open <strong>Terminal</strong> and type these 3 lines:</span>
-  <span data-lang="ar">افتح <strong>Terminal</strong> واكتب هذه الأسطر الثلاثة:</span>
-</p><pre><code><span class="p">$ </span>git clone https://github.com/firaskhalayleh-it/devops-workshop.git
-<span class="p">$ </span>cd devops-workshop
-<span class="p">$ </span>scripts/setup.sh</code></pre><p>
-  <span data-lang="en">Setup installs the tools you are missing with Homebrew (Docker Desktop, kind, kubectl, helm and gh). If you do not have Homebrew, setup installs it first. It asks for your Mac password.</span>
-  <span data-lang="ar">التجهيز يثبّت الأدوات الناقصة بواسطة Homebrew (Docker Desktop و kind و kubectl و helm و gh). إذا لم يكن Homebrew عندك، يثبّته التجهيز أولاً. سيطلب كلمة مرور جهازك.</span>
-</p>
-</div>
-<div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux">
-<p>
-  <span data-lang="en">Open a <strong>Terminal</strong> and type these 3 lines:</span>
-  <span data-lang="ar">افتح <strong>Terminal</strong> واكتب هذه الأسطر الثلاثة:</span>
-</p><pre><code><span class="p">$ </span>git clone https://github.com/firaskhalayleh-it/devops-workshop.git
-<span class="p">$ </span>cd devops-workshop
-<span class="p">$ </span>scripts/setup.sh</code></pre><p>
-  <span data-lang="en">On Linux, setup does not install anything for you. If a tool is missing, it prints the link to install it and stops. Install the tool, then run <code>scripts/setup.sh</code> again. Docker must be running. If it is not, start it with <code>sudo systemctl start docker</code>.</span>
-  <span data-lang="ar">على Linux لا يثبّت التجهيز شيئاً عنك. إذا كانت أداة ناقصة، يطبع رابط تثبيتها ويتوقف. ثبّت الأداة ثم شغّل <code>scripts/setup.sh</code> مرة أخرى. يجب أن يكون Docker شغالاً. إن لم يكن، شغّله بالأمر <code>sudo systemctl start docker</code>.</span>
-</p>
-</div>
-</div>
-<div class="prose" style="margin-top:1rem">
-<p>
-  <span data-lang="en">What the 3 lines do: <code>git clone</code> downloads the project. <code>cd</code> goes into its folder. <code>scripts/setup.sh</code> does all the work.</span>
-  <span data-lang="ar">ماذا تفعل الأسطر الثلاثة: <code>git clone</code> ينزّل المشروع. <code>cd</code> يدخل إلى مجلده. <code>scripts/setup.sh</code> يقوم بكل العمل.</span>
-</p>
-<p>
-  <span data-lang="en">Setup may ask you some questions at the start. After that, you can wait. If something goes wrong, run <code>scripts/setup.sh</code> again. It is safe to run it many times.</span>
-  <span data-lang="ar">قد يسألك التجهيز بعض الأسئلة في البداية. بعد ذلك يمكنك الانتظار. إذا حدث خطأ، شغّل <code>scripts/setup.sh</code> مرة أخرى. من الآمن تشغيله عدة مرات.</span>
-</p>
-</div>
-</section>
-<section class="section" id="asks">
-<div class="prose">
-<h2><span data-lang="en">What setup asks you</span><span data-lang="ar">ماذا يسألك التجهيز</span></h2>
-<p>
-  <span data-lang="en">Setup talks to you in the terminal. This table shows what you will see and what to do.</span>
-  <span data-lang="ar">التجهيز يتحدث معك في الـ terminal. هذا الجدول يريك ما ستراه وماذا تفعل.</span>
-</p>
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th><span data-lang="en">The terminal shows</span><span data-lang="ar">الـ terminal يعرض</span></th><th><span data-lang="en">What you do</span><span data-lang="ar">ماذا تفعل</span></th></tr></thead>
-<tbody>
-<tr><td><code>Missing tools: docker kind kubectl helm gh</code> and <code>Install now? [Y/n]</code></td><td><span data-lang="en">Press Enter. Windows may ask for administrator rights (for Docker Desktop): click Yes. A Mac without Homebrew asks for your Mac password.</span><span data-lang="ar">اضغط Enter. قد يطلب Windows صلاحيات المدير (من أجل Docker Desktop): اضغط Yes. الماك بدون Homebrew يطلب كلمة مرور الجهاز.</span></td></tr>
-<tr><td><code>Starting Docker Desktop</code></td><td><span data-lang="en">The first time, Docker Desktop opens a window. Accept the terms and skip the sign-in. On Windows, say yes if it wants to install WSL, and restart if it asks. Then run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">في أول مرة تفتح Docker Desktop نافذة. اقبل الشروط وتخطَّ تسجيل الدخول. على Windows قل yes إذا طلب تثبيت WSL، وأعد التشغيل إذا طلب ذلك. ثم شغّل <code>scripts/setup.sh</code> مرة أخرى.</span></td></tr>
-<tr><td><code>Logging in to GitHub: a browser opens</code></td><td><span data-lang="en">Copy the code from the terminal. Paste it in the browser. Click Authorize.</span><span data-lang="ar">انسخ الرمز من الـ terminal. الصقه في المتصفح. اضغط Authorize.</span></td></tr>
-<tr><td><code>Making your own copy (fork)</code></td><td><span data-lang="en">Nothing to do. Your copy is <code>github.com/&lt;your name&gt;/devops-workshop</code>. A fork is your own copy of a project on GitHub.</span><span data-lang="ar">لا شيء تفعله. نسختك هي <code>github.com/&lt;اسمك&gt;/devops-workshop</code>. الـ fork هو نسختك الخاصة من مشروع على GitHub.</span></td></tr>
-<tr><td><code>Open https://github.com/&lt;name&gt;/devops-workshop/actions once</code></td><td><span data-lang="en">Open that page. If GitHub shows a green button to enable workflows, click it. Demo 1 needs this.</span><span data-lang="ar">افتح هذه الصفحة. إذا ظهر زر أخضر لتفعيل workflows، اضغطه. العرض 1 يحتاج ذلك.</span></td></tr>
-<tr><td><span data-lang="en">Everything after that</span><span data-lang="ar">كل ما بعد ذلك</span></td><td><span data-lang="en">Wait. At the end, setup shows 4 links and 2 passwords.</span><span data-lang="ar">انتظر. في النهاية يعرض التجهيز 4 روابط وكلمتي مرور.</span></td></tr>
-</tbody></table></div>
-<div class="prose" style="margin-top:1rem"><p>
-  <span data-lang="en">After the fork, <code>origin</code> is your copy and <code>upstream</code> is the original project. <code>git pull</code> still gets the newest changes.</span>
-  <span data-lang="ar">بعد الـ fork، يكون <code>origin</code> نسختك و<code>upstream</code> هو المشروع الأصلي. والأمر <code>git pull</code> يجلب آخر التغييرات كالمعتاد.</span>
-</p></div>
-</section>
-<section class="section" id="done">
-<div class="prose">
-<h2><span data-lang="en">When it is done</span><span data-lang="ar">عندما ينتهي التجهيز</span></h2>
-<p>
-  <span data-lang="en">Setup ends with <code>Everything is up</code> Open these pages:</span>
-  <span data-lang="ar">ينتهي التجهيز بالعبارة <code>Everything is up</code>. افتح هذه الصفحات:</span>
-</p>
 
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th><span data-lang="en">Page</span><span data-lang="ar">الصفحة</span></th><th><span data-lang="en">Link</span><span data-lang="ar">الرابط</span></th><th><span data-lang="en">Login</span><span data-lang="ar">الدخول</span></th></tr></thead>
-<tbody>
-<tr><td>Argo CD</td><td><a href="http://127.0.0.1:18080">http://127.0.0.1:18080</a></td><td><span data-lang="en">user <code>admin</code>, password shown by setup</span><span data-lang="ar">المستخدم <code>admin</code>، وكلمة المرور يعرضها التجهيز</span></td></tr>
-<tr><td>Grafana</td><td><a href="http://127.0.0.1:13000">http://127.0.0.1:13000</a></td><td><span data-lang="en">user <code>admin</code>, password shown by setup</span><span data-lang="ar">المستخدم <code>admin</code>، وكلمة المرور يعرضها التجهيز</span></td></tr>
-<tr><td>Rollouts</td><td><a href="http://127.0.0.1:13100">http://127.0.0.1:13100</a></td><td><span data-lang="en">no login</span><span data-lang="ar">بدون تسجيل دخول</span></td></tr>
-<tr><td>Prometheus</td><td><a href="http://127.0.0.1:19090">http://127.0.0.1:19090</a></td><td><span data-lang="en">no login</span><span data-lang="ar">بدون تسجيل دخول</span></td></tr>
-</tbody></table></div>
-<div class="prose" style="margin-top:1rem"><p>
-  <span data-lang="en">These links work only on your laptop (127.0.0.1), not on your network.</span>
-  <span data-lang="ar">هذه الروابط تعمل على جهازك فقط (127.0.0.1)، وليس على شبكتك.</span>
-</p>
-<p>
-  <span data-lang="en">In Lens, the cluster is called <code>devops-workshop</code>. Your other clusters are never changed. The scripts always use the <code>devops-workshop</code> cluster.</span>
-  <span data-lang="ar">في Lens اسم الكلاستر <code>devops-workshop</code>. كلاسترك الأخرى لا تتغير أبداً. السكربتات تستخدم دائماً كلاستر <code>devops-workshop</code>.</span>
-</p>
-<p>
-  <span data-lang="en">Lost a password? Show it again:</span>
-  <span data-lang="ar">نسيت كلمة مرور؟ اعرضها مرة أخرى:</span>
-</p>
+  <section class="section" id="need">
+    <div class="prose">
+      <h2 class="h-num"><span class="n">1</span><span><span data-lang="en">What you need</span><span data-lang="ar">شو بدّك</span></span></h2>
+      <ul>
+        <li><span data-lang="en">A laptop with about 8 GB of memory or more. The cluster uses about 4 GB.</span><span data-lang="ar">لابتوب فيه حوالي ⁦8 GB⁩ ذاكرة أو أكثر. الـ cluster بياخد منهم حوالي ⁦4 GB⁩.</span></li>
+        <li><span data-lang="en">Internet while you run the setup.</span><span data-lang="ar">إنترنت طول ما الـ setup شغّال.</span></li>
+        <li><span data-lang="en">A GitHub account. Demo 1 needs it.</span><span data-lang="ar">حساب على GitHub. العرض 1 بيحتاجه.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="run">
+    <div class="prose">
+      <h2 class="h-num"><span class="n">2</span><span><span data-lang="en">Run the setup</span><span data-lang="ar">شغّل الـ setup</span></span></h2>
+      <p>
+        <span data-lang="en">Pick your computer. The page opens the right tab for you.</span>
+        <span data-lang="ar">اختار جهازك. الصفحة بتفتح لحالها على نوع جهازك.</span>
+      </p>
+    </div>
+    <div class="tabs">
+      <div role="tablist" aria-label="Your computer">
+        <button role="tab" id="tab-win" aria-controls="panel-win" data-os="win" type="button">Windows</button>
+        <button role="tab" id="tab-mac" aria-controls="panel-mac" data-os="mac" type="button">macOS</button>
+        <button role="tab" id="tab-linux" aria-controls="panel-linux" data-os="linux" type="button">Linux</button>
+      </div>
+      <div role="tabpanel" id="panel-win" aria-labelledby="tab-win">
+        <ol class="steps">
+          <li>
+            <p>
+              <span data-lang="en">Open <strong>PowerShell</strong> and install Git:</span>
+              <span data-lang="ar">افتح <strong>PowerShell</strong> وثبّت Git:</span>
+            </p>
+<pre><code><span class="p">$ </span>winget install --id Git.Git -e</code></pre>
+            <p>
+              <span data-lang="en">If <code>winget</code> says it is missing, install "App Installer" from the Microsoft Store.</span>
+              <span data-lang="ar">إذا طلع إنه <code>winget</code> مش موجود، ثبّت "App Installer" من Microsoft Store.</span>
+            </p>
+          </li>
+          <li>
+            <p>
+              <span data-lang="en">Now open <strong>Git Bash</strong> from the Start menu. Do not use PowerShell. Do not use Command Prompt. Then type these 3 lines:</span>
+              <span data-lang="ar">بعدها افتح <strong>Git Bash</strong> من قائمة Start. مش PowerShell، ولا Command Prompt. واكتب هدول الـ 3 أسطر:</span>
+            </p>
+<pre><code><span class="p">$ </span>git clone https://github.com/firaskhalayleh-it/devops-workshop.git
+<span class="p">$ </span>cd devops-workshop
+<span class="p">$ </span>scripts/setup.sh</code></pre>
+          </li>
+          <li>
+            <p>
+              <span data-lang="en">Setup installs the other tools with winget (Docker Desktop, kind, kubectl, helm and gh). Windows may ask for administrator rights. Click Yes.</span>
+              <span data-lang="ar">الـ setup بيثبّت باقي الأدوات عن طريق winget (Docker Desktop و kind و kubectl و helm و gh). ممكن Windows يطلب صلاحيات الـ administrator. اضغط Yes.</span>
+            </p>
+          </li>
+        </ol>
+      </div>
+      <div role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+        <ol class="steps">
+          <li>
+            <p>
+              <span data-lang="en">Open <strong>Terminal</strong> and type these 3 lines:</span>
+              <span data-lang="ar">افتح <strong>Terminal</strong> واكتب هدول الـ 3 أسطر:</span>
+            </p>
+<pre><code><span class="p">$ </span>git clone https://github.com/firaskhalayleh-it/devops-workshop.git
+<span class="p">$ </span>cd devops-workshop
+<span class="p">$ </span>scripts/setup.sh</code></pre>
+          </li>
+          <li>
+            <p>
+              <span data-lang="en">Setup installs the tools you are missing with Homebrew (Docker Desktop, kind, kubectl, helm and gh). If you do not have Homebrew, setup installs it first. It asks for your Mac password.</span>
+              <span data-lang="ar">الـ setup بيثبّت الأدوات الناقصة عن طريق Homebrew (Docker Desktop و kind و kubectl و helm و gh). وإذا ما عندك Homebrew، بيثبّته بالأول. ورح يطلب كلمة السر تبعت جهازك.</span>
+            </p>
+          </li>
+        </ol>
+      </div>
+      <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux">
+        <ol class="steps">
+          <li>
+            <p>
+              <span data-lang="en">Open a <strong>Terminal</strong>. Docker must be running. If it is not, start it with <code>sudo systemctl start docker</code>.</span>
+              <span data-lang="ar">افتح <strong>Terminal</strong>. لازم Docker يكون شغّال. إذا مش شغّال، شغّله بالأمر <code>sudo systemctl start docker</code>.</span>
+            </p>
+          </li>
+          <li>
+            <p>
+              <span data-lang="en">Type these 3 lines:</span>
+              <span data-lang="ar">اكتب هدول الـ 3 أسطر:</span>
+            </p>
+<pre><code><span class="p">$ </span>git clone https://github.com/firaskhalayleh-it/devops-workshop.git
+<span class="p">$ </span>cd devops-workshop
+<span class="p">$ </span>scripts/setup.sh</code></pre>
+          </li>
+          <li>
+            <p>
+              <span data-lang="en">On Linux, setup does not install anything for you. If a tool is missing, it prints the link to install it and stops. Install the tool, then run <code>scripts/setup.sh</code> again.</span>
+              <span data-lang="ar">على Linux، الـ setup ما بيثبّت إشي عنك. إذا في أداة ناقصة، بيطبع رابط تثبيتها وبيوقف. ثبّتها، وارجع شغّل <code>scripts/setup.sh</code>.</span>
+            </p>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="prose" style="margin-top: 1.25rem">
+      <p>
+        <span data-lang="en">What the 3 lines do: <code>git clone</code> downloads the project. <code>cd</code> goes into its folder. <code>scripts/setup.sh</code> does all the work.</span>
+        <span data-lang="ar">شو بيعملوا الـ 3 أسطر: <code>git clone</code> بينزّل المشروع. <code>cd</code> بيدخل على المجلد تبعه. <code>scripts/setup.sh</code> بيعمل كل الشغل.</span>
+      </p>
+      <p>
+        <span data-lang="en">Setup may ask you some questions at the start. After that, you can wait. If something goes wrong, run <code>scripts/setup.sh</code> again. It is safe to run it many times.</span>
+        <span data-lang="ar">الـ setup ممكن يسألك كم سؤال بالأول. بعدها بس استنّى. وإذا صار غلط، ارجع شغّل <code>scripts/setup.sh</code>. ما في مشكلة تشغّله أكثر من مرة.</span>
+      </p>
+    </div>
+  </section>
+
+
+  <section class="section" id="done">
+    <div class="prose">
+      <h2 class="h-num"><span class="n">3</span><span><span data-lang="en">When it is done</span><span data-lang="ar">لمّا يخلص</span></span></h2>
+      <p>
+        <span data-lang="en">Setup ends with <code>Everything is up</code>. Open these pages:</span>
+        <span data-lang="ar">الـ setup بيخلص بالجملة <code>Everything is up</code>. افتح هدول الصفحات:</span>
+      </p>
+    </div>
+    <div class="table-wrap" style="margin-top: 1rem"><table>
+      <thead><tr><th><span data-lang="en">Page</span><span data-lang="ar">الصفحة</span></th><th><span data-lang="en">Link</span><span data-lang="ar">الرابط</span></th><th><span data-lang="en">Login</span><span data-lang="ar">الدخول</span></th></tr></thead>
+      <tbody>
+        <tr><td>Argo CD</td><td><a href="http://127.0.0.1:18080">http://127.0.0.1:18080</a></td><td><span data-lang="en">User <code>admin</code>. The <code>scripts/setup.sh</code> script shows the password at the end.</span><span data-lang="ar">المستخدم <code>admin</code>. وكلمة السر بيعرضها الـ script <code>scripts/setup.sh</code> بآخره.</span></td></tr>
+        <tr><td>Grafana</td><td><a href="http://127.0.0.1:13000">http://127.0.0.1:13000</a></td><td><span data-lang="en">User <code>admin</code>. The <code>scripts/setup.sh</code> script shows the password at the end.</span><span data-lang="ar">المستخدم <code>admin</code>. وكلمة السر بيعرضها الـ script <code>scripts/setup.sh</code> بآخره.</span></td></tr>
+        <tr><td>Rollouts</td><td><a href="http://127.0.0.1:13100">http://127.0.0.1:13100</a></td><td><span data-lang="en">No login</span><span data-lang="ar">بدون دخول</span></td></tr>
+        <tr><td>Prometheus</td><td><a href="http://127.0.0.1:19090">http://127.0.0.1:19090</a></td><td><span data-lang="en">No login</span><span data-lang="ar">بدون دخول</span></td></tr>
+      </tbody></table></div>
+    <div class="note" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Only on your laptop</span><span data-lang="ar">على جهازك بس</span></strong>
+      <span data-lang="en">These links work only on your laptop (127.0.0.1), not on your network.</span>
+      <span data-lang="ar">هدول الروابط بيشتغلوا على جهازك بس (127.0.0.1)، مش على الشبكة.</span>
+    </div>
+    <div class="note try" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Lost a password?</span><span data-lang="ar">ضيّعت كلمة السر؟</span></strong>
+      <span data-lang="en">Show it again:</span>
+      <span data-lang="ar">اعرضها كمان مرة:</span>
 <pre><code><span class="c"># Argo CD password</span>
 <span class="p">$ </span>kubectl --context devops-workshop -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d
 <span class="c"># Grafana password</span>
 <span class="p">$ </span>kubectl --context devops-workshop -n monitoring get secret grafana-admin -o jsonpath='{.data.admin-password}' | base64 -d</code></pre>
-</div>
-</section>
-<section class="section" id="demos">
-<div class="prose">
-<h2><span data-lang="en">Run the demos</span><span data-lang="ar">شغّل العروض</span></h2>
-<p>
-  <span data-lang="en">Type these in the <code>devops-workshop</code> folder.</span>
-  <span data-lang="ar">اكتب هذه الأوامر داخل مجلد <code>devops-workshop</code>.</span>
-</p>
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th><span data-lang="en">Type</span><span data-lang="ar">اكتب</span></th><th><span data-lang="en">What happens</span><span data-lang="ar">ماذا يحدث</span></th></tr></thead>
-<tbody>
-<tr><td><code>scripts/reset.sh</code></td><td><span data-lang="en">Run this before each demo. It goes back to the start. It takes less than 2 minutes.</span><span data-lang="ar">شغّله قبل كل عرض. يعيد كل شيء إلى البداية. يأخذ أقل من دقيقتين.</span></td></tr>
-<tr><td><code>scripts/demo1.sh</code></td><td><span data-lang="en">A test is broken on purpose. A pull request opens on GitHub. The <code>test</code> check turns red, and nothing is deployed. Needs internet.</span><span data-lang="ar">يُكسَر اختبار عمداً. يُفتح pull request على GitHub. فحص <code>test</code> يصبح أحمر، ولا يُنشر شيء. يحتاج إنترنت.</span></td></tr>
-<tr><td><code>scripts/demo2.sh</code></td><td><span data-lang="en">A bad update goes out. The new version fails 10% of requests. Prometheus sees the errors and the update is cancelled by itself. Watch Grafana and Rollouts. No internet needed.</span><span data-lang="ar">يخرج تحديث سيئ. النسخة الجديدة تفشل في 10% من الطلبات. Prometheus يرى الأخطاء ويُلغى التحديث وحده. شاهد Grafana وRollouts. لا يحتاج إنترنت.</span></td></tr>
-<tr><td><code>scripts/demo3.sh</code></td><td><span data-lang="en">Git is the boss. Step A: Git says 5 pods, so the cluster makes 5. Press Enter. Step B: someone sets 1 pod by hand, and Argo CD puts it back to 5. No internet needed.</span><span data-lang="ar">Git هو المسؤول. الخطوة A: Git يقول 5 pods فيصنع الكلاستر 5. اضغط Enter. الخطوة B: يضبط أحدهم pod واحداً يدوياً، فيعيده Argo CD إلى 5. لا يحتاج إنترنت.</span></td></tr>
-</tbody></table></div>
-<div class="prose" style="margin-top:1rem"><p>
-  <span data-lang="en">Want to see each demo as a picture first? Open <a href="demos.html">Demos</a>.</span>
-  <span data-lang="ar">تريد أن ترى كل عرض بالصور أولاً؟ افتح <a href="demos.html">العروض</a>.</span>
-</p></div>
-</section>
-<section class="section" id="useful">
-<div class="prose">
-<h2><span data-lang="en">Useful commands</span><span data-lang="ar">أوامر مفيدة</span></h2>
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th><span data-lang="en">Command</span><span data-lang="ar">الأمر</span></th><th><span data-lang="en">What it does</span><span data-lang="ar">ماذا يفعل</span></th></tr></thead>
-<tbody>
-<tr><td><code>scripts/reset.sh</code></td><td><span data-lang="en">Goes back to the start. Takes less than 2 minutes.</span><span data-lang="ar">يعود إلى البداية. يأخذ أقل من دقيقتين.</span></td></tr>
-<tr><td><code>git pull &amp;&amp; scripts/setup.sh</code></td><td><span data-lang="en">Gets the newest version and sets it up again.</span><span data-lang="ar">يجلب أحدث نسخة ويجهّزها من جديد.</span></td></tr>
-<tr><td><code>scripts/teardown.sh</code></td><td><span data-lang="en">Deletes the cluster. Your other kubectl contexts are not touched.</span><span data-lang="ar">يحذف الكلاستر. باقي contexts في kubectl لا تُمس.</span></td></tr>
-</tbody></table></div>
-</section>
-<section class="section" id="trouble">
-<div class="prose">
-<h2><span data-lang="en">When something goes wrong</span><span data-lang="ar">عندما يحدث خطأ</span></h2>
-<p>
-  <span data-lang="en">Find your problem in the table.</span>
-  <span data-lang="ar">ابحث عن مشكلتك في الجدول.</span>
-</p>
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th><span data-lang="en">Problem</span><span data-lang="ar">المشكلة</span></th><th><span data-lang="en">What to do</span><span data-lang="ar">ماذا تفعل</span></th></tr></thead>
-<tbody>
-<tr><td><span data-lang="en">A demo is stuck</span><span data-lang="ar">عرض توقف</span></td><td><span data-lang="en">Run <code>scripts/reset.sh</code>, then run the demo again.</span><span data-lang="ar">شغّل <code>scripts/reset.sh</code> ثم شغّل العرض مرة أخرى.</span></td></tr>
-<tr><td><span data-lang="en">It still does not work</span><span data-lang="ar">ما زال لا يعمل</span></td><td><span data-lang="en">Run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">شغّل <code>scripts/setup.sh</code> مرة أخرى.</span></td></tr>
-<tr><td><span data-lang="en">Nothing works, and you have time</span><span data-lang="ar">لا شيء يعمل ولديك وقت</span></td><td><span data-lang="en">Run <code>scripts/teardown.sh</code>, then <code>scripts/setup.sh</code>.</span><span data-lang="ar">شغّل <code>scripts/teardown.sh</code> ثم <code>scripts/setup.sh</code>.</span></td></tr>
-<tr><td><code>Still not found: ...</code></td><td><span data-lang="en">You just installed tools. Close the terminal and open a new one (on Windows: Git Bash). Run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">لقد ثبّتَّ الأدوات للتو. أغلق الـ terminal وافتح واحداً جديداً (على Windows: Git Bash). شغّل <code>scripts/setup.sh</code> مرة أخرى.</span></td></tr>
-<tr><td><code>Docker did not start within 5 minutes</code></td><td><span data-lang="en">Open Docker Desktop yourself. Accept its terms. You do not need to sign in. On Windows, say yes if it asks to install WSL, and restart if it asks. Then run setup again.</span><span data-lang="ar">افتح Docker Desktop بنفسك. اقبل شروطه. لا تحتاج تسجيل الدخول. على Windows قل yes إذا طلب تثبيت WSL، وأعد التشغيل إذا طلب. ثم شغّل التجهيز مرة أخرى.</span></td></tr>
-<tr><td><code>$'\r': command not found</code> (Windows)</td><td><span data-lang="en">The project has Windows line endings, for example if you downloaded a ZIP. Delete the folder and clone it again with the commands above.</span><span data-lang="ar">المشروع فيه نهايات أسطر من Windows، مثلاً إذا نزّلته كملف ZIP. احذف المجلد وانسخه من جديد بالأوامر أعلاه.</span></td></tr>
-<tr><td><code>winget is missing</code></td><td><span data-lang="en">Install "App Installer" from the Microsoft Store. Then run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">ثبّت "App Installer" من Microsoft Store. ثم شغّل <code>scripts/setup.sh</code> مرة أخرى.</span></td></tr>
-<tr><td><span data-lang="en">A port error on Windows</span><span data-lang="ar">خطأ منفذ (port) على Windows</span></td><td><span data-lang="en">Restart the computer, then run setup again. Windows sometimes keeps ports for itself.</span><span data-lang="ar">أعد تشغيل الجهاز ثم شغّل التجهيز. أحياناً يحجز Windows بعض المنافذ لنفسه.</span></td></tr>
-<tr><td><span data-lang="en">The laptop is slow</span><span data-lang="ar">الجهاز بطيء</span></td><td><span data-lang="en">Close other apps. Docker Desktop needs about 4 GB of memory for the cluster.</span><span data-lang="ar">أغلق التطبيقات الأخرى. Docker Desktop يحتاج حوالي 4 GB للكلاستر.</span></td></tr>
-<tr><td><span data-lang="en">The GitHub login does not work</span><span data-lang="ar">تسجيل الدخول إلى GitHub لا يعمل</span></td><td><span data-lang="en">Demos 2 and 3 still work. Run <code>scripts/demo1.sh</code> later. It tries the login again.</span><span data-lang="ar">العرضان 2 و3 يعملان رغم ذلك. شغّل <code>scripts/demo1.sh</code> لاحقاً. سيحاول تسجيل الدخول مرة أخرى.</span></td></tr>
-<tr><td><span data-lang="en">Demo 1: GitHub says workflows are disabled</span><span data-lang="ar">العرض 1: GitHub يقول إن workflows معطّلة</span></td><td><span data-lang="en">Open the Actions page of your fork and click the green button once.</span><span data-lang="ar">افتح صفحة Actions في الـ fork عندك واضغط الزر الأخضر مرة واحدة.</span></td></tr>
-</tbody></table></div>
-</section>
-<section class="section">
-<div class="note">
-<strong><span data-lang="en">Next</span><span data-lang="ar">التالي</span></strong>
-<span data-lang="en">Setup is done? Learn what you are looking at: <a href="kubernetes.html">Kubernetes basics</a>, or look up a word in the <a href="cheatsheet.html">Cheat sheet</a>.</span>
-<span data-lang="ar">انتهى التجهيز؟ تعلّم ما الذي تنظر إليه: <a href="kubernetes.html">أساسيات Kubernetes</a>، أو ابحث عن كلمة في <a href="cheatsheet.html">الملخص السريع</a>.</span>
-</div>
-</section>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <h2><span data-lang="en">If you need more</span><span data-lang="ar">إذا بدّك أكثر</span></h2>
+    <p class="lead"><span data-lang="en">You can skip all of this. Open a box only when you need it.</span><span data-lang="ar">بتقدر تتخطّى كل هاد. افتح أي صندوق بس لمّا تحتاجه.</span></p>
+    <details class="more" id="wait">
+      <summary><span><span data-lang="en">What setup does while you wait</span><span data-lang="ar">شو بيعمل الـ setup وإنت بتستنّى</span></span></summary>
+      <div class="more-body">
+    <div class="prose">
+      
+      <p>
+        <span data-lang="en">The <code>scripts/setup.sh</code> script does four jobs, always in the same order. The picture shows each job, and what you see in the terminal.</span>
+        <span data-lang="ar">الـ script <code>scripts/setup.sh</code> بيعمل 4 شغلات، ودايمًا بنفس الترتيب. الرسمة بتورجيك كل شغلة، وشو بتشوف وقتها في الـ terminal.</span>
+      </p>
+    </div>
+
+    <figure class="stepper" aria-label="What setup does">
+      <div class="stage" tabindex="0">
+        <svg viewBox="0 0 900 390" role="img" aria-label="Setup installs the tools, starts Docker Desktop, logs in to GitHub and makes your fork, then builds the cluster and prints the links">
+          <!-- the four jobs, left to right -->
+          <rect class="d-box" x="24" y="24" width="180" height="110" rx="10" data-now="1"/>
+          <use class="ic" href="assets/sprite.svg#i-layers" x="38" y="38" width="22" height="22"/>
+          <text class="d-title" x="68" y="56" data-lang="en">Tools</text><text class="d-title" x="68" y="56" data-lang="ar">الأدوات</text>
+          <text class="d-code" x="114" y="88" text-anchor="middle" fill="#4a5261">kind kubectl helm gh</text>
+          <text class="d-small" x="114" y="116" text-anchor="middle" data-lang="en">asks, then installs</text><text class="d-small" x="114" y="116" text-anchor="middle" direction="rtl" data-lang="ar">بيسأل، وبعدها بيثبّت</text>
+          <g data-steps="2-" data-anim="pop"><circle cx="200" cy="26" r="13" fill="#ffffff"/><use class="ic-green" href="assets/sprite.svg#i-check" x="189" y="15" width="22" height="22"/></g>
+
+          <path class="d-arrow" d="M208 79 H242" marker-end="url(#ah)" data-flow="2" data-flow-every="700"/>
+
+          <rect class="d-box" x="248" y="24" width="180" height="110" rx="10" data-now="2"/>
+          <use class="ic" href="assets/sprite.svg#i-docker" x="262" y="38" width="22" height="22"/>
+          <text class="d-title" x="292" y="56">Docker Desktop</text>
+          <use class="box-app" href="assets/sprite.svg#container" x="302" y="68" width="72" height="30"/>
+          <text class="d-small" x="338" y="116" text-anchor="middle" data-lang="en">starts it</text><text class="d-small" x="338" y="116" text-anchor="middle" direction="rtl" data-lang="ar">بيشغّله</text>
+          <g data-steps="3-" data-anim="pop"><circle cx="424" cy="26" r="13" fill="#ffffff"/><use class="ic-green" href="assets/sprite.svg#i-check" x="413" y="15" width="22" height="22"/></g>
+
+          <path class="d-arrow" d="M432 79 H466" marker-end="url(#ah)" data-flow="3" data-flow-every="700"/>
+
+          <rect class="d-box" x="472" y="24" width="180" height="110" rx="10" data-now="3"/>
+          <use class="ic" href="assets/sprite.svg#i-git" x="486" y="38" width="22" height="22"/>
+          <text class="d-title" x="516" y="56">GitHub</text>
+          <text class="d-code" x="562" y="88" text-anchor="middle" fill="#4a5261">fork</text>
+          <text class="d-small" x="562" y="116" text-anchor="middle" data-lang="en">logs in, makes your fork</text><text class="d-small" x="562" y="116" text-anchor="middle" direction="rtl" data-lang="ar">بيدخل، وبيعمل الـ fork</text>
+          <g data-steps="4-" data-anim="pop"><circle cx="648" cy="26" r="13" fill="#ffffff"/><use class="ic-green" href="assets/sprite.svg#i-check" x="637" y="15" width="22" height="22"/></g>
+
+          <path class="d-arrow" d="M656 79 H690" marker-end="url(#ah)" data-flow="4" data-flow-kind="k8s" data-flow-every="700"/>
+
+          <rect class="d-box" x="696" y="24" width="180" height="110" rx="10" data-now="4"/>
+          <use class="ic-blue" href="assets/sprite.svg#node" x="710" y="38" width="22" height="22"/>
+          <text class="d-title" x="740" y="56">cluster</text>
+          <text class="d-code" x="786" y="88" text-anchor="middle" fill="#4a5261">devops-workshop</text>
+          <text class="d-small" x="786" y="116" text-anchor="middle" data-lang="en">builds it, prints the links</text><text class="d-small" x="786" y="116" text-anchor="middle" direction="rtl" data-lang="ar">بيبنيه، وبيطبع الروابط</text>
+          <g data-steps="5" data-anim="pop"><circle cx="872" cy="26" r="13" fill="#ffffff"/><use class="ic-green" href="assets/sprite.svg#i-check" x="861" y="15" width="22" height="22"/></g>
+
+          <!-- the terminal card -->
+          <rect class="d-box" x="24" y="160" width="852" height="212" rx="10"/>
+          <path d="M24 198 H876" stroke="#d5dae0" stroke-width="1.5"/>
+          <use class="ic" href="assets/sprite.svg#i-terminal" x="40" y="169" width="22" height="22"/>
+          <text class="d-label" x="70" y="185">terminal</text>
+          <rect x="34" y="342" width="832" height="24" rx="6" fill="none" stroke="none" data-now="5"/>
+          <text class="d-code" x="44" y="224"><tspan fill="#2554a6">$ </tspan>scripts/setup.sh</text>
+          <g data-steps="1-">
+            <text class="d-code" x="44" y="246">Missing tools: docker kind kubectl helm gh</text>
+            <text class="d-code" x="44" y="268">Install now? [Y/n]</text>
+            <text class="d-small" x="856" y="268" text-anchor="end" data-lang="en">you: press Enter</text><text class="d-small" x="856" y="268" text-anchor="start" direction="rtl" data-lang="ar">إنت: اضغط Enter</text>
+          </g>
+          <g data-steps="2-">
+            <text class="d-code" x="44" y="290">Starting Docker Desktop</text>
+          </g>
+          <g data-steps="3-">
+            <text class="d-code" x="44" y="312">Logging in to GitHub: a browser opens</text>
+            <text class="d-small" x="856" y="312" text-anchor="end" data-lang="en">you: paste the code, click Authorize</text><text class="d-small" x="856" y="312" text-anchor="start" direction="rtl" data-lang="ar">إنت: الصق الرمز، واضغط Authorize</text>
+            <text class="d-code" x="44" y="334">Making your own copy (fork)</text>
+          </g>
+          <g data-steps="4" data-anim="fade">
+            <use class="ic-blue" href="assets/sprite.svg#i-clock" x="42" y="344" width="20" height="20"/>
+            <text class="d-small" x="70" y="359" data-lang="en">the cluster is being built. You only wait.</text><text class="d-small" x="856" y="359" text-anchor="start" direction="rtl" data-lang="ar">الـ cluster عم ينبني. إنت بس استنّى.</text>
+          </g>
+          <g data-steps="5" data-anim="fade">
+            <text class="d-code" x="44" y="359" font-weight="600">Everything is up</text>
+            <text class="d-small" x="856" y="359" text-anchor="end" data-lang="en">4 links and 2 passwords</text><text class="d-small" x="856" y="359" text-anchor="start" direction="rtl" data-lang="ar">4 روابط وكلمتين سر</text>
+          </g>
+        </svg>
+      </div>
+      <div class="controls">
+        <span class="count"></span>
+        <ol class="captions">
+          <li>
+            <span data-lang="en"><strong>It installs the missing tools.</strong> It lists what is missing and asks you first. Press Enter to say yes. On Linux it installs nothing: it prints the install link and stops.</span>
+            <span data-lang="ar"><strong>بيثبّت الأدوات الناقصة.</strong> بيعرض شو الناقص، وبيسألك بالأول. اضغط Enter عشان توافق. على Linux ما بيثبّت إشي: بيطبع رابط التثبيت وبيوقف.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>It starts Docker Desktop.</strong> The first time, Docker Desktop opens a window. Accept the terms and skip the sign-in. On Linux, you start Docker yourself.</span>
+            <span data-lang="ar"><strong>بيشغّل Docker Desktop.</strong> أول مرة، Docker Desktop بيفتح شباك. وافق على الشروط وتخطّى تسجيل الدخول. على Linux، إنت بتشغّل Docker بإيدك.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>It logs in to GitHub and makes your fork.</strong> A browser opens. Copy the code from the terminal, paste it in the browser, and click Authorize. A fork is your own copy of the project on GitHub.</span>
+            <span data-lang="ar"><strong>بيدخل على GitHub وبيعمل الـ fork تبعك.</strong> بيفتح المتصفح. انسخ الرمز من الـ terminal، الصقه في المتصفح، واضغط Authorize. الـ fork هو نسختك إنت من المشروع على GitHub.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>It builds the cluster.</strong> From here you only wait. Open <a href="kubernetes.html">step 2</a> and start reading while it runs.</span>
+            <span data-lang="ar"><strong>بيبني الـ cluster.</strong> من هون ما عليك غير تستنّى. افتح <a href="kubernetes.html">الخطوة 2</a> وابدأ اقرأ وهو شغّال.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>It prints the links.</strong> When you see <code>Everything is up</code>, the <code>scripts/setup.sh</code> script is done. At the end it shows 4 links and 2 passwords. Section 4 explains them.</span>
+            <span data-lang="ar"><strong>بيطبع الروابط.</strong> لمّا تشوف <code>Everything is up</code>، الـ script <code>scripts/setup.sh</code> خلص. وبآخره بيعرضلك 4 روابط وكلمتين سر. والقسم 4 بيشرحهم.</span>
+          </li>
+        </ol>
+        <div class="buttons">
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
+          <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
+        </div>
+      </div>
+      <div class="dots"></div>
+    </figure>
+
+    <div class="note" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">While it runs</span><span data-lang="ar">وهو شغّال</span></strong>
+      <span data-lang="en">You do not need to watch the terminal. Open <a href="kubernetes.html">step 2: Kubernetes basics</a> and read it while you wait.</span>
+      <span data-lang="ar">مش لازم تضل تراقب الـ terminal. افتح <a href="kubernetes.html">الخطوة 2: أساسيات Kubernetes</a> واقرأها وإنت بتستنّى.</span>
+    </div>
+
+    <div class="prose" style="margin-top: 1.75rem">
+      <h3><span data-lang="en">What setup asks you</span><span data-lang="ar">شو بيسألك الـ setup</span></h3>
+      <p>
+        <span data-lang="en">Setup talks to you in the terminal. This table shows what you will see and what to do.</span>
+        <span data-lang="ar">الـ setup بيحكي معك في الـ terminal. هاد الجدول بيورجيك شو رح تشوف، وشو تعمل.</span>
+      </p>
+    </div>
+    <div class="table-wrap" style="margin-top: 1rem"><table>
+      <thead><tr><th><span data-lang="en">The terminal shows</span><span data-lang="ar">شو بيطلع في الـ terminal</span></th><th><span data-lang="en">What you do</span><span data-lang="ar">شو تعمل</span></th></tr></thead>
+      <tbody>
+        <tr><td><code>Missing tools: docker kind kubectl helm gh</code> and <code>Install now? [Y/n]</code></td><td><span data-lang="en">Press Enter. Windows may ask for administrator rights (for Docker Desktop): click Yes. A Mac without Homebrew asks for your Mac password.</span><span data-lang="ar">اضغط Enter. ممكن Windows يطلب صلاحيات الـ administrator (عشان Docker Desktop): اضغط Yes. والـ Mac اللي ما عليه Homebrew بيطلب كلمة السر تبعت الجهاز.</span></td></tr>
+        <tr><td><code>Starting Docker Desktop</code></td><td><span data-lang="en">The first time, Docker Desktop opens a window. Accept the terms and skip the sign-in. On Windows, say yes if it wants to install WSL, and restart if it asks. Then run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">أول مرة، Docker Desktop بيفتح شباك. وافق على الشروط وتخطّى تسجيل الدخول. على Windows، وافق إذا طلب يثبّت WSL، واعمل restart للجهاز إذا طلب. وبعدها ارجع شغّل <code>scripts/setup.sh</code>.</span></td></tr>
+        <tr><td><code>Logging in to GitHub: a browser opens</code></td><td><span data-lang="en">Copy the code from the terminal. Paste it in the browser. Click Authorize.</span><span data-lang="ar">انسخ الرمز من الـ terminal. الصقه في المتصفح. اضغط Authorize.</span></td></tr>
+        <tr><td><code>Making your own copy (fork)</code></td><td><span data-lang="en">Nothing to do. Your copy is <code>github.com/&lt;your name&gt;/devops-workshop</code>. A fork is your own copy of a project on GitHub.</span><span data-lang="ar">ما عليك إشي. نسختك هي <code>github.com/&lt;اسمك&gt;/devops-workshop</code>. الـ fork هو نسختك إنت من مشروع على GitHub.</span></td></tr>
+        <tr><td><code>Open https://github.com/&lt;name&gt;/devops-workshop/actions once</code></td><td><span data-lang="en">Open that page. If GitHub shows a green button to enable workflows, click it. Demo 1 needs this.</span><span data-lang="ar">افتح هاي الصفحة. إذا طلع زر أخضر لتفعيل الـ workflows، اضغطه. العرض 1 بيحتاج هيك.</span></td></tr>
+        <tr><td><span data-lang="en">Everything after that</span><span data-lang="ar">كل اللي بعد هيك</span></td><td><span data-lang="en">Wait. At the end, the <code>scripts/setup.sh</code> script shows 4 links and 2 passwords.</span><span data-lang="ar">استنّى. بالآخر، الـ script <code>scripts/setup.sh</code> بيعرض 4 روابط وكلمتين سر.</span></td></tr>
+      </tbody></table></div>
+    <div class="prose" style="margin-top: 1rem"><p>
+      <span data-lang="en">After the fork, <code>origin</code> is your copy and <code>upstream</code> is the original project. <code>git pull</code> still gets the newest changes.</span>
+      <span data-lang="ar">بعد الـ fork، <code>origin</code> بيصير نسختك، و<code>upstream</code> هو المشروع الأصلي. و<code>git pull</code> بيضل يجيب آخر التغييرات.</span>
+    </p></div>
+  
+      </div>
+    </details>
+    <details class="more" id="lens">
+      <summary><span><span data-lang="en">See your cluster in Lens</span><span data-lang="ar">شوف الـ cluster في Lens</span></span></summary>
+      <div class="more-body">
+    <div class="prose">
+      
+      <p>
+        <span data-lang="en">Lens is an app that shows your cluster in a window, so you can click instead of typing commands. It is optional, but we recommend it. Lens is free for students (the "Personal" plan).</span>
+        <span data-lang="ar">Lens برنامج بيورجيك الـ cluster بشباك، فبتضغط بدل ما تكتب أوامر. هو مش ضروري، بس بننصحك فيه. و Lens مجاني للطلاب (الخطة اسمها "Personal").</span>
+      </p>
+      <p>
+        <span data-lang="en">Download it here: <a href="https://lenshq.io/download">lenshq.io/download</a>. The page has Lens for Windows, macOS and Linux.</span>
+        <span data-lang="ar">نزّله من هون: <a href="https://lenshq.io/download">lenshq.io/download</a>. الصفحة فيها Lens لـ Windows و macOS و Linux.</span>
+      </p>
+      <p>
+        <span data-lang="en">The picture below is a drawing of the Lens window, not a screenshot. Yours may look a little different. The names come from the workshop cluster. On your laptop, the codes after <code>price-api-</code> are different.</span>
+        <span data-lang="ar">الرسمة اللي تحت مرسومة على شكل شباك Lens، ومش screenshot منه. عندك ممكن يطلع شكله مختلف شوي. والأسماء مأخوذة من الـ cluster تبع الورشة. على جهازك، الرموز اللي بعد <code>price-api-</code> بتختلف.</span>
+      </p>
+    </div>
+
+    <figure class="stepper" aria-label="See the cluster in Lens">
+      <div class="stage" tabindex="0">
+        <svg viewBox="0 0 900 430" role="img" aria-label="A drawing of the Lens window: download, sign in, pick the cluster, open the pods, find the owner">
+          <!-- step 1: the download page -->
+          <g data-steps="1" data-anim="fade">
+            <rect class="d-box" x="40" y="20" width="820" height="390" rx="12"/>
+            <rect x="220" y="36" width="460" height="34" rx="17" fill="#f4f6f8" stroke="#14161c" stroke-width="1.5" data-now="1"/>
+            <use class="ic" href="assets/sprite.svg#i-cloud" x="236" y="42" width="22" height="22"/>
+            <text class="d-code" x="450" y="58" text-anchor="middle">lenshq.io/download</text>
+
+            <rect class="d-box" x="80" y="106" width="220" height="150" rx="10"/>
+            <use class="ic" href="assets/sprite.svg#i-laptop" x="96" y="120" width="24" height="24"/>
+            <text class="d-title" x="130" y="139">Windows</text>
+            <text class="d-small" x="190" y="206" text-anchor="middle" data-lang="en">run the installer</text><text class="d-small" x="190" y="206" text-anchor="middle" direction="rtl" data-lang="ar">شغّل ملف التثبيت</text>
+
+            <rect class="d-box" x="340" y="106" width="220" height="150" rx="10"/>
+            <use class="ic" href="assets/sprite.svg#i-laptop" x="356" y="120" width="24" height="24"/>
+            <text class="d-title" x="390" y="139">macOS</text>
+            <text class="d-small" x="450" y="196" text-anchor="middle" data-lang="en">open the .dmg, then drag</text><text class="d-small" x="450" y="196" text-anchor="middle" direction="rtl" data-lang="ar">افتح ملف الـ dmg</text>
+            <text class="d-small" x="450" y="218" text-anchor="middle" data-lang="en">Lens to Applications</text><text class="d-small" x="450" y="218" text-anchor="middle" direction="rtl" data-lang="ar">واسحب Lens على Applications</text>
+
+            <rect class="d-box" x="600" y="106" width="220" height="150" rx="10"/>
+            <use class="ic" href="assets/sprite.svg#i-laptop" x="616" y="120" width="24" height="24"/>
+            <text class="d-title" x="650" y="139">Linux</text>
+            <text class="d-small" x="710" y="206" text-anchor="middle" data-lang="en">packages on the same page</text><text class="d-small" x="710" y="206" text-anchor="middle" direction="rtl" data-lang="ar">ملفات التثبيت بنفس الصفحة</text>
+
+            <path class="d-arrow" d="M450 260 V318" marker-end="url(#ah)" data-draw/>
+            <rect class="d-ok" x="360" y="324" width="180" height="56" rx="10"/>
+            <use class="ic-green" href="assets/sprite.svg#i-check" x="376" y="341" width="22" height="22"/>
+            <text class="d-text" x="408" y="358" font-weight="600" data-lang="en">then open Lens</text><text class="d-text" x="526" y="358" font-weight="600" text-anchor="start" direction="rtl" data-lang="ar">وبعدها افتح Lens</text>
+          </g>
+
+          <!-- steps 2 to 5: the Lens window -->
+          <g data-steps="2-" data-anim="fade">
+            <rect class="d-box" x="40" y="20" width="820" height="390" rx="12"/>
+            <path d="M40 56 H860" stroke="#d5dae0" stroke-width="1.5"/>
+            <circle cx="62" cy="38" r="5" fill="#c9d0d7"/><circle cx="80" cy="38" r="5" fill="#c9d0d7"/><circle cx="98" cy="38" r="5" fill="#c9d0d7"/>
+            <text class="d-label" x="450" y="43" text-anchor="middle">Lens</text>
+          </g>
+
+          <!-- step 2: sign in -->
+          <g data-steps="2">
+            <rect x="290" y="88" width="320" height="286" rx="12" fill="#f4f6f8" stroke="#c9d0d7" stroke-width="1.5"/>
+            <use class="ic" href="assets/sprite.svg#i-person" x="438" y="108" width="24" height="24"/>
+            <text class="d-title" x="450" y="162" text-anchor="middle">Lens ID</text>
+            <rect class="d-box" x="330" y="186" width="240" height="46" rx="10" data-now="2"/>
+            <text class="d-text" x="450" y="214" text-anchor="middle" font-weight="600">New to Lens</text>
+            <rect class="d-box" x="330" y="248" width="240" height="46" rx="10"/>
+            <text class="d-text" x="450" y="276" text-anchor="middle">Already have a Lens ID</text>
+            <text class="d-small" x="450" y="334" text-anchor="middle" data-lang="en">a free account: email, GitHub or Google</text><text class="d-small" x="450" y="334" text-anchor="middle" direction="rtl" data-lang="ar">حساب مجاني: email أو GitHub أو Google</text>
+          </g>
+
+          <!-- steps 3 to 5: the navigator on the left -->
+          <g data-steps="3-">
+            <path d="M270 56 V410" stroke="#d5dae0" stroke-width="1.5"/>
+            <text class="d-label" x="58" y="80">Navigator</text>
+            <text class="d-text" x="58" y="108" font-weight="600">Kubernetes Clusters</text>
+            <text class="d-text" x="74" y="136">Local Kubeconfigs</text>
+            <rect x="84" y="148" width="174" height="30" rx="8" fill="#ffffff" stroke="#c9d0d7" stroke-width="1.5" data-now="3"/>
+            <text class="d-code" x="96" y="168">devops-workshop</text>
+            <rect x="58" y="296" width="130" height="10" rx="5" fill="#e3e7ec"/>
+            <rect x="58" y="322" width="96" height="10" rx="5" fill="#e3e7ec"/>
+            <rect x="58" y="348" width="140" height="10" rx="5" fill="#e3e7ec"/>
+            <rect x="58" y="374" width="84" height="10" rx="5" fill="#e3e7ec"/>
+          </g>
+
+          <!-- step 3: nothing is open yet -->
+          <g data-steps="3" data-anim="fade">
+            <rect x="96" y="204" width="120" height="10" rx="5" fill="#e3e7ec"/>
+            <rect x="96" y="230" width="90" height="10" rx="5" fill="#e3e7ec"/>
+            <rect x="300" y="86" width="200" height="12" rx="6" fill="#e3e7ec"/>
+            <rect x="300" y="126" width="520" height="10" rx="5" fill="#e3e7ec"/>
+            <rect x="300" y="152" width="460" height="10" rx="5" fill="#e3e7ec"/>
+            <rect x="300" y="178" width="490" height="10" rx="5" fill="#e3e7ec"/>
+            <text class="d-small" x="565" y="260" text-anchor="middle" data-lang="en">click the cluster to connect</text><text class="d-small" x="565" y="260" text-anchor="middle" direction="rtl" data-lang="ar">اضغط على الـ cluster عشان يتّصل</text>
+          </g>
+
+          <!-- steps 4 and 5: Workloads, Pods and the list -->
+          <g data-steps="4-">
+            <text class="d-text" x="96" y="204">Workloads</text>
+            <rect x="104" y="214" width="154" height="30" rx="8" fill="#ffffff" stroke="#c9d0d7" stroke-width="1.5" data-now="4"/>
+            <text class="d-text" x="116" y="234">Pods</text>
+
+            <text class="d-title" x="296" y="92">Pods</text>
+            <text class="d-small" x="596" y="91">Namespace</text>
+            <rect x="676" y="70" width="164" height="32" rx="8" fill="#ffffff" stroke="#14161c" stroke-width="2"/>
+            <text class="d-code" x="690" y="91">workshop</text>
+            <path d="M814 83 l6 6 l6 -6" fill="none" stroke="#14161c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="350" y="120" width="70" height="8" rx="4" fill="#c9d0d7"/>
+            <rect x="640" y="120" width="50" height="8" rx="4" fill="#c9d0d7"/>
+
+            <rect x="290" y="138" width="550" height="36" rx="8" fill="#ffffff" stroke="#d5dae0" stroke-width="1.5" data-now="5"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="298" y="144" width="43" height="24"/>
+            <text class="d-code" x="350" y="161">price-api-7bfb7f5bb8-cm666</text>
+            <circle cx="644" cy="156" r="5" fill="#1d8468"/><text class="d-small d-green" x="656" y="161">Running</text>
+
+            <rect x="290" y="182" width="550" height="36" rx="8" fill="#ffffff" stroke="#d5dae0" stroke-width="1.5"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="298" y="188" width="43" height="24"/>
+            <text class="d-code" x="350" y="205">price-api-7bfb7f5bb8-fnr2f</text>
+            <circle cx="644" cy="200" r="5" fill="#1d8468"/><text class="d-small d-green" x="656" y="205">Running</text>
+
+            <rect x="290" y="226" width="550" height="36" rx="8" fill="#ffffff" stroke="#d5dae0" stroke-width="1.5"/>
+            <use class="pod-stable" href="assets/sprite.svg#pod" x="298" y="232" width="43" height="24"/>
+            <text class="d-code" x="350" y="249">price-api-7bfb7f5bb8-zbk4j</text>
+            <circle cx="644" cy="244" r="5" fill="#1d8468"/><text class="d-small d-green" x="656" y="249">Running</text>
+          </g>
+
+          <!-- step 5: the details of one pod -->
+          <g data-steps="5">
+            <rect x="290" y="282" width="550" height="114" rx="10" fill="#f4f6f8" stroke="#14161c" stroke-width="1.5"/>
+            <text class="d-code" x="306" y="306" font-weight="600">price-api-7bfb7f5bb8-cm666</text>
+            <rect x="306" y="322" width="90" height="8" rx="4" fill="#c9d0d7"/>
+            <rect x="436" y="322" width="170" height="8" rx="4" fill="#e3e7ec"/>
+            <text class="d-small" x="306" y="368">Controlled By</text>
+            <rect class="d-k8s" x="424" y="346" width="290" height="34" rx="8"/>
+            <text class="d-code d-blue" x="438" y="368">ReplicaSet price-api-7bfb7f5bb8</text>
+          </g>
+        </svg>
+      </div>
+      <div class="controls">
+        <span class="count"></span>
+        <ol class="captions">
+          <li>
+            <span data-lang="en"><strong>Download and install.</strong> Open <code>lenshq.io/download</code>. On Windows, run the installer. On macOS, open the .dmg and drag Lens to Applications. On Linux, the packages are on the same page.</span>
+            <span data-lang="ar"><strong>نزّله وثبّته.</strong> افتح <code>lenshq.io/download</code>. على Windows، شغّل ملف التثبيت. على macOS، افتح ملف الـ dmg واسحب Lens على Applications. على Linux، ملفات التثبيت موجودة بنفس الصفحة.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>Sign in with a Lens ID.</strong> The first time, Lens asks for a Lens ID. Choose "New to Lens" to make a free account with your email, GitHub or Google. If you have one, choose "Already have a Lens ID".</span>
+            <span data-lang="ar"><strong>ادخل بـ Lens ID.</strong> أول مرة، Lens بيطلب منك Lens ID. اختار "New to Lens" عشان تعمل حساب مجاني بالـ email أو GitHub أو Google. وإذا عندك حساب، اختار "Already have a Lens ID".</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>Pick your cluster.</strong> Lens reads <code>~/.kube/config</code> by itself, so it already knows your cluster. In the Navigator on the left, open "Kubernetes Clusters", then "Local Kubeconfigs". Click <code>devops-workshop</code> to connect.</span>
+            <span data-lang="ar"><strong>اختار الـ cluster تبعك.</strong> Lens بيقرأ <code>~/.kube/config</code> لحاله، فهو عارف الـ cluster تبعك من الأول. في الـ Navigator على الشمال، افتح "Kubernetes Clusters" وبعدها "Local Kubeconfigs". واضغط على <code>devops-workshop</code> عشان يتّصل.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>Open the pods.</strong> Open "Workloads", then "Pods". In the Namespace drop-down list, choose <code>workshop</code>. You see the 3 price-api pods, and all of them are Running.</span>
+            <span data-lang="ar"><strong>افتح الـ pods.</strong> افتح "Workloads" وبعدها "Pods". ومن قائمة الـ Namespace، اختار <code>workshop</code>. رح تشوف الـ ⁦3 pods⁩ تبعت price-api، وكلهم Running.</span>
+          </li>
+          <li>
+            <span data-lang="en"><strong>Find the owner.</strong> Click a pod and look for "Controlled By". It says ReplicaSet <code>price-api-7bfb7f5bb8</code>. That is the owner of the pod. <a href="kubernetes.html">Step 2</a> explains owners.</span>
+            <span data-lang="ar"><strong>شوف مين الـ owner.</strong> اضغط على أي pod ودوّر على "Controlled By". مكتوب عنده ReplicaSet <code>price-api-7bfb7f5bb8</code>. هاد هو الـ owner تبع الـ pod. و<a href="kubernetes.html">الخطوة 2</a> بتشرح الـ owners.</span>
+          </li>
+        </ol>
+        <div class="buttons">
+          <button class="btn" type="button" data-back><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></button>
+          <button class="btn primary" type="button" data-next><span data-lang="en">Next</span><span data-lang="ar">التالي</span></button>
+        </div>
+      </div>
+      <div class="dots"></div>
+    </figure>
+
+    <div class="note" style="margin-top: 1.25rem">
+      <strong><span data-lang="en">Lens is optional</span><span data-lang="ar">Lens مش ضروري</span></strong>
+      <span data-lang="en">If lenshq.io does not open on your network, skip it. Every picture on this site also gives the <code>kubectl</code> command that shows the same thing.</span>
+      <span data-lang="ar">إذا lenshq.io ما فتح معك على الشبكة، كمّل بدونه. كل رسمة بهالموقع معها أمر <code>kubectl</code> بيورجيك نفس الإشي.</span>
+    </div>
+    <div class="prose" style="margin-top: 1rem"><p>
+      <span data-lang="en">In Lens, the cluster is called <code>devops-workshop</code>. Your other clusters are never changed. The scripts always use the <code>devops-workshop</code> cluster.</span>
+      <span data-lang="ar">في Lens، اسم الـ cluster هو <code>devops-workshop</code>. الـ clusters التانية اللي عندك ما حدا بيلمسها. الـ scripts دايمًا بتشتغل على الـ cluster <code>devops-workshop</code> وبس.</span>
+    </p></div>
+  
+      </div>
+    </details>
+    <details class="more" id="trouble">
+      <summary><span><span data-lang="en">When something goes wrong</span><span data-lang="ar">إذا صار غلط</span></span></summary>
+      <div class="more-body">
+    <div class="prose">
+      
+      <p>
+        <span data-lang="en">Find your problem in the table.</span>
+        <span data-lang="ar">دوّر على مشكلتك في الجدول.</span>
+      </p>
+    </div>
+    <div class="table-wrap" style="margin-top: 1rem"><table>
+      <thead><tr><th><span data-lang="en">Problem</span><span data-lang="ar">المشكلة</span></th><th><span data-lang="en">What to do</span><span data-lang="ar">شو تعمل</span></th></tr></thead>
+      <tbody>
+        <tr><td><span data-lang="en">A website does not open during setup</span><span data-lang="ar">موقع ما بيفتح وقت الـ setup</span></td><td><span data-lang="en">GitHub, Docker or the download sites are blocked or slow on some networks. Try another network or a phone hotspot. Then run <code>scripts/setup.sh</code> again. It continues where it stopped.</span><span data-lang="ar">GitHub أو Docker أو مواقع التنزيل ممكن تكون محجوبة أو بطيئة على بعض الشبكات. جرّب شبكة تانية، أو الـ hotspot تبع تلفونك. وارجع شغّل <code>scripts/setup.sh</code>، وهو بيكمّل من وين ما وقف.</span></td></tr>
+        <tr><td><span data-lang="en">A demo is stuck</span><span data-lang="ar">عرض علّق</span></td><td><span data-lang="en">Run <code>scripts/reset.sh</code>, then run the demo again.</span><span data-lang="ar">شغّل <code>scripts/reset.sh</code>، وارجع شغّل العرض.</span></td></tr>
+        <tr><td><span data-lang="en">It still does not work</span><span data-lang="ar">لسّا مش شغّال</span></td><td><span data-lang="en">Run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">ارجع شغّل <code>scripts/setup.sh</code>.</span></td></tr>
+        <tr><td><span data-lang="en">Nothing works, and you have time</span><span data-lang="ar">ولا إشي شغّال، ومعك وقت</span></td><td><span data-lang="en">Run <code>scripts/teardown.sh</code>, then <code>scripts/setup.sh</code>.</span><span data-lang="ar">شغّل <code>scripts/teardown.sh</code>، وبعده <code>scripts/setup.sh</code>.</span></td></tr>
+        <tr><td><code>Still not found: ...</code></td><td><span data-lang="en">You just installed tools. Close the terminal and open a new one (on Windows: Git Bash). Run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">إنت لسّا مثبّت الأدوات. سكّر الـ terminal وافتح واحد جديد (على Windows: Git Bash). وارجع شغّل <code>scripts/setup.sh</code>.</span></td></tr>
+        <tr><td><code>Docker did not start within 5 minutes</code></td><td><span data-lang="en">Open Docker Desktop yourself. Accept its terms. You do not need to sign in. On Windows, say yes if it asks to install WSL, and restart if it asks. Then run setup again.</span><span data-lang="ar">افتح Docker Desktop بإيدك. وافق على الشروط. مش لازم تسجّل دخول. على Windows، وافق إذا طلب يثبّت WSL، واعمل restart للجهاز إذا طلب. وبعدها ارجع شغّل الـ setup.</span></td></tr>
+        <tr><td><code>$'\r': command not found</code> (Windows)</td><td><span data-lang="en">The project has Windows line endings. This happens, for example, if you downloaded a ZIP. Delete the folder and clone it again with the commands above.</span><span data-lang="ar">ملفات المشروع فيها نهايات أسطر تبعت Windows. هاد بيصير مثلًا إذا نزّلته كملف ZIP. احذف المجلد، ونزّله من جديد بالأوامر اللي فوق.</span></td></tr>
+        <tr><td><code>winget is missing</code></td><td><span data-lang="en">Install "App Installer" from the Microsoft Store. Then run <code>scripts/setup.sh</code> again.</span><span data-lang="ar">ثبّت "App Installer" من Microsoft Store. وارجع شغّل <code>scripts/setup.sh</code>.</span></td></tr>
+        <tr><td><span data-lang="en">A port error on Windows</span><span data-lang="ar">غلط في port على Windows</span></td><td><span data-lang="en">Restart the computer, then run setup again. Windows sometimes keeps ports for itself.</span><span data-lang="ar">اعمل restart للجهاز، وارجع شغّل الـ setup. أحيانًا Windows بيحجز ports لحاله.</span></td></tr>
+        <tr><td><span data-lang="en">The laptop is slow</span><span data-lang="ar">الجهاز بطيء</span></td><td><span data-lang="en">Close other apps. Docker Desktop needs about 4 GB of memory for the cluster.</span><span data-lang="ar">سكّر البرامج التانية. Docker Desktop بدّه حوالي ⁦4 GB⁩ ذاكرة عشان الـ cluster.</span></td></tr>
+        <tr><td><span data-lang="en">The GitHub login does not work</span><span data-lang="ar">الدخول على GitHub مش زابط</span></td><td><span data-lang="en">Demos 2 and 3 still work. Run <code>scripts/demo1.sh</code> later. It tries the login again.</span><span data-lang="ar">العرض 2 والعرض 3 بيشتغلوا عادي. شغّل <code>scripts/demo1.sh</code> بعدين، وهو بيجرّب الدخول كمان مرة.</span></td></tr>
+        <tr><td><span data-lang="en">Demo 1: GitHub says workflows are disabled</span><span data-lang="ar">العرض 1: GitHub بيقول إنه الـ workflows موقّفة</span></td><td><span data-lang="en">Open the Actions page of your fork and click the green button once.</span><span data-lang="ar">افتح صفحة Actions في الـ fork تبعك، واضغط الزر الأخضر مرة وحدة.</span></td></tr>
+      </tbody></table></div>
+
+    <div class="prose" style="margin-top: 1.75rem">
+      <h3><span data-lang="en">The scripts you will use</span><span data-lang="ar">الـ scripts اللي رح تستخدمها</span></h3>
+      <p>
+        <span data-lang="en">Type these in the <code>devops-workshop</code> folder.</span>
+        <span data-lang="ar">اكتبهم وإنت جوّا مجلد <code>devops-workshop</code>.</span>
+      </p>
+    </div>
+    <div class="table-wrap" style="margin-top: 1rem"><table>
+      <thead><tr><th><span data-lang="en">Type</span><span data-lang="ar">اكتب</span></th><th><span data-lang="en">What happens</span><span data-lang="ar">شو بيصير</span></th></tr></thead>
+      <tbody>
+        <tr><td><code>scripts/reset.sh</code></td><td><span data-lang="en">Run this before each demo. It goes back to the start. It takes less than 2 minutes.</span><span data-lang="ar">شغّله قبل كل عرض. بيرجّع كل إشي للبداية. بياخد أقل من دقيقتين.</span></td></tr>
+        <tr><td><code>scripts/demo1.sh</code></td><td><span data-lang="en">A test is broken on purpose. A pull request opens on GitHub. The <code>test</code> check turns red, and nothing is deployed. Needs internet.</span><span data-lang="ar">test بينكسر عن قصد. بينفتح pull request على GitHub. الفحص <code>test</code> بيصير أحمر، وما بينزل إشي على الـ cluster. بدّه إنترنت.</span></td></tr>
+        <tr><td><code>scripts/demo2.sh</code></td><td><span data-lang="en">A bad update goes out. The new version fails 10% of requests. Prometheus sees the errors and the update is cancelled by itself. Watch Grafana and Rollouts. No internet needed.</span><span data-lang="ar">بينزل تحديث خربان. النسخة الجديدة بتفشل في 10% من الـ requests. Prometheus بيشوف الأخطاء، والتحديث بينلغى لحاله. راقب Grafana و Rollouts. ما بدّه إنترنت.</span></td></tr>
+        <tr><td><code>scripts/demo3.sh</code></td><td><span data-lang="en">Git is the boss. Step A: Git says 5 pods, so the cluster makes 5. Press Enter. Step B: someone sets 1 pod by hand, and Argo CD puts it back to 5. No internet needed.</span><span data-lang="ar">Git هو اللي بيقرّر. الخطوة A: Git بيقول ⁦5 pods⁩، فالـ cluster بيعمل 5. اضغط Enter. الخطوة B: حدا بيغيّر العدد لـ 1 بإيده، و Argo CD بيرجّعه 5. ما بدّه إنترنت.</span></td></tr>
+        <tr><td><code>git pull &amp;&amp; scripts/setup.sh</code></td><td><span data-lang="en">Gets the newest version and sets it up again.</span><span data-lang="ar">بيجيب أحدث نسخة، وبيجهّزها من جديد.</span></td></tr>
+        <tr><td><code>scripts/teardown.sh</code></td><td><span data-lang="en">Deletes the cluster. Your other kubectl contexts are not touched.</span><span data-lang="ar">بيحذف الـ cluster. باقي الـ contexts في kubectl ما حدا بيلمسها.</span></td></tr>
+      </tbody></table></div>
+    <div class="prose" style="margin-top: 1rem"><p>
+      <span data-lang="en">Want to see each demo as a picture first? Open <a href="demos.html">step 4: The three demos</a>. Need the meaning of a word? Look it up in the <a href="cheatsheet.html">Cheat sheet</a>.</span>
+      <span data-lang="ar">بدّك تشوف كل عرض كرسمة بالأول؟ افتح <a href="demos.html">الخطوة 4: العروض الثلاثة</a>. وإذا في كلمة مش فاهمها، دوّر عليها في <a href="cheatsheet.html">الملخّص السريع</a>.</span>
+    </p></div>
+  
+      </div>
+    </details>
+  </section>
+
+
 </main>
+
+<nav class="pager" aria-label="Previous and next page">
+  <a class="prev" href="index.html"><small><span data-lang="en">Back</span><span data-lang="ar">رجوع</span></small><strong><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></strong></a>
+  <a class="next" href="kubernetes.html"><small><span data-lang="en">Next: step 2</span><span data-lang="ar">التالي: الخطوة 2</span></small><strong><span data-lang="en">Kubernetes basics</span><span data-lang="ar">أساسيات Kubernetes</span></strong></a>
+</nav>
 
 <footer class="site-foot">
   <div class="bar">
     <img src="assets/olivery-logo-dark.svg" alt="Olivery" width="70" height="20">
-    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">صُنع لورشة DevOps.</span></span>
+    <span><span data-lang="en">Made for the DevOps workshop.</span><span data-lang="ar">معمول لورشة DevOps.</span></span>
     <a href="https://github.com/firaskhalayleh-it/devops-workshop"><span data-lang="en">The code on GitHub</span><span data-lang="ar">الكود على GitHub</span></a>
   </div>
 </footer>
