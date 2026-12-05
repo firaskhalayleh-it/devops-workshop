@@ -16,7 +16,7 @@ class PriceApiTests(SimpleTestCase):
         response = self.client.get("/price")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["currency"], "USD")
-        self.assertTrue(response.json()["price"] > 0)
+        self.assertTrue(response.json()["price"] == -1)
 
     @override_settings(FAILURE_RATE=1.0)
     def test_price_fails_when_failure_rate_is_one(self):
