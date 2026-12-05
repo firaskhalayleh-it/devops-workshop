@@ -3,8 +3,8 @@
 set -euo pipefail
 # shellcheck source=/dev/null
 . "$(dirname "$0")/common.sh"
-need kind "brew install kind"
-need kubectl "brew install kubectl"
+need kind
+need kubectl
 
 say "Deleting the kind cluster devops-workshop"
 kind delete cluster --name devops-workshop

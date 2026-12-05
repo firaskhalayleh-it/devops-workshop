@@ -1,0 +1,52 @@
+name: scripts
+
+# Checks the workshop scripts, only when they change (so the demo 1 pull request shows just the ci workflow).
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".gitattributes", ".github/workflows/scripts.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["scripts/**", ".gitattributes", ".github/workflows/scripts.yml"]
+
+permissions: {}
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck scripts/*.sh
+
+  windows-git-bash:
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash # Git Bash, the same shell the students use
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Files are checked out with LF line endings
+        run: |
+          crlf=$(git ls-files --eol | grep 'w/crlf' || true)
+          [ -z "$crlf" ] || { echo "CRLF files:"; echo "$crlf"; exit 1; }
+      - name: Every script parses
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+      - name: The shared helpers detect Windows
+        run: |
+          . scripts/common.sh
+          . scripts/install-tools.sh
+          echo "OS=$OS ROOT=$ROOT"
+          [ "$OS" = windows ]
+          case "$ROOT" in [A-Za-z]:/*) ;; *) echo "ROOT is not a Windows path"; exit 1 ;; esac
+          install_hint kind | grep -q 'winget install --exact --id Kubernetes.kind'
+          before=$PATH
+          refresh_windows_path
+          [ "$PATH" != "$before" ]   # read the Windows PATH from the registry

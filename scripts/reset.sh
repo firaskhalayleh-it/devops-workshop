@@ -42,9 +42,10 @@ rm -rf "$CLONE"
 if git remote get-url origin >/dev/null 2>&1 && curl -fsS -m 3 -o /dev/null https://api.github.com \
    && gh auth status >/dev/null 2>&1; then
   say "Closing demo 1 pull requests and deleting their branches"
-  gh pr list --state open --json number,headRefName \
+  REPO=$(github_repo)
+  gh pr list --repo "$REPO" --state open --json number,headRefName \
     --jq '.[] | select(.headRefName | startswith("demo/broken-test-")) | .number' |
-    while read -r number; do gh pr close "$number" --delete-branch >/dev/null; done || true
+    while read -r number; do gh pr close --repo "$REPO" "$number" --delete-branch >/dev/null; done || true
   git ls-remote --heads origin 'demo/broken-test-*' | sed 's|.*refs/heads/||' |
     while read -r branch; do git push -q origin --delete "$branch"; done || true
 else

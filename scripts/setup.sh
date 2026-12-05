@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# One-time setup (safe to run again): kind cluster + Argo Rollouts + Prometheus/Grafana + Argo CD + the app.
-# Needs internet. Afterwards the demos 2 and 3 work with Wi-Fi off.
+# One-time setup (safe to run again): installs the tools, then kind cluster + Argo Rollouts +
+# Prometheus/Grafana + Argo CD + the app. Needs internet. Afterwards demos 2 and 3 work with Wi-Fi off.
+# Runs on macOS, Linux and Windows (in Git Bash).
 set -euo pipefail
 # shellcheck source=/dev/null
 . "$(dirname "$0")/common.sh"
@@ -15,13 +16,16 @@ helm_install() {  # helm_install <release> <chart> <version> <namespace> <values
 }
 
 say "Checking tools"
-need docker "brew install --cask docker   (Linux: https://docs.docker.com/engine/install)"
-need kind "brew install kind   (Linux: https://kind.sigs.k8s.io/docs/user/quick-start)"
-need kubectl "brew install kubectl   (Linux: https://kubernetes.io/docs/tasks/tools)"
-need helm "brew install helm   (Linux: https://helm.sh/docs/intro/install)"
-need gh "brew install gh   (Linux: https://cli.github.com)"
-need git "brew install git   (Linux: apt install git)"
-docker info >/dev/null 2>&1 || { echo "Docker is not running. Start Docker Desktop and try again." >&2; exit 1; }
+# shellcheck source=/dev/null
+. scripts/install-tools.sh
+install_tools          # installs what is missing (asks first) and starts Docker
+for tool in $WORKSHOP_TOOLS; do need "$tool"; done
+
+# Done first, while you are still at the keyboard: everything after this runs by itself.
+say "GitHub login and your own repository (only demo 1 needs this)"
+if ! ensure_github; then
+  warn "GitHub is not set up. Demos 2 and 3 work anyway; demo1.sh will try again."
+fi
 
 # ---- 1. The cluster, without disturbing your other kubectl contexts ----
 mkdir -p "$HOME/.kube"

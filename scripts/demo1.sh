@@ -3,9 +3,9 @@
 set -euo pipefail
 # shellcheck source=/dev/null
 . "$(dirname "$0")/common.sh"
-need git "brew install git"
-need gh "brew install gh"
 cd "$ROOT"
+ensure_github || exit 1
+REPO=$(github_repo)   # your fork, or the original if it is yours
 
 TEST_FILE=app/priceapi/tests.py
 BRANCH="demo/broken-test-$(date +%Y%m%d-%H%M%S)"
@@ -31,8 +31,8 @@ git -c commit.gpgsign=false commit -q -am "Demo: break the price test on purpose
 
 say "Pushing the branch and opening a pull request"
 git push -q -u origin "$BRANCH"
-gh pr create --base main --head "$BRANCH" \
+gh pr create --repo "$REPO" --base main --head "$BRANCH" \
   --title "Demo: broken test" --body "Opened by the demo. CI should fail on this pull request."
 
 ok "Pull request opened"
-point "GitHub Actions: $(gh repo view --json url --jq .url)/actions   (the test job turns red, nothing is built)"
+point "GitHub Actions: https://github.com/$REPO/actions   (the test job turns red, nothing is built)"
