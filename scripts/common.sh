@@ -76,7 +76,21 @@ ensure_github() {
   if [ "$(gh api "repos/$repo" --jq .permissions.push 2>/dev/null)" != true ]; then
     say "Making your own copy (fork) of $repo on GitHub"
     # The fork becomes "origin"; the original becomes "upstream", so "git pull" still gets the presenter's updates.
-    (cd "$ROOT" && gh repo fork --remote --remote-name origin) || return 1
+    # Done by hand, not with "gh repo fork --remote": that refuses with "a git remote named
+    # 'origin' already exists" when the remote name is given, and fails if "upstream" exists.
+    gh repo fork "$repo" --remote=false >/dev/null 2>&1 || true   # also fine if the fork exists
+    local me fork
+    me=$(gh api user --jq .login) || return 1
+    fork=$(gh api "repos/$me/${repo#*/}" --jq .full_name 2>/dev/null) ||
+      { echo "Could not find your fork of $repo on GitHub. Fork it on github.com and run this again." >&2; return 1; }
+    if git -C "$ROOT" remote get-url upstream >/dev/null 2>&1; then
+      git -C "$ROOT" remote set-url upstream "https://github.com/$repo.git"
+      git -C "$ROOT" remote set-url origin "https://github.com/$fork.git"
+    else
+      git -C "$ROOT" remote rename origin upstream               # your branches now follow upstream
+      git -C "$ROOT" remote add origin "https://github.com/$fork.git"
+    fi
+    git -C "$ROOT" fetch -q origin || return 1
     gh auth setup-git >/dev/null 2>&1 || true        # pushing to the fork uses the same login
     repo=$(github_repo)
     gh repo set-default "$repo" >/dev/null 2>&1 || true
